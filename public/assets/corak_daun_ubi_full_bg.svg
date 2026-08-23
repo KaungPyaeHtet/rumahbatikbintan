@@ -1,0 +1,225 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1200" width="1600" height="1200" fill="none">
+  <defs>
+    <!-- ============================================================== -->
+    <!-- MASTER MOTIF: 5-LOBED DAUN UBI BATIK MANES (AUTHENTIC CANTING)  -->
+    <!-- ============================================================== -->
+    <g id="master-daun-ubi">
+      <!-- Petiole Base / Pangkal Tangkai Daun -->
+      <path d="M 0 15 C -2 8 -1 3 0 0" stroke="#0f172a" stroke-width="2" stroke-opacity="0.12" stroke-linecap="round"/>
+      <circle cx="0" cy="0" r="3.5" fill="#0f172a" fill-opacity="0.15"/>
+      <circle cx="0" cy="0" r="1.5" fill="#ffffff"/>
+
+      <!-- 1. Central Blade (Upright Lanceolate Leaflet) -->
+      <!-- Outer Contour with Double-Canting Feel -->
+      <path d="M 0 0 C -14 -25 -20 -60 0 -95 C 20 -60 14 -25 0 0 Z" fill="#0f172a" fill-opacity="0.025" stroke="#0f172a" stroke-width="1.8" stroke-opacity="0.13" stroke-linejoin="round"/>
+      <!-- Inner Main Rib -->
+      <path d="M 0 0 L 0 -88" stroke="#0f172a" stroke-width="1.3" stroke-opacity="0.16"/>
+      <!-- Fine Feathered Secondary Veins (Tulang Daun) -->
+      <path d="M 0 -22 L -8 -36 M 0 -40 L -9 -56 M 0 -58 L -7 -74" stroke="#0f172a" stroke-width="0.9" stroke-opacity="0.12"/>
+      <path d="M 0 -22 L 8 -36 M 0 -40 L 9 -56 M 0 -58 L 7 -74" stroke="#0f172a" stroke-width="0.9" stroke-opacity="0.12"/>
+
+      <!-- 2. Upper-Left Blade (-38 deg) -->
+      <path d="M 0 0 C -26 -14 -50 -36 -62 -72 C -42 -72 -20 -48 0 0 Z" fill="#0f172a" fill-opacity="0.025" stroke="#0f172a" stroke-width="1.8" stroke-opacity="0.13" stroke-linejoin="round"/>
+      <path d="M 0 0 L -54 -64" stroke="#0f172a" stroke-width="1.3" stroke-opacity="0.16"/>
+      <path d="M -16 -18 L -30 -22 M -28 -34 L -42 -38 M -40 -48 L -50 -52" stroke="#0f172a" stroke-width="0.9" stroke-opacity="0.12"/>
+      <path d="M -16 -18 L -14 -30 M -28 -34 L -24 -46 M -40 -48 L -34 -58" stroke="#0f172a" stroke-width="0.9" stroke-opacity="0.12"/>
+
+      <!-- 3. Upper-Right Blade (+38 deg) -->
+      <path d="M 0 0 C 26 -14 50 -36 62 -72 C 42 -72 20 -48 0 0 Z" fill="#0f172a" fill-opacity="0.025" stroke="#0f172a" stroke-width="1.8" stroke-opacity="0.13" stroke-linejoin="round"/>
+      <path d="M 0 0 L 54 -64" stroke="#0f172a" stroke-width="1.3" stroke-opacity="0.16"/>
+      <path d="M 16 -18 L 30 -22 M 28 -34 L 42 -38 M 40 -48 L 50 -52" stroke="#0f172a" stroke-width="0.9" stroke-opacity="0.12"/>
+      <path d="M 16 -18 L 14 -30 M 28 -34 L 24 -46 M 40 -48 L 34 -58" stroke="#0f172a" stroke-width="0.9" stroke-opacity="0.12"/>
+
+      <!-- 4. Lower-Left Blade (-75 deg) -->
+      <path d="M 0 0 C -32 4 -62 -3 -82 -26 C -62 -40 -34 -24 0 0 Z" fill="#0f172a" fill-opacity="0.02" stroke="#0f172a" stroke-width="1.7" stroke-opacity="0.13" stroke-linejoin="round"/>
+      <path d="M 0 0 L -72 -24" stroke="#0f172a" stroke-width="1.3" stroke-opacity="0.16"/>
+      <path d="M -22 -8 L -32 -2 M -38 -14 L -48 -8 M -54 -18 L -64 -14" stroke="#0f172a" stroke-width="0.9" stroke-opacity="0.12"/>
+
+      <!-- 5. Lower-Right Blade (+75 deg) -->
+      <path d="M 0 0 C 32 4 62 -3 82 -26 C 62 -40 34 -24 0 0 Z" fill="#0f172a" fill-opacity="0.02" stroke="#0f172a" stroke-width="1.7" stroke-opacity="0.13" stroke-linejoin="round"/>
+      <path d="M 0 0 L 72 -24" stroke="#0f172a" stroke-width="1.3" stroke-opacity="0.16"/>
+      <path d="M 22 -8 L 32 -2 M 38 -14 L 48 -8 M 54 -18 L 64 -14" stroke="#0f172a" stroke-width="0.9" stroke-opacity="0.12"/>
+
+      <!-- Canting Isen-Isen Cecek Dots Surrounding Leaf Clustered Naturally -->
+      <circle cx="-16" cy="-28" r="1.6" fill="#0f172a" fill-opacity="0.16"/>
+      <circle cx="-24" cy="-40" r="1.3" fill="#0f172a" fill-opacity="0.13"/>
+      <circle cx="16" cy="-28" r="1.6" fill="#0f172a" fill-opacity="0.16"/>
+      <circle cx="24" cy="-40" r="1.3" fill="#0f172a" fill-opacity="0.13"/>
+      <circle cx="0" cy="-48" r="1.5" fill="#0f172a" fill-opacity="0.15"/>
+      <circle cx="-42" cy="-14" r="1.3" fill="#0f172a" fill-opacity="0.13"/>
+      <circle cx="42" cy="-14" r="1.3" fill="#0f172a" fill-opacity="0.13"/>
+    </g>
+
+    <!-- ============================================================== -->
+    <!-- YOUNG SHOOT MOTIF: PUCUK DAUN UBI MUDA                         -->
+    <!-- ============================================================== -->
+    <g id="pucuk-daun-ubi">
+      <!-- Main Tip -->
+      <path d="M 0 0 C -9 -18 -12 -42 0 -62 C 12 -42 9 -18 0 0 Z" fill="#0f172a" fill-opacity="0.025" stroke="#0f172a" stroke-width="1.5" stroke-opacity="0.13"/>
+      <path d="M 0 0 L 0 -56" stroke="#0f172a" stroke-width="1.1" stroke-opacity="0.15"/>
+      <!-- Left Young Lobe -->
+      <path d="M 0 0 C -18 -8 -32 -24 -36 -45 C -24 -46 -12 -30 0 0 Z" fill="#0f172a" fill-opacity="0.02" stroke="#0f172a" stroke-width="1.4" stroke-opacity="0.13"/>
+      <path d="M 0 0 L -30 -38" stroke="#0f172a" stroke-width="1" stroke-opacity="0.14"/>
+      <!-- Right Young Lobe -->
+      <path d="M 0 0 C 18 -8 32 -24 36 -45 C 24 -46 12 -30 0 0 Z" fill="#0f172a" fill-opacity="0.02" stroke="#0f172a" stroke-width="1.4" stroke-opacity="0.13"/>
+      <path d="M 0 0 L 30 -38" stroke="#0f172a" stroke-width="1" stroke-opacity="0.14"/>
+      <circle cx="0" cy="0" r="2.5" fill="#0f172a" fill-opacity="0.18"/>
+    </g>
+
+    <!-- ============================================================== -->
+    <!-- SPIRAL BATIK UKEL TENDRIL (SULUR MELENGKUNG)                   -->
+    <!-- ============================================================== -->
+    <g id="ukel-tendril">
+      <path d="M 0 0 C 25 -10, 45 10, 35 35 C 25 55, -5 45, 5 25 C 12 10, 28 15, 25 25" stroke="#0f172a" stroke-width="1.4" stroke-opacity="0.12" stroke-linecap="round"/>
+      <circle cx="25" cy="25" r="2" fill="#0f172a" fill-opacity="0.2"/>
+    </g>
+
+    <!-- Isen-Isen Cluster -->
+    <g id="isen-cecek-3">
+      <circle cx="0" cy="0" r="1.8" fill="#0f172a" fill-opacity="0.14"/>
+      <circle cx="9" cy="-7" r="1.3" fill="#0f172a" fill-opacity="0.11"/>
+      <circle cx="-8" cy="8" r="1.3" fill="#0f172a" fill-opacity="0.11"/>
+      <circle cx="12" cy="7" r="1.1" fill="#0f172a" fill-opacity="0.09"/>
+    </g>
+  </defs>
+
+  <!-- ============================================================== -->
+  <!-- FULL BOTANICAL BATIK TAPESTRY - 4 FLOWING SULUR COLUMNS        -->
+  <!-- ============================================================== -->
+
+  <!-- ============================================================== -->
+  <!-- COLUMN 1: LEFT FLANK (X: 100 - 280)                            -->
+  <!-- ============================================================== -->
+  <!-- Continuous Organic Double-Curved Stem -->
+  <path d="M 140 0 
+           C 250 200, 70 380, 180 580 
+           C 280 760, 90 950, 160 1200" 
+        stroke="#0f172a" stroke-width="2" stroke-opacity="0.1" stroke-linecap="round"/>
+  <path d="M 152 0 
+           C 260 190, 82 370, 192 570 
+           C 290 750, 102 940, 172 1200" 
+        stroke="#0f172a" stroke-width="1" stroke-opacity="0.06" stroke-dasharray="4 6"/>
+
+  <!-- Leaf 1.1 (~180px) Leaning Outwards -->
+  <g transform="translate(195, 180) rotate(28)">
+    <path d="M -18 25 C -8 12, 0 5, 0 0" stroke="#0f172a" stroke-width="1.8" stroke-opacity="0.12"/>
+    <use href="#master-daun-ubi" transform="scale(0.85)"/>
+  </g>
+  <use href="#isen-cecek-3" transform="translate(265, 210)"/>
+
+  <!-- Ukel Tendril 1.1 (~380px) -->
+  <use href="#ukel-tendril" transform="translate(100, 360) scale(1.1)"/>
+  <use href="#pucuk-daun-ubi" transform="translate(70, 420) rotate(-65) scale(0.7)"/>
+
+  <!-- Leaf 1.2 (~680px) Leaning Inwards -->
+  <g transform="translate(230, 680) rotate(-35)">
+    <path d="M 22 25 C 10 12, 0 5, 0 0" stroke="#0f172a" stroke-width="1.8" stroke-opacity="0.12"/>
+    <use href="#master-daun-ubi" transform="scale(0.92)"/>
+  </g>
+  <use href="#isen-cecek-3" transform="translate(160, 730)"/>
+
+  <!-- Leaf 1.3 (~1020px) Leaning Outwards -->
+  <g transform="translate(130, 1020) rotate(22)">
+    <path d="M -18 25 C -8 12, 0 5, 0 0" stroke="#0f172a" stroke-width="1.8" stroke-opacity="0.12"/>
+    <use href="#master-daun-ubi" transform="scale(0.8)"/>
+  </g>
+  <use href="#ukel-tendril" transform="translate(180, 1100) scale(0.9)"/>
+
+
+  <!-- ============================================================== -->
+  <!-- COLUMN 2: CENTER-LEFT (X: 480 - 640)                           -->
+  <!-- ============================================================== -->
+  <!-- Continuous Organic Stem -->
+  <path d="M 540 0 
+           C 430 180, 600 400, 490 600 
+           C 400 780, 580 960, 500 1200" 
+        stroke="#0f172a" stroke-width="1.8" stroke-opacity="0.08" stroke-linecap="round"/>
+
+  <!-- Leaf 2.1 (~320px) Leaning Center -->
+  <g transform="translate(560, 320) rotate(32)">
+    <path d="M -20 22 C -10 10, 0 5, 0 0" stroke="#0f172a" stroke-width="1.6" stroke-opacity="0.1"/>
+    <use href="#master-daun-ubi" transform="scale(0.82)"/>
+  </g>
+  <use href="#isen-cecek-3" transform="translate(625, 360)"/>
+
+  <!-- Tendril 2.1 (~520px) -->
+  <use href="#ukel-tendril" transform="translate(530, 510) scale(-1, 1)"/>
+  <use href="#pucuk-daun-ubi" transform="translate(570, 560) rotate(45) scale(0.65)"/>
+
+  <!-- Leaf 2.2 (~840px) Leaning Outwards -->
+  <g transform="translate(450, 840) rotate(-30)">
+    <path d="M 20 22 C 10 10, 0 5, 0 0" stroke="#0f172a" stroke-width="1.6" stroke-opacity="0.1"/>
+    <use href="#master-daun-ubi" transform="scale(0.88)"/>
+  </g>
+  <use href="#isen-cecek-3" transform="translate(390, 890)"/>
+
+
+  <!-- ============================================================== -->
+  <!-- COLUMN 3: CENTER-RIGHT (X: 960 - 1120)                         -->
+  <!-- ============================================================== -->
+  <!-- Continuous Organic Stem -->
+  <path d="M 1040 0 
+           C 1150 200, 970 410, 1070 620 
+           C 1160 800, 980 980, 1060 1200" 
+        stroke="#0f172a" stroke-width="1.8" stroke-opacity="0.08" stroke-linecap="round"/>
+
+  <!-- Leaf 3.1 (~220px) Leaning Inwards -->
+  <g transform="translate(1090, 220) rotate(-28)">
+    <path d="M 20 22 C 10 10, 0 5, 0 0" stroke="#0f172a" stroke-width="1.6" stroke-opacity="0.1"/>
+    <use href="#master-daun-ubi" transform="scale(0.85)"/>
+  </g>
+  <use href="#isen-cecek-3" transform="translate(1030, 270)"/>
+
+  <!-- Leaf 3.2 (~580px) Leaning Center -->
+  <g transform="translate(1010, 580) rotate(35)">
+    <path d="M -20 22 C -10 10, 0 5, 0 0" stroke="#0f172a" stroke-width="1.6" stroke-opacity="0.1"/>
+    <use href="#master-daun-ubi" transform="scale(0.8)"/>
+  </g>
+  <use href="#ukel-tendril" transform="translate(1060, 680) scale(1.1)"/>
+  <use href="#pucuk-daun-ubi" transform="translate(1100, 740) rotate(70) scale(0.68)"/>
+
+  <!-- Leaf 3.3 (~960px) Leaning Inwards -->
+  <g transform="translate(1020, 960) rotate(-25)">
+    <path d="M 20 22 C 10 10, 0 5, 0 0" stroke="#0f172a" stroke-width="1.6" stroke-opacity="0.1"/>
+    <use href="#master-daun-ubi" transform="scale(0.84)"/>
+  </g>
+  <use href="#isen-cecek-3" transform="translate(960, 1010)"/>
+
+
+  <!-- ============================================================== -->
+  <!-- COLUMN 4: RIGHT FLANK (X: 1320 - 1500)                         -->
+  <!-- ============================================================== -->
+  <!-- Continuous Organic Stem -->
+  <path d="M 1440 0 
+           C 1330 190, 1500 380, 1390 590 
+           C 1290 770, 1470 960, 1380 1200" 
+        stroke="#0f172a" stroke-width="2" stroke-opacity="0.1" stroke-linecap="round"/>
+  <path d="M 1428 0 
+           C 1318 190, 1488 380, 1378 590 
+           C 1278 770, 1458 960, 1368 1200" 
+        stroke="#0f172a" stroke-width="1" stroke-opacity="0.06" stroke-dasharray="4 6"/>
+
+  <!-- Leaf 4.1 (~140px) Leaning Inwards -->
+  <g transform="translate(1380, 140) rotate(-32)">
+    <path d="M 22 25 C 10 12, 0 5, 0 0" stroke="#0f172a" stroke-width="1.8" stroke-opacity="0.12"/>
+    <use href="#master-daun-ubi" transform="scale(0.9)"/>
+  </g>
+  <use href="#isen-cecek-3" transform="translate(1310, 190)"/>
+
+  <!-- Tendril 4.1 (~420px) -->
+  <use href="#ukel-tendril" transform="translate(1460, 400) scale(-1.1, 1.1)"/>
+  <use href="#pucuk-daun-ubi" transform="translate(1490, 460) rotate(55) scale(0.72)"/>
+
+  <!-- Leaf 4.2 (~740px) Leaning Outwards -->
+  <g transform="translate(1340, 740) rotate(30)">
+    <path d="M -22 25 C -10 12, 0 5, 0 0" stroke="#0f172a" stroke-width="1.8" stroke-opacity="0.12"/>
+    <use href="#master-daun-ubi" transform="scale(0.95)"/>
+  </g>
+  <use href="#isen-cecek-3" transform="translate(1415, 780)"/>
+
+  <!-- Leaf 4.3 (~1080px) Leaning Inwards -->
+  <g transform="translate(1410, 1080) rotate(-22)">
+    <path d="M 20 22 C 10 10, 0 5, 0 0" stroke="#0f172a" stroke-width="1.8" stroke-opacity="0.12"/>
+    <use href="#master-daun-ubi" transform="scale(0.82)"/>
+  </g>
+</svg>

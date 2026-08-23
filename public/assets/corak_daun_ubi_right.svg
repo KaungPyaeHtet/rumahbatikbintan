@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 1800" width="320" height="1800" fill="none">
+  <defs>
+    <!-- 5-Lobed Cassava / Daun Ubi Leaf Symbol -->
+    <g id="daun-ubi-r">
+      <!-- Center Leaflet -->
+      <path d="M 0 0 C -12 -18 -16 -42 0 -68 C 16 -42 12 -18 0 0 Z" fill="#b45309" fill-opacity="0.07" stroke="#b45309" stroke-width="1.5" stroke-opacity="0.15"/>
+      <path d="M 0 0 L 0 -60" stroke="#b45309" stroke-width="1.2" stroke-opacity="0.18"/>
+      <!-- Top-Left Leaflet -->
+      <path d="M 0 0 C -22 -8 -42 -22 -48 -46 C -32 -48 -16 -32 0 0 Z" fill="#b45309" fill-opacity="0.07" stroke="#b45309" stroke-width="1.5" stroke-opacity="0.15"/>
+      <path d="M 0 0 L -42 -40" stroke="#b45309" stroke-width="1.2" stroke-opacity="0.18"/>
+      <!-- Top-Right Leaflet -->
+      <path d="M 0 0 C 22 -8 42 -22 48 -46 C 32 -48 16 -32 0 0 Z" fill="#b45309" fill-opacity="0.07" stroke="#b45309" stroke-width="1.5" stroke-opacity="0.15"/>
+      <path d="M 0 0 L 42 -40" stroke="#b45309" stroke-width="1.2" stroke-opacity="0.18"/>
+      <!-- Bottom-Left Leaflet -->
+      <path d="M 0 0 C -24 6 -48 4 -62 -14 C -48 -26 -28 -16 0 0 Z" fill="#b45309" fill-opacity="0.06" stroke="#b45309" stroke-width="1.5" stroke-opacity="0.15"/>
+      <path d="M 0 0 L -54 -12" stroke="#b45309" stroke-width="1.2" stroke-opacity="0.18"/>
+      <!-- Bottom-Right Leaflet -->
+      <path d="M 0 0 C 24 6 48 4 62 -14 C 48 -26 28 -16 0 0 Z" fill="#b45309" fill-opacity="0.06" stroke="#b45309" stroke-width="1.5" stroke-opacity="0.15"/>
+      <path d="M 0 0 L 54 -12" stroke="#b45309" stroke-width="1.2" stroke-opacity="0.18"/>
+      <!-- Small Petiole Base -->
+      <circle cx="0" cy="0" r="3" fill="#b45309" fill-opacity="0.25"/>
+    </g>
+
+    <!-- Smaller Young Leaflet -->
+    <g id="pucuk-ubi-muda-r">
+      <path d="M 0 0 C -8 -12 -12 -28 0 -45 C 12 -28 8 -12 0 0 Z" fill="#b45309" fill-opacity="0.07" stroke="#b45309" stroke-width="1.2" stroke-opacity="0.16"/>
+      <path d="M 0 0 C -15 -5 -28 -15 -32 -30 C -21 -32 -11 -21 0 0 Z" fill="#b45309" fill-opacity="0.06" stroke="#b45309" stroke-width="1.2" stroke-opacity="0.16"/>
+      <path d="M 0 0 C 15 -5 28 -15 32 -30 C 21 -32 11 -21 0 0 Z" fill="#b45309" fill-opacity="0.06" stroke="#b45309" stroke-width="1.2" stroke-opacity="0.16"/>
+      <circle cx="0" cy="0" r="2.5" fill="#b45309" fill-opacity="0.25"/>
+    </g>
+
+    <!-- Isen-Isen Dots -->
+    <g id="isen-dots-r">
+      <circle cx="0" cy="0" r="2" fill="#b45309" fill-opacity="0.2"/>
+      <circle cx="-8" cy="-6" r="1.5" fill="#b45309" fill-opacity="0.15"/>
+      <circle cx="7" cy="8" r="1.5" fill="#b45309" fill-opacity="0.15"/>
+      <circle cx="-12" cy="10" r="1.2" fill="#b45309" fill-opacity="0.12"/>
+    </g>
+  </defs>
+
+  <!-- ============================================ -->
+  <!-- MAIN TRAILING VINE (SULUR MENJALAR KANAN)    -->
+  <!-- ============================================ -->
+  <!-- Primary Vine Stem with graceful S-curves -->
+  <path d="M 260 0 
+           C 190 190, 280 340, 200 520 
+           C 140 680, 270 840, 180 1020 
+           C 120 1180, 270 1360, 190 1540 
+           C 140 1680, 240 1770, 210 1800" 
+        stroke="#b45309" stroke-width="2" stroke-opacity="0.15" stroke-dasharray="8 4" stroke-linecap="round"/>
+
+  <!-- Secondary subtle tendril -->
+  <path d="M 240 0 
+           C 290 160, 160 380, 250 560 
+           C 300 720, 150 900, 240 1080 
+           C 300 1240, 160 1420, 250 1600 
+           C 290 1710, 190 1790, 230 1800" 
+        stroke="#b45309" stroke-width="1.2" stroke-opacity="0.1" stroke-linecap="round"/>
+
+  <!-- ============================================ -->
+  <!-- SPACED-OUT DAUN UBI MOTIFS (KANAN)           -->
+  <!-- ============================================ -->
+
+  <!-- Node 1: Top Branch (~200px) - Leaning Left -->
+  <g transform="translate(210, 200) rotate(20)">
+    <path d="M 15 20 Q 0 10 0 0" stroke="#b45309" stroke-width="1.5" stroke-opacity="0.16"/>
+    <use href="#daun-ubi-r" transform="scale(0.9)"/>
+  </g>
+  <use href="#isen-dots-r" transform="translate(160, 230)"/>
+
+  <!-- Tendril Curl 1 (~360px) -->
+  <path d="M 250 340 C 220 330, 185 350, 195 380 C 205 405, 235 395, 230 375" stroke="#b45309" stroke-width="1.2" stroke-opacity="0.14"/>
+  <use href="#pucuk-ubi-muda-r" transform="translate(195, 380) rotate(-45) scale(0.7)"/>
+
+  <!-- Node 2: (~540px) - Leaning Right -->
+  <g transform="translate(230, 540) rotate(40)">
+    <path d="M -20 25 Q -10 10 0 0" stroke="#b45309" stroke-width="1.5" stroke-opacity="0.16"/>
+    <use href="#daun-ubi-r" transform="scale(0.88)"/>
+  </g>
+  <use href="#isen-dots-r" transform="translate(285, 570)"/>
+
+  <!-- Node 3: (~800px) - Leaning Left -->
+  <g transform="translate(165, 800) rotate(-30)">
+    <path d="M 20 20 Q 5 10 0 0" stroke="#b45309" stroke-width="1.5" stroke-opacity="0.16"/>
+    <use href="#daun-ubi-r" transform="scale(0.95)"/>
+  </g>
+  <use href="#isen-dots-r" transform="translate(105, 840)"/>
+
+  <!-- Tendril Curl 2 (~950px) -->
+  <path d="M 235 930 C 270 940, 300 970, 285 1000 C 270 1020, 240 1005, 250 985" stroke="#b45309" stroke-width="1.2" stroke-opacity="0.14"/>
+  <use href="#pucuk-ubi-muda-r" transform="translate(285, 1000) rotate(60) scale(0.75)"/>
+
+  <!-- Node 4: (~1140px) - Leaning Right -->
+  <g transform="translate(235, 1140) rotate(30)">
+    <path d="M -25 15 Q -10 10 0 0" stroke="#b45309" stroke-width="1.5" stroke-opacity="0.16"/>
+    <use href="#daun-ubi-r" transform="scale(0.9)"/>
+  </g>
+  <use href="#isen-dots-r" transform="translate(290, 1180)"/>
+
+  <!-- Node 5: (~1400px) - Leaning Left -->
+  <g transform="translate(155, 1400) rotate(-35)">
+    <path d="M 25 20 Q 10 10 0 0" stroke="#b45309" stroke-width="1.5" stroke-opacity="0.16"/>
+    <use href="#daun-ubi-r" transform="scale(0.9)"/>
+  </g>
+  <use href="#isen-dots-r" transform="translate(90, 1430)"/>
+
+  <!-- Tendril Curl 3 (~1560px) -->
+  <path d="M 245 1540 C 280 1555, 295 1590, 275 1615 C 255 1635, 230 1610, 240 1595" stroke="#b45309" stroke-width="1.2" stroke-opacity="0.14"/>
+  <use href="#pucuk-ubi-muda-r" transform="translate(275, 1615) rotate(45) scale(0.7)"/>
+
+  <!-- Node 6: (~1700px) - Leaning Center-Right -->
+  <g transform="translate(210, 1700) rotate(20)">
+    <path d="M -15 20 Q -5 10 0 0" stroke="#b45309" stroke-width="1.5" stroke-opacity="0.16"/>
+    <use href="#daun-ubi-r" transform="scale(0.85)"/>
+  </g>
+  <use href="#isen-dots-r" transform="translate(260, 1730)"/>
+</svg>

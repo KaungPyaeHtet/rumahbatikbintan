@@ -7,10 +7,10 @@
     <meta name="description" content="Rumah Batik Bintan dirintis sejak 2019 dan aktif berproduksi 2025 oleh Bapak Trimajniko (Miko). Menyediakan program Batik Experience (±2 Jam), produk batik tulis kontemporer, dan pelestarian motif Batik Manes Bintan.">
     <meta name="keywords" content="Rumah Batik Bintan, Batik Experience Bintan, Kelas Membatik 2 Jam Bintan, Bapak Trimajniko Miko, Batik Manes Bintan, Eduwisata Batik Bintan, Wisata Ekang Anculai">
 
-    <!-- Google Fonts: Montserrat & Poppins -->
+    <!-- Google Fonts: Cinzel Decorative, Montserrat & Poppins -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500&family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500&family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
 
     <!-- Bootstrap 5 CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -26,38 +26,38 @@
            GLOBAL RESET, WIDE LAYOUT & SLEEK COLOR PALETTE
            ========================================= */
         :root {
-            /* Sleek Charcoal Obsidian (Replacing Heavy Green) */
-            --primary: #1e2229;
-            --primary-dark: #14171c;
-            --primary-light: rgba(30, 34, 41, 0.08);
+            /* Ultra-Clean Deep Slate Navy (Architectural & Ultra-Clean) */
+            --primary: #0f172a;
+            --primary-dark: #090d16;
+            --primary-light: rgba(15, 23, 42, 0.06);
 
-            /* Rich Sogan Gold / Warm Amber Accent (Replacing dull terracotta) */
-            --accent: #d97706;
-            --accent-dark: #b45309;
+            /* Refined Luxury Gold Accent */
+            --accent: #c59b27;
+            --accent-dark: #a6801c;
 
-            /* Sogan Gold Highlight */
-            --accent-warm: #fbbf24;
+            /* Golden Highlight */
+            --accent-warm: #d4af37;
 
-            /* Clean Neutral & Backgrounds */
-            --dark: #1c1e21;
-            --dark-bg: #121417;
-            --bg-warm: #fcfbfa;     /* Soft luxury off-white */
-            --bg-cool: #f4f6f8;     /* Clean light grey */
+            /* Ultra-Clean Pure & Crisp Neutral Backgrounds */
+            --dark: #0f172a;
+            --dark-bg: #090d16;
+            --bg-warm: #ffffff;     /* Pure Crisp White Canvas */
+            --bg-cool: #f8fafc;     /* Clean Porcelain Gray Surface */
             --white: #ffffff;
-            --gray-100: #f7f8f9;
-            --gray-200: #e9ecef;
-            --gray-300: #dee2e6;
-            --gray-500: #8c959f;
-            --text-secondary: #57606a;
+            --gray-100: #f8fafc;
+            --gray-200: #e2e8f0;
+            --gray-300: #cbd5e1;
+            --gray-500: #64748b;
+            --text-secondary: #475569;
 
-            /* Radius & Shadow */
+            /* Radius & Modern Soft Shadows */
             --radius-sm: 8px;
             --radius-md: 16px;
             --radius-lg: 22px;
             --radius-xl: 28px;
-            --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.05);
-            --shadow-hover: 0 12px 35px rgba(0, 0, 0, 0.09);
-            --shadow-heavy: 0 15px 40px rgba(0, 0, 0, 0.12);
+            --shadow-card: 0 4px 20px rgba(15, 23, 42, 0.05);
+            --shadow-hover: 0 12px 35px rgba(15, 23, 42, 0.09);
+            --shadow-heavy: 0 15px 40px rgba(15, 23, 42, 0.13);
             --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
         }
 
@@ -176,28 +176,37 @@
             background: var(--primary-dark);
             box-shadow: 0 4px 25px rgba(0, 0, 0, 0.3);
         }
+
+        .main-navbar .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: nowrap;
+            gap: 12px;
+        }
+
+        .navbar-brand {
+            display: inline-flex;
+            align-items: center;
+            flex-shrink: 0;
+            padding: 0;
+            margin: 0;
+            text-decoration: none;
+        }
+
         .navbar-brand-logo {
-            height: 55px;
+            height: 48px;
             width: auto;
+            max-height: 48px;
             object-fit: contain;
             display: block;
-            margin-right: 14px;
+            margin-right: 0;
             filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.35));
             transition: transform 0.3s ease;
         }
 
         .navbar-brand:hover .navbar-brand-logo {
-            transform: scale(1.05);
-        }
-
-        .navbar-brand-text {
-            font-size: 17px;
-            font-weight: 700;
-            letter-spacing: 0.5px;
-            color: #ffffff !important;
-            margin-left: 10px;
-            display: inline-block;
-            white-space: nowrap !important;
+            transform: scale(1.04);
         }
 
         .footer-logo-img {
@@ -210,19 +219,27 @@
         }
 
         /* Desktop Nav Links */
+        .desktop-nav-menu {
+            display: flex;
+            align-items: center;
+            flex-shrink: 0;
+            gap: 2px;
+        }
+
         .nav-link-custom {
             color: rgba(255, 255, 255, 0.88) !important;
-            font-size: 13.5px;
+            font-size: 13px;
             font-weight: 500;
-            letter-spacing: 0.3px;
-            padding: 8px 14px !important;
-            margin: 0 2px;
+            letter-spacing: 0.2px;
+            padding: 7px 10px !important;
+            margin: 0 1px;
             border-radius: 20px;
             position: relative;
             transition: var(--transition);
             display: inline-block;
             text-transform: none;
             white-space: nowrap !important;
+            flex-shrink: 0;
         }
 
         .nav-link-custom:hover {
@@ -231,20 +248,21 @@
         }
 
         .nav-cta-btn {
-            padding: 9px 24px;
+            padding: 8px 18px;
             border-radius: 50px;
             background: linear-gradient(135deg, #d97706 0%, #b45309 100%);
             border: 1px solid rgba(251, 191, 36, 0.5);
             color: #ffffff !important;
-            font-size: 13px;
+            font-size: 12.5px;
             font-weight: 600;
-            letter-spacing: 0.6px;
+            letter-spacing: 0.4px;
             transition: var(--transition);
             box-shadow: 0 4px 16px rgba(217, 119, 6, 0.35);
-            margin-left: 12px;
+            margin-left: 8px;
             display: inline-flex;
             align-items: center;
             white-space: nowrap !important;
+            flex-shrink: 0;
         }
 
         .nav-cta-btn:hover {
@@ -252,6 +270,47 @@
             border-color: rgba(251, 191, 36, 0.85);
             transform: translateY(-2px);
             box-shadow: 0 6px 22px rgba(217, 119, 6, 0.5);
+        }
+
+        /* Large screens (>=1280px) */
+        @media (min-width: 1280px) {
+            .navbar-brand-logo {
+                height: 52px;
+                max-height: 52px;
+            }
+            .desktop-nav-menu {
+                gap: 4px;
+            }
+            .nav-link-custom {
+                font-size: 13.5px;
+                padding: 8px 13px !important;
+            }
+            .nav-cta-btn {
+                padding: 9px 22px;
+                font-size: 13px;
+                margin-left: 10px;
+            }
+        }
+
+        /* Medium laptop / tablet landscape (992px - 1199.98px) */
+        @media (min-width: 992px) and (max-width: 1199.98px) {
+            .navbar-brand-logo {
+                height: 42px;
+                max-height: 42px;
+            }
+            .desktop-nav-menu {
+                gap: 0px;
+            }
+            .nav-link-custom {
+                font-size: 11.5px;
+                padding: 5px 6px !important;
+                letter-spacing: 0;
+            }
+            .nav-cta-btn {
+                padding: 6px 12px;
+                font-size: 11.5px;
+                margin-left: 4px;
+            }
         }
 
         /* Mobile Sidebar */
@@ -392,13 +451,25 @@
             inset: 0;
             z-index: 0;
             overflow: hidden;
+            background-color: #101216;
         }
 
-        .hero-bg-img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            object-position: center 25%;
+        .hero-slide {
+            position: absolute;
+            inset: 0;
+            background-size: cover;
+            background-position: center center;
+            opacity: 0;
+            transform: scale(1.08);
+            transition: opacity 1.8s ease-in-out, transform 7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            will-change: opacity, transform;
+            z-index: 0;
+        }
+
+        .hero-slide.active {
+            opacity: 1;
+            transform: scale(1);
+            z-index: 1;
         }
 
         .hero-overlay {
@@ -406,11 +477,11 @@
             inset: 0;
             background: linear-gradient(
                 160deg,
-                rgba(16, 18, 22, 0.82) 0%,
-                rgba(28, 32, 38, 0.70) 50%,
-                rgba(14, 16, 20, 0.88) 100%
+                rgba(14, 16, 20, 0.85) 0%,
+                rgba(24, 28, 34, 0.72) 50%,
+                rgba(10, 12, 16, 0.90) 100%
             );
-            z-index: 1;
+            z-index: 2;
         }
 
         .hero-section .container {
@@ -447,13 +518,15 @@
         }
 
         .hero-main-title {
-            font-size: 42px;
-            font-weight: 800;
+            font-family: 'Cinzel Decorative', serif;
+            font-size: 40px;
+            font-weight: 700;
             color: #ffffff;
-            letter-spacing: 1.2px;
+            letter-spacing: 1.5px;
             text-transform: uppercase;
-            line-height: 1.2;
-            margin-bottom: 16px;
+            line-height: 1.3;
+            margin-bottom: 18px;
+            text-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
         }
 
         .hero-lead-text {
@@ -528,6 +601,61 @@
             box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
         }
 
+        /* Hero Trust Stats Ticker */
+        .hero-trust-ticker {
+            display: inline-flex;
+            align-items: center;
+            background: rgba(15, 23, 42, 0.65);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 50px;
+            padding: 10px 24px;
+            margin-top: 32px;
+            gap: 20px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .trust-ticker-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .trust-ticker-item .ticker-num {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 15px;
+            font-weight: 800;
+            color: #fbbf24;
+            letter-spacing: 0.5px;
+        }
+
+        .trust-ticker-item .ticker-label {
+            font-size: 12px;
+            font-weight: 500;
+            color: rgba(255, 255, 255, 0.85);
+            letter-spacing: 0.3px;
+        }
+
+        .trust-ticker-divider {
+            width: 1px;
+            height: 22px;
+            background: rgba(255, 255, 255, 0.18);
+        }
+
+        @media (max-width: 767.98px) {
+            .hero-trust-ticker {
+                flex-direction: column;
+                align-items: flex-start;
+                border-radius: 16px;
+                padding: 14px 18px;
+                gap: 10px;
+            }
+            .trust-ticker-divider {
+                display: none;
+            }
+        }
+
 
 
         .hero-scroll-indicator {
@@ -588,106 +716,328 @@
         }
 
         /* =========================================
-           C. MENGAPA KAMI (Line-Art Batik Banner & Dynamic 4-Photo Stack)
+           C. TENTANG KAMI & BATIK MANES (RUMAH BATIK PALBATU DESIGN)
            ========================================= */
-        .mosaic-collage-container {
+        section.about {
+            padding: 85px 0;
+            background-color: #ffffff;
             position: relative;
-            width: 100%;
-            height: 420px;
+        }
+
+        section.about .section-heading h2 {
+            text-align: center;
+            line-height: 1.2;
+            margin-top: 0;
+            margin-bottom: 40px;
+            padding-bottom: 15px;
+            font-size: 32px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: #191a20;
+            position: relative;
+        }
+
+        section.about .section-heading h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 70px;
+            height: 3.5px;
+            background: var(--accent);
+            border-radius: 2px;
+        }
+
+        section.about .gambar {
+            position: relative;
             display: flex;
             align-items: center;
             justify-content: center;
         }
 
-        /* Line-Art Outline Batik Banner (Tanpa Diwarnai, Garis Outline Bersih) */
-        .mosaic-batik-frame {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
+        section.about .gambar img {
+            width: 100%;
+            max-width: 580px;
+            height: auto;
+            object-fit: contain;
+            border: none;
+            box-shadow: none;
+        }
+
+        /* Motif Art Frame with 100% Identical Master Vector Background */
+        .motif-art-frame {
+            position: relative;
             width: 100%;
             max-width: 540px;
-            height: 380px;
-            z-index: 1;
-            opacity: 0.95;
-            mix-blend-mode: multiply;
+            aspect-ratio: 16 / 10;
             display: flex;
             align-items: center;
             justify-content: center;
-            pointer-events: none;
+            margin: 0 auto;
         }
 
-        .mosaic-frame-img {
-            width: 100%;
-            height: 100%;
-            object-fit: contain;
-        }
-
-        /* Spacious 4-Photo Energetic Stack Container */
-        .mosaic-cluster {
-            position: relative;
-            width: 390px;
-            height: 290px;
-            z-index: 10;
-        }
-
-        /* Clean Photo Items with Energetic Rotations */
-        .mosaic-item {
+        .motif-art-bg {
             position: absolute;
-            border-radius: 8px !important;
-            overflow: hidden;
-            border: 3px solid #ffffff;
-            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.22);
-            transition: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+            top: 50%;
+            left: 0;
+            right: 0;
+            transform: translateY(-50%);
+            height: 100%;
+            background-image: url('assets/batik_vector_band.png');
+            background-repeat: no-repeat;
+            background-position: center center;
+            background-size: contain;
+            pointer-events: none;
+            z-index: 1;
         }
 
-        .mosaic-item img {
+        .motif-art-cloth {
+            position: relative;
+            z-index: 2;
+            width: 62%;
+            height: 84%;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 14px 34px rgba(0, 0, 0, 0.16);
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+        }
+
+        .motif-art-frame:hover .motif-art-cloth {
+            transform: translateY(-4px) scale(1.02);
+            box-shadow: 0 20px 42px rgba(0, 0, 0, 0.22);
+        }
+
+        .motif-art-cloth img {
             width: 100%;
             height: 100%;
             object-fit: cover;
+            display: block;
         }
 
-        .mosaic-item:hover {
-            z-index: 30 !important;
-            transform: scale(1.08) translateY(-5px) rotate(0deg) !important;
-            box-shadow: 0 16px 38px rgba(0, 0, 0, 0.32);
+        section.about .about-text-content {
+            padding-left: 20px;
         }
 
-        /* 4 Energetic Stacked Positions */
-        .item-1 {
-            top: 15px;
-            left: 15px;
-            width: 185px;
-            height: 145px;
-            z-index: 3;
-            transform: rotate(-2.5deg);
+        @media (max-width: 991.98px) {
+            section.about .about-text-content {
+                padding-left: 0;
+                margin-top: 32px;
+            }
+            section.about .section-heading h2 {
+                font-size: 26px;
+                margin-bottom: 30px;
+            }
         }
 
-        .item-2 {
-            top: 5px;
-            right: 15px;
-            width: 175px;
-            height: 140px;
-            z-index: 4;
-            transform: rotate(2.5deg);
+        section.about .about-text-content p {
+            margin-top: 0;
+            font-size: 15.5px;
+            text-align: justify;
+            font-weight: 400;
+            line-height: 1.95;
+            color: #2a2a2a;
+            margin-bottom: 16px;
         }
 
-        .item-3 {
-            bottom: 15px;
-            left: 25px;
-            width: 170px;
-            height: 135px;
-            z-index: 5;
-            transform: rotate(1.5deg);
+        section.about .about-text-content p strong {
+            font-weight: 700;
+            color: #191a20;
         }
 
-        .item-4 {
-            bottom: 5px;
-            right: 20px;
-            width: 180px;
-            height: 135px;
-            z-index: 6;
-            transform: rotate(-2deg);
+        /* =========================================
+           C1. BATIK MANES SHOWCASE (CLEAN & EDITORIAL)
+           ========================================= */
+        .batik-manes-section {
+            background-color: #f8fafc;
+            border-top: 1px solid #e2e8f0;
+            border-bottom: 1px solid #e2e8f0;
+            padding: 85px 0 75px 0;
+            position: relative;
+        }
+
+        .batik-manes-section .container {
+            position: relative;
+            z-index: 2;
+        }
+
+        .batik-manes-section .section-subtitle-lead {
+            max-width: 620px;
+            font-size: 15px;
+            line-height: 1.75;
+            color: #64748b;
+            text-align: center;
+        }
+
+        .motif-editorial-row {
+            margin-bottom: 45px;
+        }
+
+        .motif-editorial-row:last-child {
+            margin-bottom: 0;
+        }
+
+        .motif-visual-wrapper {
+            position: relative;
+            width: 100%;
+            max-width: 480px;
+            margin: 0 auto;
+            border-radius: 12px;
+            overflow: hidden;
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+        }
+
+        .motif-visual-wrapper img {
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            object-fit: cover;
+            display: block;
+        }
+
+        .motif-content-box {
+            padding: 0 24px;
+        }
+
+        .motif-item-title {
+            font-family: 'Plus Jakarta Sans', 'Montserrat', sans-serif !important;
+            font-size: 22px;
+            font-weight: 700;
+            color: #0f172a;
+            line-height: 1.35;
+            margin-bottom: 14px;
+        }
+
+        .motif-item-desc {
+            font-size: 15px;
+            font-weight: 400;
+            line-height: 1.85;
+            color: #334155;
+            text-align: justify;
+            margin-bottom: 0;
+        }
+
+        .motif-item-desc strong {
+            font-weight: 600;
+            color: #0f172a;
+        }
+
+        @media (max-width: 991.98px) {
+            .batik-manes-section {
+                padding: 60px 0;
+            }
+            .motif-content-box {
+                padding: 0;
+                margin-top: 20px;
+            }
+            .motif-item-title {
+                font-size: 19px;
+            }
+            .motif-editorial-row {
+                margin-bottom: 35px;
+            }
+        }
+
+
+
+        /* =========================================
+           BATIK MANES INTERACTIVE 5-MOTIF SHOWCASE
+           ========================================= */
+        .batik-manes-section {
+            background-color: #fafbfc;
+            border-top: 1px solid var(--gray-200);
+            border-bottom: 1px solid var(--gray-200);
+        }
+
+        .motif-tab-btn {
+            background: transparent;
+            border: 1px solid transparent;
+            padding: 8px 18px;
+            border-radius: 50px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #4b5563;
+            transition: all 0.25s ease;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .motif-tab-btn .motif-tab-num {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--accent);
+            margin-right: 4px;
+        }
+
+        .motif-tab-btn:hover {
+            color: #111827;
+            background: rgba(0, 0, 0, 0.04);
+        }
+
+        .motif-tab-btn.active {
+            background: #ffffff;
+            color: #111827;
+            border-color: var(--gray-300);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            font-weight: 700;
+        }
+
+        .motif-featured-img {
+            width: 100%;
+            max-width: 540px;
+            aspect-ratio: 4 / 3;
+            object-fit: cover;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+            transition: transform 0.4s ease;
+        }
+
+        .motif-featured-img:hover {
+            transform: scale(1.02);
+        }
+
+        .motif-kicker {
+            font-size: 11.5px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--accent);
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .motif-title-large {
+            font-size: 26px;
+            font-weight: 800;
+            color: #191a20;
+            line-height: 1.3;
+        }
+
+        .motif-desc-lead {
+            font-size: 15px;
+            color: #374151;
+            line-height: 1.9;
+            text-align: justify;
+        }
+
+        .motif-arrow-btn {
+            background: #ffffff;
+            border: 1px solid var(--gray-300);
+            border-radius: 50px;
+            padding: 7px 18px;
+            font-size: 12.5px;
+            font-weight: 600;
+            color: #374151;
+            transition: all 0.25s ease;
+            cursor: pointer;
+        }
+
+        .motif-arrow-btn:hover {
+            background: #f3f4f6;
+            border-color: #9ca3af;
+            color: #111827;
         }
 
         .about-badge {
@@ -1068,8 +1418,8 @@
 
         /* Staggered Offset Layout for Event Cards (Kartu Kanan Berselang-Seling Turun Ke Bawah) */
         @media (min-width: 992px) {
-            .events-section .row > div:nth-child(even) {
-                transform: translateY(55px);
+            .event-col-right-staggered {
+                padding-top: 60px;
             }
         }
 
@@ -1079,12 +1429,11 @@
             overflow: hidden;
             box-shadow: 0 4px 18px rgba(0, 0, 0, 0.04);
             border: 1px solid var(--gray-200);
-            transition: all 0.3s ease;
+            transition: border-color 0.25s ease, box-shadow 0.25s ease;
         }
 
         .event-card:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
             border-color: var(--accent);
         }
 
@@ -1099,11 +1448,6 @@
             width: 100%;
             height: 100%;
             object-fit: cover;
-            transition: transform 0.5s ease;
-        }
-
-        .event-card:hover .event-img-wrap img {
-            transform: scale(1.04);
         }
 
         .event-year-badge {
@@ -1214,6 +1558,62 @@
             transform: translate(-50%, -50%) scale(1.1);
             background: var(--accent-warm);
             color: var(--white);
+        }
+
+        /* =========================================
+           GALERI SECTION - CLEAN & PROFESSIONAL
+           ========================================= */
+        .gallery-section {
+            position: relative;
+            padding: 85px 0 80px 0;
+            background-color: #f8fafc;
+            border-top: 1px solid #e2e8f0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .gallery-clean-card {
+            position: relative;
+            border-radius: 10px;
+            overflow: hidden;
+            background: #ffffff;
+            height: 220px;
+            aspect-ratio: 4 / 3;
+            border: 1px solid #e2e8f0;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+        }
+
+        .gallery-clean-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+            border-color: #cbd5e1;
+        }
+
+        .gallery-clean-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .gallery-clean-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(15, 23, 42, 0.7) 0%, transparent 60%);
+            display: flex;
+            align-items: flex-end;
+            justify-content: flex-end;
+            padding: 10px 12px;
+        }
+
+        .gallery-clean-date {
+            background: rgba(15, 23, 42, 0.85);
+            color: #ffffff;
+            font-size: 11px;
+            font-weight: 500;
+            padding: 3px 10px;
+            border-radius: 4px;
+            letter-spacing: 0.3px;
         }
 
         /* =========================================
@@ -1504,9 +1904,9 @@
     <div class="topbar-header">
         <div class="container d-flex justify-content-end align-items-center">
             <div class="topbar-socials">
-                <a href="https://instagram.com" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-                <a href="https://youtube.com" target="_blank" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
-                <a href="mailto:rumahbatikbintan.official@gmail.com" aria-label="Email"><i class="far fa-envelope"></i></a>
+                <a href="https://www.instagram.com/rumahbatik_bintan?utm_source=ig_web_button_share_sheet&igsi=ZDNlZDc0MzIxNw==" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="https://youtube.com/@rumahbatikbintan?si=iLgcUodFtjie7UJV" target="_blank" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                <a href="mailto:officialrumahbatik@gmail.com" aria-label="Email"><i class="far fa-envelope"></i></a>
                 <a href="https://facebook.com" target="_blank" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
             </div>
         </div>
@@ -1517,12 +1917,11 @@
     <!-- ============================================ -->
     <nav class="navbar navbar-expand-lg main-navbar" id="mainNavbar">
         <div class="container">
-            <a class="navbar-brand d-flex align-items-center" href="#home">
+            <a class="navbar-brand" href="#home" aria-label="Rumah Batik Bintan">
                 <img src="assets/logo_rbb_cropped.png" alt="Rumah Batik Bintan" class="navbar-brand-logo">
-                <span class="navbar-brand-text">Rumah Batik Bintan</span>
             </a>
 
-            <div class="d-none d-lg-flex align-items-center ms-auto">
+            <div class="d-none d-lg-flex align-items-center ms-auto desktop-nav-menu">
                 <a href="#home" class="nav-link-custom">Beranda</a>
                 <a href="#profile" class="nav-link-custom">Profil</a>
                 <a href="#workshop" class="nav-link-custom">Workshop</a>
@@ -1569,8 +1968,12 @@
     <!-- B. HERO SECTION                             -->
     <!-- ============================================ -->
     <section id="home" class="hero-section">
-        <div class="hero-bg">
-            <img src="assets/hero_photo.png" alt="Rumah Batik Bintan" class="hero-bg-img">
+        <div class="hero-bg" id="heroBgSlideshow">
+            <div class="hero-slide active" style="background-image: url('assets/hero_banner.png');"></div>
+            <div class="hero-slide" style="background-image: url('assets/activity_1.png');"></div>
+            <div class="hero-slide" style="background-image: url('assets/activity_2.png');"></div>
+            <div class="hero-slide" style="background-image: url('assets/activity_3.png');"></div>
+            <div class="hero-slide" style="background-image: url('assets/workshop_event.png');"></div>
         </div>
         <div class="hero-overlay"></div>
 
@@ -1582,7 +1985,7 @@
                 <h1 class="hero-main-title">RUMAH BATIK BINTAN</h1>
                 
                 <p class="hero-lead-text">
-                    Melestarikan warisan seni batik tulis kontemporer Indonesia melalui eduwisata inklusif di Kabupaten Bintan. <span class="hero-tagline-accent">“Ingat ya, Batik itu dicanting bukan diprint!”</span>
+                    <span class="hero-tagline-accent">enjoy with art</span>
                 </p>
 
                 <div class="d-flex flex-wrap gap-3 align-items-center mt-4">
@@ -1598,50 +2001,138 @@
     </section>
 
     <!-- ============================================ -->
-    <!-- C. MENGAPA KAMI                              -->
+    <!-- C. TENTANG KAMI                              -->
     <!-- ============================================ -->
-    <section id="profile" class="section-padding" style="background: var(--bg-cool);">
+    <section class="about" id="profile" style="background: linear-gradient(rgba(247,243,238,0.93), rgba(247,243,238,0.90)), url('assets/activity_1.png'); background-size: cover; background-position: center;">
         <div class="container">
-            <h2 class="section-header-title text-center mb-5">Mengapa Kami?</h2>
-            
-            <div class="row g-5 align-items-center">
-                <!-- Left: Mosaic Photo Cluster on Batik Pattern Frame (Match Reference Screenshot) -->
-                <!-- Left: Line-Art Batik Frame with Dynamic 4-Photo Stack -->
-                <div class="col-lg-6 reveal">
-                    <div class="mosaic-collage-container">
-                        <!-- Line-Art Batik Frame Banner Background (Garis-garis Outline Tanpa Diwarnai) -->
-                        <div class="mosaic-batik-frame">
-                            <img src="assets/batik_pattern_frame.png" alt="Batik Line Art Pattern" class="mosaic-frame-img">
-                        </div>
+            <div class="about-section-header">
+                <h2 class="about-main-title">PROFIL RUMAH BATIK BINTAN</h2>
+                <div class="about-title-underline"></div>
+            </div>
 
-                        <!-- Energetic 4-Photo Overlapping Stack (Simpel, Lapang & Bersemangat) -->
-                        <div class="mosaic-cluster">
-                            <div class="mosaic-item item-1">
-                                <img src="assets/brand_profile.png" alt="Workshop Membatik">
-                            </div>
-                            <div class="mosaic-item item-2">
-                                <img src="assets/activity_1.png" alt="Proses Canting Batik">
-                            </div>
-                            <div class="mosaic-item item-3">
-                                <img src="assets/activity_2.png" alt="Kelas Membatik Inklusif">
-                            </div>
-                            <div class="mosaic-item item-4">
-                                <img src="assets/activity_3.png" alt="Hasil Batik Tulis">
-                            </div>
+            <div class="row align-items-center">
+                <!-- Left: Single Clean Photo Showcase -->
+                <div class="col-lg-6 mb-4 mb-lg-0">
+                    <div class="about-photo-wrapper">
+                        <img src="assets/about_rbb.png" alt="Tentang Rumah Batik Bintan" loading="lazy">
+                    </div>
+                </div>
+
+                <!-- Right: Clean Editorial Narrative -->
+                <div class="col-lg-6">
+                    <div class="about-text-clean">
+                        <p>
+                            <strong>Rumah Batik Bintan</strong> dirintis sejak tahun <strong>2019</strong> dan mulai aktif berproduksi penuh pada tahun <strong>2025</strong> oleh <strong>Bapak Trimajniko (Miko)</strong> di Desa Wisata Ekang Anculai, Kabupaten Bintan. Kami menawarkan berbagai macam kelas membatik untuk semua kalangan tidak terkecuali kawan disabilitas, pejuang kanker, serta para ibu lokal di Bintan.
+                        </p>
+                        
+                        <p>
+                            Melalui program unggulan <strong>Batik Experience (±2 Jam)</strong>, kami selalu senantiasa memberikan pembelajaran dan memastikan Anda memiliki pengalaman membatik yang tak terlupakan. Kami juga menawarkan penjualan batik berkualitas tinggi bermotif khas <strong>Batik Manes Bintan</strong> yang dibuat oleh para seniman terampil. Dapatkan karya batik eksklusif dan jadilah promotor budaya Indonesia yang menakjubkan ini.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================ -->
+    <!-- C1. MAHAKARYA BATIK MANES (5 MOTIF KHAS)     -->
+    <!-- ============================================ -->
+    <section class="batik-manes-section" id="batik-manes">
+        <div class="container">
+            <div class="about-section-header">
+                <h2 class="about-main-title">BATIK MANES BINTAN</h2>
+                <div class="about-title-underline"></div>
+                <p class="section-subtitle-lead mt-3 mx-auto">
+                    Karya seni canting tulis kontemporer yang merekam kearifan lokal, flora maritim, dan filosofi kebudayaan Melayu Kepulauan Riau.
+                </p>
+            </div>
+
+            <div class="motifs-showcase-list">
+                <!-- Motif 1 -->
+                <div class="row align-items-center motif-editorial-row">
+                    <div class="col-lg-6 mb-4 mb-lg-0">
+                        <div class="motif-visual-wrapper">
+                            <img src="assets/batik_manes_daun_sireh.jpg" alt="Daun Sireh & Tampuk Manggis" loading="lazy">
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="motif-content-box">
+                            <h3 class="motif-item-title">Daun Sireh &amp; Tampuk Manggis</h3>
+                            <p class="motif-item-desc">
+                                Dalam adat Melayu Bintan, <strong>Daun Sirih</strong> melambangkan pemuliaan tertinggi saat bersilaturahmi serta kerendahan hati: semakin tinggi sulurnya memanjat pepohonan, semakin ia menunduk meneduhkan sekitarnya. Dipadukan dengan <strong>Tampuk Manggis</strong> yang jumlah kelopak luarnya selalu sama persis dengan jumlah ulas di dalamnya, motif ini menegaskan falsafah kejujuran nurani: keselarasan antara apa yang tersirat di luar dengan apa yang ada di dalam hati.
+                            </p>
                         </div>
                     </div>
                 </div>
 
-                <!-- Right: Text Description (Clean & Static) -->
-                <div class="col-lg-6">
-                    <span class="d-block text-accent fw-bold small mb-2" style="letter-spacing: 1.5px; text-transform: uppercase; font-size: 12px; color: var(--accent);">SEJARAH & REKAM JEJAK (2019 — 2025)</span>
-                    <p style="font-size: 15.5px; color: var(--text-secondary); line-height: 1.8;" class="mb-3">
-                        <strong>Rumah Batik Bintan</strong> dirintis sejak tahun <strong>2019</strong> dan mulai aktif berproduksi penuh pada tahun <strong>2025</strong> oleh <strong>Bapak Trimajniko (Miko)</strong>, perantau berbakat asal Yogyakarta. Pak Miko membawa dedikasi seni canting Jawa untuk dipadukan secara eksklusif dengan ragam corak budaya Melayu Kabupaten Bintan.
-                    </p>
-                    <p style="font-size: 15.5px; color: var(--text-secondary); line-height: 1.8;" class="mb-0">
-                        Konsep yang kami tawarkan tidak hanya sekadar menjual produk pakaian batik berkualitas, melainkan menyajikan <strong>Batik Experience</strong> — pengalaman membatik interaktif eduwisata budaya inklusif yang melibatkan kawan disabilitas, pejuang kanker, serta para ibu lokal di Bintan.
-                    </p>
+                <!-- Motif 2 -->
+                <div class="row align-items-center motif-editorial-row">
+                    <div class="col-lg-6 order-lg-2 mb-4 mb-lg-0">
+                        <div class="motif-visual-wrapper">
+                            <img src="assets/batik_manes_gelombang_bahari.jpg" alt="Gelombang Selat Bintan & Lancang Kuning" loading="lazy">
+                        </div>
+                    </div>
+                    <div class="col-lg-6 order-lg-1">
+                        <div class="motif-content-box">
+                            <h3 class="motif-item-title">Gelombang Selat Bintan &amp; Lancang Kuning</h3>
+                            <p class="motif-item-desc">
+                                Terinspirasi dari letak geografis Bintan di jalur maritim perairan Nusantara. <strong>Gelombang laut</strong> yang beriak dinamis dipadukan dengan perahu <strong>Lancang Kuning</strong> melambangkan ketangguhan jiwa bahari, keteguhan hati dalam menghadapi dinamika kehidupan, serta komitmen menjaga marwah tanah kelahiran.
+                            </p>
+                        </div>
+                    </div>
                 </div>
+
+                <!-- Motif 3 -->
+                <div class="row align-items-center motif-editorial-row">
+                    <div class="col-lg-6 mb-4 mb-lg-0">
+                        <div class="motif-visual-wrapper">
+                            <img src="assets/batik_manes_bunga_gonggong.jpg" alt="Bunga Gonggong & Ekosistem Pesisir" loading="lazy">
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="motif-content-box">
+                            <h3 class="motif-item-title">Bunga Gonggong &amp; Ekosistem Pesisir</h3>
+                            <p class="motif-item-desc">
+                                <strong>Siput Gonggong</strong> (<em>Strombus canarium</em>) adalah fauna laut endemik khas Kabupaten Bintan. Motif ini merefleksikan identitas geografis daerah dan kearifan menjaga kelestarian ekosistem laut pesisir sebagai sumber kehidupan yang harus dirawat secara berkelanjutan.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Motif 4 -->
+                <div class="row align-items-center motif-editorial-row">
+                    <div class="col-lg-6 order-lg-2 mb-4 mb-lg-0">
+                        <div class="motif-visual-wrapper">
+                            <img src="assets/batik_manes_pucuk_rebung.jpg" alt="Pucuk Rebung Berakar Emas" loading="lazy">
+                        </div>
+                    </div>
+                    <div class="col-lg-6 order-lg-1">
+                        <div class="motif-content-box">
+                            <h3 class="motif-item-title">Pucuk Rebung Berakar Emas</h3>
+                            <p class="motif-item-desc">
+                                <strong>Pucuk Rebung</strong> merupakan ornamen klasik Melayu yang melambangkan proses bertumbuh dan harapan masa depan. Menggambarkan generasi penerus yang senantiasa bertumbuh inovatif menggapai cita-cita tinggi, namun tetap berakar kuat pada nilai-nilai adat dan moral leluhur.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Motif 5 -->
+                <div class="row align-items-center motif-editorial-row">
+                    <div class="col-lg-6 mb-4 mb-lg-0">
+                        <div class="motif-visual-wrapper">
+                            <img src="assets/batik_manes_rempah_nusantara.jpg" alt="Bunga Cengkeh & Jalur Rempah Nusantara" loading="lazy">
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="motif-content-box">
+                            <h3 class="motif-item-title">Bunga Cengkeh &amp; Jalur Rempah Nusantara</h3>
+                            <p class="motif-item-desc">
+                                Merekam jejak historis Kepulauan Riau dan Bintan sebagai bandar persinggahan perdagangan rempah dunia. <strong>Bunga Cengkeh</strong> melambangkan kehangatan silaturahmi, persaudaraan, dan keterbukaan dalam berniaga serta merajut kebudayaan.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
             </div>
         </div>
     </section>
@@ -1651,8 +2142,9 @@
     <!-- ============================================ -->
     <section id="shop" class="products-section section-padding">
         <div class="container">
-            <div class="d-flex justify-content-between align-items-center mb-5">
-                <h2 class="section-header-title mb-0" style="color: var(--white);">PRODUK TERLARIS</h2>
+            <div class="about-section-header mb-5">
+                <h2 class="about-main-title text-white">PRODUK TERLARIS</h2>
+                <div class="about-title-underline mx-auto"></div>
             </div>
 
             <div class="position-relative">
@@ -1780,7 +2272,7 @@
                 <!-- Left Column: Workshop & Partnership Cards -->
                 <div class="col-lg-6 reveal">
                     <!-- Card 1: Batik Experience 2 Jam -->
-                    <div class="workshop-card-bg-1 mb-4">
+                    <div class="workshop-card-bg-1 mb-4" style="background: linear-gradient(135deg, rgba(20, 24, 30, 0.84) 0%, rgba(12, 14, 18, 0.90) 100%), url('assets/activity_3.png'); background-size: cover; background-position: center;">
                         <span class="badge bg-warning text-dark px-3 py-1 rounded-pill mb-2 fw-bold" style="font-size: 11px; letter-spacing: 1px;">WISATA BUDAYA</span>
                         <h3 class="fw-bold mb-2" style="letter-spacing: 1px; text-transform: uppercase; font-size: 22px; text-shadow: 0 2px 8px rgba(0,0,0,0.5);">BATIK EXPERIENCE (DURASI ±2 JAM)</h3>
                         <p style="color: rgba(255,255,255,0.92); font-size: 14.5px;" class="mb-4">
@@ -1790,7 +2282,7 @@
                     </div>
 
                     <!-- Card 2: Kemitraan & Kerjasama -->
-                    <div class="workshop-card-bg-2">
+                    <div class="workshop-card-bg-2" style="background: linear-gradient(135deg, rgba(20, 24, 30, 0.84) 0%, rgba(12, 14, 18, 0.90) 100%), url('assets/workshop_event.png'); background-size: cover; background-position: center;">
                         <h3 class="fw-bold mb-3" style="letter-spacing: 1px; text-transform: uppercase; font-size: 22px; text-shadow: 0 2px 8px rgba(0,0,0,0.5);">KERJASAMA & KEMITRAAN</h3>
                         <p style="color: rgba(255,255,255,0.92); font-size: 14.5px;" class="mb-4">
                             Kami terbuka bekerja sama dengan travel agent, instansi, hotel, serta komunitas dalam melestarikan eduwisata batik di Kepulauan Riau.
@@ -1863,11 +2355,12 @@
             </div>
 
             <div class="row g-4">
-                <!-- Event Card 1 -->
+                <!-- Left Column (Event 1, 3) -->
                 <div class="col-lg-6">
-                    <div class="event-card">
+                    <!-- Event Card 1 -->
+                    <div class="event-card mb-4">
                         <div class="event-img-wrap">
-                            <img src="assets/activity_1.png" alt="Workshop di Kostu">
+                            <img src="assets/activity_1.png" alt="Workshop di Kostu" loading="lazy">
                             <span class="event-year-badge">Tahun 2024</span>
                         </div>
                         <div class="event-content-box">
@@ -1881,33 +2374,11 @@
                             </div>
                         </div>
                     </div>
-                </div>
 
-                <!-- Event Card 2 -->
-                <div class="col-lg-6">
-                    <div class="event-card">
+                    <!-- Event Card 3 -->
+                    <div class="event-card mb-4">
                         <div class="event-img-wrap">
-                            <img src="assets/activity_2.png" alt="Workshop Hotel Darmawangsa">
-                            <span class="event-year-badge">Tahun 2024</span>
-                        </div>
-                        <div class="event-content-box">
-                            <div class="event-date-col">
-                                <span class="event-month">APRIL</span>
-                                <span class="event-day">30</span>
-                            </div>
-                            <div class="event-info-col">
-                                <h4>Workshop Hotel Darmawangsa</h4>
-                                <p>Workshop bersama dengan PT.MERCK dan mitra komunitas budaya Indonesia</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Event Card 3 -->
-                <div class="col-lg-6">
-                    <div class="event-card">
-                        <div class="event-img-wrap">
-                            <img src="assets/activity_3.png" alt="Kelas Membatik Inklusif Bintan">
+                            <img src="assets/activity_3.png" alt="Kelas Membatik Inklusif Bintan" loading="lazy">
                             <span class="event-year-badge">Tahun 2024</span>
                         </div>
                         <div class="event-content-box">
@@ -1923,11 +2394,30 @@
                     </div>
                 </div>
 
-                <!-- Event Card 4 -->
-                <div class="col-lg-6">
-                    <div class="event-card">
+                <!-- Right Column (Event 2, 4) - Staggered Downward -->
+                <div class="col-lg-6 event-col-right-staggered">
+                    <!-- Event Card 2 -->
+                    <div class="event-card mb-4">
                         <div class="event-img-wrap">
-                            <img src="assets/workshop_event.png" alt="Pameran & Workshop Kebudayaan">
+                            <img src="assets/activity_2.png" alt="Workshop Hotel Darmawangsa" loading="lazy">
+                            <span class="event-year-badge">Tahun 2024</span>
+                        </div>
+                        <div class="event-content-box">
+                            <div class="event-date-col">
+                                <span class="event-month">APRIL</span>
+                                <span class="event-day">30</span>
+                            </div>
+                            <div class="event-info-col">
+                                <h4>Workshop Hotel Darmawangsa</h4>
+                                <p>Workshop bersama dengan PT.MERCK dan mitra komunitas budaya Indonesia</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Event Card 4 -->
+                    <div class="event-card mb-4">
+                        <div class="event-img-wrap">
+                            <img src="assets/workshop_event.png" alt="Pameran & Workshop Kebudayaan" loading="lazy">
                             <span class="event-year-badge">Tahun 2023</span>
                         </div>
                         <div class="event-content-box">
@@ -1946,7 +2436,85 @@
         </div>
     </section>
 
-    <!-- Visual Divider between EVENT & Contact -->
+    <!-- Visual Divider between Event & Gallery -->
+    <div style="width: 100%; height: 1px; background: linear-gradient(to right, transparent, rgba(0,0,0,0.08), rgba(0,0,0,0.12), rgba(0,0,0,0.08), transparent);"></div>
+
+    <!-- ============================================ -->
+    <!-- F1. GALERI (CLEAN & PROFESSIONAL)            -->
+    <!-- ============================================ -->
+    <section id="gallery" class="gallery-section reveal">
+        <div class="container">
+            <div class="about-section-header mb-5">
+                <h2 class="about-main-title">GALERI & DOKUMENTASI</h2>
+                <div class="about-title-underline mx-auto"></div>
+            </div>
+
+            <!-- Gallery Uniform Grid -->
+            <div class="row g-4" id="galleryGrid">
+                <!-- Card 1 -->
+                <div class="col-lg-3 col-md-4 col-sm-6">
+                    <div class="gallery-clean-card" onclick="openGalleryModal('assets/activity_3.png', '23 Aug 2026, 10:34')">
+                        <img src="assets/activity_3.png" alt="Mahakarya Batik Manes" class="gallery-clean-img" loading="lazy">
+                        <div class="gallery-clean-overlay">
+                            <span class="gallery-clean-date">23 Aug 2026, 10:34</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="col-lg-3 col-md-4 col-sm-6">
+                    <div class="gallery-clean-card" onclick="openGalleryModal('assets/workshop_event.png', '01 Aug 2026, 13:00')">
+                        <img src="assets/workshop_event.png" alt="Kunjungan Wisatawan Edukasi" class="gallery-clean-img" loading="lazy">
+                        <div class="gallery-clean-overlay">
+                            <span class="gallery-clean-date">01 Aug 2026, 13:00</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="col-lg-3 col-md-4 col-sm-6">
+                    <div class="gallery-clean-card" onclick="openGalleryModal('assets/hero_banner.png', '23 Aug 2026, 10:36')">
+                        <img src="assets/hero_banner.png" alt="Koleksi Warna Alami" class="gallery-clean-img" loading="lazy">
+                        <div class="gallery-clean-overlay">
+                            <span class="gallery-clean-date">23 Aug 2026, 10:36</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="col-lg-3 col-md-4 col-sm-6">
+                    <div class="gallery-clean-card" onclick="openGalleryModal('assets/activity_1.png', '23 Aug 2026, 10:40')">
+                        <img src="assets/activity_1.png" alt="Wisatawan Mancanegara Membatik" class="gallery-clean-img" loading="lazy">
+                        <div class="gallery-clean-overlay">
+                            <span class="gallery-clean-date">23 Aug 2026, 10:40</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 5 -->
+                <div class="col-lg-3 col-md-4 col-sm-6">
+                    <div class="gallery-clean-card" onclick="openGalleryModal('assets/activity_2.png', '23 Aug 2026, 10:42')">
+                        <img src="assets/activity_2.png" alt="Suasana Canting Sanggar" class="gallery-clean-img" loading="lazy">
+                        <div class="gallery-clean-overlay">
+                            <span class="gallery-clean-date">23 Aug 2026, 10:42</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 6 -->
+                <div class="col-lg-3 col-md-4 col-sm-6">
+                    <div class="gallery-clean-card" onclick="openGalleryModal('assets/workshop_event.png', '23 Aug 2026, 10:45')">
+                        <img src="assets/workshop_event.png" alt="Hasil Karya Batik Wisatawan" class="gallery-clean-img" loading="lazy">
+                        <div class="gallery-clean-overlay">
+                            <span class="gallery-clean-date">23 Aug 2026, 10:45</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Visual Divider between Gallery & Contact -->
     <div style="width: 100%; height: 1px; background: linear-gradient(to right, transparent, rgba(0,0,0,0.08), rgba(0,0,0,0.12), rgba(0,0,0,0.08), transparent);"></div>
 
     <!-- ============================================ -->
@@ -1990,7 +2558,7 @@
                         <div class="mb-4">
                             <h6 class="fw-bold text-white mb-2"><i class="fab fa-whatsapp me-2 text-accent"></i>Hubungi Kami:</h6>
                             <p class="mb-1"><a href="https://wa.me/6283165359785" target="_blank" class="text-white-50 text-decoration-none"><i class="fab fa-whatsapp me-2 text-success"></i>+62 831-6535-9785</a></p>
-                            <p class="mb-0 text-white-50"><i class="far fa-envelope me-2"></i>rumahbatikbintan.official@gmail.com</p>
+                            <p class="mb-0 text-white-50"><i class="far fa-envelope me-2"></i>officialrumahbatik@gmail.com</p>
                         </div>
                         <div>
                             <h6 class="fw-bold text-white mb-2"><i class="fas fa-map-marker-alt me-2 text-accent"></i>Alamat Sanggar:</h6>
@@ -2037,25 +2605,28 @@
             </div>
 
             <div class="footer-social-icons">
-                <a href="https://instagram.com" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-                <a href="https://youtube.com" target="_blank" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                <a href="https://www.instagram.com/rumahbatik_bintan?utm_source=ig_web_button_share_sheet&igsi=ZDNlZDc0MzIxNw==" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="https://youtube.com/@rumahbatikbintan?si=iLgcUodFtjie7UJV" target="_blank" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
                 <a href="https://wa.me/6283165359785" target="_blank" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
-                <a href="mailto:rumahbatikbintan.official@gmail.com" aria-label="Email"><i class="far fa-envelope"></i></a>
+                <a href="mailto:officialrumahbatik@gmail.com" aria-label="Email"><i class="far fa-envelope"></i></a>
                 <a href="https://facebook.com" target="_blank" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
             </div>
 
             <div class="footer-nav-links">
                 <a href="#home">Beranda</a>
-                <a href="#profile">Profil</a>
+                <a href="#profile">Tentang Kami</a>
+                <a href="#batik-manes">Batik Manes</a>
                 <a href="#workshop">Workshop</a>
                 <a href="#shop">Produk</a>
                 <a href="#events">Event</a>
                 <a href="#contact">Kontak</a>
             </div>
 
-            <p class="mb-0 text-white-50" style="font-size: 13.5px;">
-                Rumah Batik Bintan Copyright © 2026
-            </p>
+            <div class="pt-4 mt-4 border-top border-white border-opacity-10 text-center">
+                <p class="mb-0 text-white-50 small">
+                    © 2026 Rumah Batik Bintan. Seluruh hak cipta dilindungi undang-undang.
+                </p>
+            </div>
         </div>
     </footer>
 
@@ -2099,6 +2670,22 @@
                 clickable: true,
             },
         });
+
+        // ===========================
+        // 1.5. HERO BACKGROUND DYNAMIC SLIDESHOW (VIDEO-LIKE CROSSFADE)
+        // ===========================
+        (function initHeroSlideshow() {
+            var slides = document.querySelectorAll('#heroBgSlideshow .hero-slide');
+            if (!slides || !slides.length) return;
+            var currentSlide = 0;
+            var intervalTime = 4200; // 4.2 seconds per slide
+
+            setInterval(function () {
+                slides[currentSlide].classList.remove('active');
+                currentSlide = (currentSlide + 1) % slides.length;
+                slides[currentSlide].classList.add('active');
+            }, intervalTime);
+        })();
 
         // ===========================
         // 2. SMOOTH SCROLL
@@ -2249,6 +2836,45 @@
         }
 
         // ===========================
+        // 7.5. BATIK MANES MOTIF SWITCHER
+        // ===========================
+        var currentMotifIndex = 0;
+        var totalMotifs = 5;
+
+        window.switchMotif = function(index) {
+            currentMotifIndex = index;
+            for (var i = 0; i < totalMotifs; i++) {
+                var slide = document.getElementById('motifSlide' + i);
+                if (slide) {
+                    if (i === index) {
+                        slide.classList.remove('d-none');
+                    } else {
+                        slide.classList.add('d-none');
+                    }
+                }
+            }
+
+            var buttons = document.querySelectorAll('.motif-tab-btn');
+            buttons.forEach(function(btn, idx) {
+                if (idx === index) {
+                    btn.classList.add('active');
+                } else {
+                    btn.classList.remove('active');
+                }
+            });
+        };
+
+        window.nextMotif = function() {
+            var nextIndex = (currentMotifIndex + 1) % totalMotifs;
+            window.switchMotif(nextIndex);
+        };
+
+        window.prevMotif = function() {
+            var prevIndex = (currentMotifIndex - 1 + totalMotifs) % totalMotifs;
+            window.switchMotif(prevIndex);
+        };
+
+        // ===========================
         // 8. DIRECT WHATSAPP ORDERING & RESERVATION
         // ===========================
 
@@ -2262,8 +2888,62 @@
             window.open("https://wa.me/6283165359785?text=" + textMsg, "_blank");
         };
 
+        // ===========================
+        // 8.5. GALLERY LIGHTBOX & CATEGORY FILTER
+        // ===========================
+        window.filterGalleryItems = function(category, btn) {
+            var buttons = document.querySelectorAll('.gallery-filter-btn');
+            buttons.forEach(function(b) { b.classList.remove('active'); });
+            if (btn) btn.classList.add('active');
+
+            var items = document.querySelectorAll('.gallery-item-wrap');
+            items.forEach(function(item) {
+                var itemCat = item.getAttribute('data-cat') || 'eduwisata';
+                if (category === 'all' || itemCat === category) {
+                    item.style.display = '';
+                    item.style.animation = 'fadeInUp 0.4s ease forwards';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        };
+
+        window.openGalleryModal = function(imgSrc, updatedAt) {
+            var imgEl = document.getElementById('galleryModalImg');
+            var updEl = document.getElementById('galleryModalUpdated');
+
+            if (imgEl) imgEl.src = imgSrc;
+            if (updEl) updEl.innerText = updatedAt;
+
+            var modalEl = document.getElementById('galleryModal');
+            if (modalEl) {
+                var modal = new bootstrap.Modal(modalEl);
+                modal.show();
+            }
+        };
+
     })();
     </script>
+
+    <!-- Gallery Lightbox Modal -->
+    <div class="modal fade" id="galleryModal" tabindex="-1" aria-hidden="true" style="backdrop-filter: blur(12px);">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content gallery-modal-content position-relative">
+                <button type="button" class="gallery-modal-close" data-bs-dismiss="modal" aria-label="Close">
+                    <i class="fas fa-times"></i>
+                </button>
+                <div class="modal-body p-0 text-center" style="background: #090d16;">
+                    <img id="galleryModalImg" src="" alt="Gallery Preview" style="max-height: 75vh; width: 100%; object-fit: contain; display: block; margin: auto;">
+                </div>
+                <div class="gallery-modal-footer justify-content-center">
+                    <div class="gallery-modal-pill">
+                        <i class="fas fa-history text-primary"></i>
+                        <span>Diupdate: <strong id="galleryModalUpdated" class="text-white"></strong></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
 
     <!-- Floating WhatsApp Button (Pemesanan & Tanya Jawab) -->
     <a href="https://wa.me/6283165359785?text=Halo%20Rumah%20Batik%20Bintan,%20saya%20tertarik%20bertanya%20mengenai%20produk%20dan%20workshop" target="_blank" class="btn-wa-float" aria-label="Chat WhatsApp Pemesanan">

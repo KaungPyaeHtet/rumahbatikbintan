@@ -16,15 +16,21 @@ return new class extends Migration
             $table->string('name');
             $table->string('price');
             $table->string('category')->default('Batik Tulis');
+            $table->string('rating')->default('5.0');
             $table->string('image_url');
+            $table->string('status')->default('Tersedia');
             $table->timestamps();
         });
 
         Schema::create('events', function (Blueprint $table) {
             $table->id();
             $table->string('title');
-            $table->string('date');
-            $table->string('location')->default('Sanggar Ekang Anculai');
+            $table->string('date')->nullable();
+            $table->string('year')->default('2024');
+            $table->string('month')->default('MAY');
+            $table->string('day')->default('01');
+            $table->string('location')->default('Desa Wisata Ekang Anculai');
+            $table->text('desc')->nullable();
             $table->string('image_url');
             $table->timestamps();
         });
@@ -38,12 +44,14 @@ return new class extends Migration
 
         Schema::create('reservations', function (Blueprint $table) {
             $table->id();
+            $table->string('code')->nullable();
             $table->string('name');
+            $table->string('email')->nullable();
             $table->string('phone');
             $table->string('package');
             $table->string('date');
             $table->string('participants');
-            $table->string('status')->default('Menunggu Konfirmasi');
+            $table->string('status')->default('Menunggu');
             $table->timestamps();
         });
 

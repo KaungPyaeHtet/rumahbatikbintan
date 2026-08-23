@@ -18,15 +18,15 @@
 
     <style>
         :root {
-            --primary: #16191f;
-            --primary-dark: #0e1014;
-            --accent: #d97706;
-            --accent-dark: #b45309;
-            --accent-warm: #fbbf24;
-            --dark: #111317;
+            --primary: #0f172a;
+            --primary-dark: #090d16;
+            --accent: #c59b27;
+            --accent-dark: #a6801c;
+            --accent-warm: #d4af37;
+            --dark: #0f172a;
             --white: #ffffff;
-            --gray-400: #9ca3af;
-            --gray-600: #4b5563;
+            --gray-400: #94a3b8;
+            --gray-600: #475569;
             --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
         }
 
@@ -266,9 +266,9 @@
         }
 
         .btn-portal-submit {
-            background: linear-gradient(135deg, #d97706 0%, #b45309 100%);
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
             color: #ffffff !important;
-            border: 1px solid rgba(251, 191, 36, 0.35);
+            border: 1px solid rgba(196, 123, 43, 0.35);
             padding: 14px 20px;
             border-radius: 50px;
             font-size: 13.5px;
@@ -277,15 +277,15 @@
             text-transform: uppercase;
             width: 100%;
             transition: var(--transition);
-            box-shadow: 0 6px 20px rgba(217, 119, 6, 0.35);
+            box-shadow: 0 6px 20px rgba(196, 123, 43, 0.35);
             margin-top: 10px;
             cursor: pointer;
         }
 
         .btn-portal-submit:hover {
-            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+            background: linear-gradient(135deg, var(--accent-warm) 0%, var(--accent) 100%);
             transform: translateY(-2px);
-            box-shadow: 0 8px 25px rgba(217, 119, 6, 0.5);
+            box-shadow: 0 8px 25px rgba(196, 123, 43, 0.5);
         }
 
         .alert-box {
@@ -316,6 +316,15 @@
             .portal-brand-pane { display: none; }
             .portal-form-pane { flex: 1; padding: 40px 24px; }
             .mobile-brand-logo { display: block; }
+        }
+
+        @media (max-width: 575.98px) {
+            .portal-form-pane { padding: 30px 16px; }
+            .portal-form-pane h2 { font-size: 22px; }
+            .portal-form-pane p { font-size: 13px; }
+            .mobile-brand-logo img { height: 50px; }
+            .form-control { font-size: 14px; padding: 12px 14px; }
+            .btn-portal-submit { padding: 13px; font-size: 13px; }
         }
     </style>
 </head>
@@ -376,7 +385,7 @@
                         </div>
                         <div class="input-container">
                             <i class="fas fa-envelope input-icon-left"></i>
-                            <input type="email" name="email" id="email" class="form-input" placeholder="contoh: rumahbatikbintan8@gmail.com" value="{{ old('email', 'rumahbatikbintan8@gmail.com') }}" required autofocus>
+                            <input type="email" name="email" id="email" class="form-input" placeholder="contoh: officialrumahbatik@gmail.com" value="{{ old('email', 'officialrumahbatik@gmail.com') }}" required autofocus>
                         </div>
                     </div>
 
