@@ -613,10 +613,6 @@
                 <i class="fas fa-user-lock"></i>
                 <span>Keamanan Akun</span>
             </a>
-            <a href="/" target="_blank" class="sidebar-menu-item mt-2 text-muted">
-                <i class="fas fa-external-link-alt"></i>
-                <span>Lihat Website</span>
-            </a>
         </nav>
     </aside>
 
@@ -638,10 +634,7 @@
             </div>
 
             <div class="d-flex align-items-center gap-3">
-                <a href="/" target="_blank" class="btn btn-sm btn-outline-secondary rounded-2 px-3 fw-semibold d-none d-md-inline-flex align-items-center gap-1" style="font-size: 12px;">
-                    <i class="fas fa-external-link-alt"></i> Buka Website
-                </a>
-                <div class="d-flex align-items-center gap-2 border-start ps-3 me-1">
+                <div class="d-flex align-items-center gap-2 me-1">
                     <div class="rounded-circle text-white d-flex align-items-center justify-content-center fw-bold" style="width: 32px; height: 32px; font-size: 12px; background: var(--primary);">
                         M
                     </div>
