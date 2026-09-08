@@ -1,8 +1,9 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" class="notranslate" translate="no">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="google" content="notranslate">
     <title>Rumah Batik Bintan — Eduwisata Batik Experience & Batik Manes Bintan</title>
     <meta name="description" content="Rumah Batik Bintan dirintis sejak 2019 dan aktif berproduksi 2025 oleh Bapak Trimajniko (Miko). Menyediakan program Batik Experience (±2 Jam), produk batik tulis kontemporer, dan pelestarian motif Batik Manes Bintan.">
     <meta name="csrf-token" content="{{ csrf_token() }}">
@@ -161,61 +162,109 @@
             margin-bottom: 24px;
         }
 
-        /* Topbar Header */
+        /* =========================================
+           TOPBAR HEADER — CLEAN & PROFESSIONAL
+           ========================================= */
         .topbar-header {
-            background: var(--primary-dark);
-            color: rgba(255, 255, 255, 0.8);
-            font-size: 13px;
+            background: #111418;
+            color: #94a3b8;
+            font-size: 12px;
             padding: 7px 0;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
             position: relative;
             z-index: 1060;
         }
 
-        .topbar-header a {
-            color: rgba(255, 255, 255, 0.8);
-            margin-left: 14px;
+        .topbar-header .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .topbar-left-info {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            font-weight: 400;
+        }
+
+        .topbar-left-info span {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .topbar-right-actions {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .topbar-wa-link {
+            color: #22c55e !important;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .topbar-social-link {
+            color: #94a3b8;
             font-size: 13px;
-            transition: var(--transition);
+            text-decoration: none;
+            transition: color 0.2s ease;
         }
 
-        .topbar-header a:hover {
-            color: var(--accent);
+        .topbar-social-link:hover {
+            color: #ffffff;
         }
 
-        .topbar-login-link {
+        .topbar-admin-btn {
+            color: #cbd5e1 !important;
+            font-size: 11.5px;
             font-weight: 500;
-            padding-left: 12px;
-            border-left: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 3px 10px;
+            border-radius: 4px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            text-decoration: none;
+            transition: all 0.2s ease;
         }
 
-        /* Header Fixed Wrapper — makes topbar+navbar sticky */
+        .topbar-admin-btn:hover {
+            background: rgba(255, 255, 255, 0.14);
+            color: #ffffff !important;
+        }
+
+        /* Header Fixed Wrapper */
         .header-fixed-wrap {
             position: sticky;
             top: 0;
             z-index: 1050;
-            transition: transform 0.35s ease;
         }
 
         .header-fixed-wrap.scrolled .topbar-header {
             display: none;
         }
 
-        /* Navigation Header */
+        /* =========================================
+           MAIN NAVBAR — CLEAN & PROFESSIONAL
+           ========================================= */
         .main-navbar {
-            height: 76px;
-            background: var(--primary);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
-            transition: var(--transition);
+            height: 72px;
+            background: #161a21;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
             z-index: 1050;
             position: relative;
+            transition: height 0.25s ease, background 0.25s ease;
         }
 
         .main-navbar.scrolled {
-            height: 68px;
-            background: var(--primary-dark);
-            box-shadow: 0 4px 25px rgba(0, 0, 0, 0.3);
+            height: 62px;
+            background: #111418;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
         }
 
         .main-navbar .container {
@@ -223,31 +272,44 @@
             align-items: center;
             justify-content: space-between;
             flex-wrap: nowrap;
-            gap: 12px;
+            max-width: 1360px !important;
+            padding: 0 20px;
         }
 
         .navbar-brand {
             display: inline-flex;
             align-items: center;
-            flex-shrink: 0;
+            gap: 12px;
             padding: 0;
             margin: 0;
             text-decoration: none;
         }
 
         .navbar-brand-logo {
-            height: 48px;
+            height: 42px;
             width: auto;
-            max-height: 48px;
+            max-height: 42px;
             object-fit: contain;
             display: block;
-            margin-right: 0;
-            filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.35));
-            transition: transform 0.3s ease;
         }
 
-        .navbar-brand:hover .navbar-brand-logo {
-            transform: scale(1.04);
+        .brand-text-block {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.2;
+        }
+
+        .brand-text-title {
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            color: #ffffff;
+        }
+
+        .brand-text-sub {
+            font-size: 11px;
+            color: #d97706;
+            font-weight: 500;
         }
 
         .footer-logo-img {
@@ -259,98 +321,67 @@
             filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.4));
         }
 
-        /* Desktop Nav Links */
+        /* Desktop Nav Menu */
         .desktop-nav-menu {
             display: flex;
             align-items: center;
-            flex-shrink: 0;
-            gap: 2px;
+            gap: 4px;
         }
 
         .nav-link-custom {
-            color: rgba(255, 255, 255, 0.88) !important;
+            color: #e2e8f0 !important;
             font-size: 13px;
             font-weight: 500;
-            letter-spacing: 0.2px;
-            padding: 7px 10px !important;
-            margin: 0 1px;
-            border-radius: 20px;
-            position: relative;
-            transition: var(--transition);
-            display: inline-block;
-            text-transform: none;
+            padding: 8px 12px !important;
+            border-radius: 6px;
+            text-decoration: none;
+            transition: all 0.2s ease;
             white-space: nowrap !important;
-            flex-shrink: 0;
         }
 
         .nav-link-custom:hover {
             color: #ffffff !important;
-            background: rgba(255, 255, 255, 0.1);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .nav-link-custom.active {
+            color: #fbbf24 !important;
+            font-weight: 600;
         }
 
         .nav-cta-btn {
-            padding: 8px 18px;
-            border-radius: 50px;
-            background: linear-gradient(135deg, #d97706 0%, #b45309 100%);
-            border: 1px solid rgba(251, 191, 36, 0.5);
+            padding: 9px 20px;
+            border-radius: 6px;
+            background: #d97706;
+            border: 1px solid #d97706;
             color: #ffffff !important;
-            font-size: 12.5px;
+            font-size: 13px;
             font-weight: 600;
-            letter-spacing: 0.4px;
-            transition: var(--transition);
-            box-shadow: 0 4px 16px rgba(217, 119, 6, 0.35);
+            text-decoration: none;
+            transition: all 0.2s ease;
             margin-left: 8px;
+            white-space: nowrap !important;
+            cursor: pointer;
             display: inline-flex;
             align-items: center;
-            white-space: nowrap !important;
-            flex-shrink: 0;
+            justify-content: center;
         }
 
         .nav-cta-btn:hover {
-            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
-            border-color: rgba(251, 191, 36, 0.85);
-            transform: translateY(-2px);
-            box-shadow: 0 6px 22px rgba(217, 119, 6, 0.5);
+            background: #b45309;
+            border-color: #b45309;
+            color: #ffffff !important;
         }
 
-        /* Large screens (>=1280px) */
-        @media (min-width: 1280px) {
-            .navbar-brand-logo {
-                height: 52px;
-                max-height: 52px;
-            }
-            .desktop-nav-menu {
-                gap: 4px;
-            }
+        @media (min-width: 992px) and (max-width: 1200px) {
+            .brand-text-block { display: none !important; }
             .nav-link-custom {
-                font-size: 13.5px;
-                padding: 8px 13px !important;
+                font-size: 12px;
+                padding: 6px 8px !important;
             }
             .nav-cta-btn {
-                padding: 9px 22px;
-                font-size: 13px;
-                margin-left: 10px;
-            }
-        }
-
-        /* Medium laptop / tablet landscape (992px - 1199.98px) */
-        @media (min-width: 992px) and (max-width: 1199.98px) {
-            .navbar-brand-logo {
-                height: 42px;
-                max-height: 42px;
-            }
-            .desktop-nav-menu {
-                gap: 0px;
-            }
-            .nav-link-custom {
-                font-size: 11.5px;
-                padding: 5px 6px !important;
-                letter-spacing: 0;
-            }
-            .nav-cta-btn {
-                padding: 6px 12px;
-                font-size: 11.5px;
-                margin-left: 4px;
+                padding: 8px 14px;
+                font-size: 12px;
             }
         }
 
@@ -683,31 +714,10 @@
             margin: 0 auto;
         }
 
-        .hero-scroll-indicator .scroll-dot {
-            width: 4px;
-            height: 10px;
-            background: rgba(255, 255, 255, 0.5);
-            border-radius: 4px;
-            animation: scrollBounce 1.8s ease-in-out infinite;
-        }
-
-        @keyframes scrollBounce {
-            0%, 100% { transform: translateY(0); opacity: 1; }
-            50% { transform: translateY(10px); opacity: 0.3; }
-        }
-
-        /* Gradient divider bar */
-        .gradient-divider {
-            height: 4px;
-            background: linear-gradient(90deg, var(--primary), var(--accent), var(--accent-warm), var(--primary));
-            background-size: 300% 100%;
-            animation: gradientShift 5s ease infinite;
-        }
-
-        @keyframes gradientShift {
-            0% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
+        /* Subtle architectural divider */
+        .hairline-divider {
+            height: 1px;
+            background: rgba(0, 0, 0, 0.08);
         }
 
         /* =========================================
@@ -1156,14 +1166,26 @@
             border-radius: 5px;
         }
 
-        /* Product Card */
+        /* Product Swiper & Equal-Height Card */
+        .productSwiper .swiper-wrapper {
+            align-items: stretch;
+        }
+
+        .productSwiper .swiper-slide {
+            height: auto !important;
+            display: flex;
+        }
+
         .product-card {
             background: var(--white);
             border-radius: var(--radius-lg);
             overflow: hidden;
             box-shadow: var(--shadow-card);
             transition: var(--transition);
+            width: 100%;
             height: 100%;
+            display: flex;
+            flex-direction: column;
             position: relative;
         }
 
@@ -1175,24 +1197,25 @@
         .product-image-wrap {
             position: relative;
             overflow: hidden;
-            aspect-ratio: 3/4;
+            aspect-ratio: 1 / 1;
+            background: #ffffff;
             border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+            display: block;
+            flex-shrink: 0;
         }
 
         .product-image-wrap img {
             width: 100%;
             height: 100%;
             object-fit: cover;
-            transition: transform 0.6s ease;
+            object-position: center 15%;
+            display: block;
+            transition: transform 0.5s ease;
         }
 
         .product-card:hover .product-image-wrap img {
-            transform: scale(1.1);
+            transform: scale(1.05);
         }
-
-
-
-
 
         /* =========================================
            D. PRODUCTS SECTION (Latar Gelap Motif Batik)
@@ -1213,38 +1236,33 @@
 
         .product-info-box {
             background: #ffffff;
-            padding: 18px 16px;
+            padding: 18px 16px 16px;
             text-align: left;
-            border-top: 1px solid rgba(0,0,0,0.06);
+            border-top: 1px solid rgba(0, 0, 0, 0.06);
+            display: flex;
+            flex-direction: column;
+            flex: 1 1 auto;
         }
 
         .product-info-box h5 {
             font-size: 14px;
-            font-weight: 700;
-            margin: 0 0 8px 0;
+            font-weight: 600;
+            margin: 0 0 10px 0;
             color: #1e2229;
             text-transform: none;
             letter-spacing: 0.2px;
-            line-height: 1.4;
-            min-height: 40px;
+            line-height: 1.45;
+            min-height: 60px;
+            display: block;
+            overflow: visible;
         }
 
         .product-rating-price {
             display: flex;
-            align-items: center;
+            align-items: baseline;
             justify-content: space-between;
-            margin-top: 4px;
-        }
-
-        .product-stars {
-            display: flex;
-            align-items: center;
-            gap: 3px;
-        }
-
-        .product-stars i {
-            color: #f59e0b;
-            font-size: 12px;
+            margin-top: auto;
+            padding-top: 10px;
         }
 
         .product-price-tag {
@@ -1252,6 +1270,84 @@
             font-weight: 700;
             color: #d97706;
             font-style: normal;
+        }
+
+        .btn-order-product {
+            margin-top: 12px;
+            font-size: 13px;
+            letter-spacing: 0.3px;
+            transition: var(--transition);
+        }
+
+        .btn-order-product:hover {
+            opacity: 0.92;
+            transform: translateY(-2px);
+        }
+
+        /* =========================================
+           PESANAN MOTIF CUSTOM (SEDERHANA & BERSIH)
+           ========================================= */
+        .custom-order-simple {
+            max-width: 760px;
+            margin: 45px auto 0;
+            padding: 36px 30px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .custom-order-simple h3 {
+            font-size: 21px;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 12px;
+        }
+
+        .custom-order-simple p {
+            font-size: 14.5px;
+            color: rgba(255, 255, 255, 0.78);
+            line-height: 1.7;
+            max-width: 620px;
+            margin: 0 auto 22px;
+        }
+
+        .btn-custom-order-wa {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--accent);
+            color: #ffffff !important;
+            font-size: 13.5px;
+            font-weight: 600;
+            padding: 11px 26px;
+            border-radius: 6px;
+            text-decoration: none;
+            border: none;
+            transition: opacity 0.2s ease;
+        }
+
+        .btn-custom-order-wa:hover {
+            opacity: 0.9;
+            color: #ffffff !important;
+        }
+
+        @media (max-width: 768px) {
+            .custom-order-simple {
+                padding: 26px 18px;
+                margin-top: 30px;
+            }
+            .custom-order-simple h3 {
+                font-size: 18px;
+            }
+            .custom-order-simple p {
+                font-size: 13.5px;
+            }
+            .btn-custom-order-wa {
+                width: 100%;
+                font-size: 13px;
+                padding: 11px 16px;
+            }
         }
 
         .text-accent {
@@ -1360,6 +1456,121 @@
             box-shadow: 0 4px 18px rgba(0, 0, 0, 0.04);
             border: 1px solid var(--gray-200);
             transition: all 0.3s ease;
+        }
+
+        /* =========================================
+           GALERI SECTION - CLEAN & PROFESSIONAL
+           ========================================= */
+        .gallery-section {
+            position: relative;
+            padding: 85px 0 80px 0;
+            background-color: #f8fafc;
+            border-top: 1px solid #e2e8f0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .gallery-clean-card {
+            position: relative;
+            border-radius: 12px;
+            overflow: hidden;
+            background: #ffffff;
+            height: 240px;
+            aspect-ratio: 4 / 3;
+            border: 1px solid #e2e8f0;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+        }
+
+        .gallery-clean-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 28px rgba(15, 23, 42, 0.12);
+            border-color: #cbd5e1;
+        }
+
+        .gallery-clean-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.4s ease;
+        }
+
+        .gallery-clean-card:hover .gallery-clean-img {
+            transform: scale(1.04);
+        }
+
+        .gallery-clean-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(15, 23, 42, 0.75) 0%, rgba(15, 23, 42, 0) 55%);
+            display: flex;
+            align-items: flex-end;
+            justify-content: flex-start;
+            padding: 14px 16px;
+            pointer-events: none;
+        }
+
+        .gallery-clean-date {
+            font-size: 13px;
+            font-weight: 600;
+            color: #ffffff;
+            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+            line-height: 1.3;
+        }
+
+        .gallery-modal-content {
+            background: #090d16;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
+        }
+
+        .gallery-modal-close {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: rgba(0, 0, 0, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 10;
+            transition: all 0.2s ease;
+        }
+
+        .gallery-modal-close:hover {
+            background: rgba(239, 68, 68, 0.8);
+            border-color: rgba(239, 68, 68, 1);
+            color: #fff;
+            transform: scale(1.05);
+        }
+
+        .gallery-modal-footer {
+            padding: 14px 20px;
+            background: rgba(15, 23, 42, 0.95);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .gallery-modal-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 13.5px;
+            color: #cbd5e1;
         }
 
         /* =========================================
@@ -1826,26 +2037,14 @@
 
         @keyframes spin { to { transform: rotate(360deg); } }
 
-        /* Progressive Enhancement for Scroll Reveal */
-        .js .reveal {
-            opacity: 0;
-            transform: translateY(35px);
-            transition: all 0.75s cubic-bezier(0.25, 0.8, 0.25, 1);
-        }
-
+        /* Static Clean Presentation (Tanpa Animasi Scroll) */
+        .reveal,
+        .js .reveal,
         .js .reveal.visible {
-            opacity: 1;
-            transform: translateY(0);
+            opacity: 1 !important;
+            transform: none !important;
+            transition: none !important;
         }
-
-        /* =========================================
-           RESPONSIVE
-           ========================================= */
-        @media (max-width: 767.98px) {
-            .section-padding { padding: 60px 0; }
-        }
-
-
 
         /* =========================================
            BATIK MANES (ULTRA CLEAN 2-COLUMN EDITORIAL)
@@ -1867,12 +2066,6 @@
             flex-direction: column;
             box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
             transition: transform 0.35s cubic-bezier(0.25, 0.8, 0.25, 1), box-shadow 0.35s ease, border-color 0.35s ease;
-        }
-
-        @media (max-width: 767.98px) {
-            .motif-editorial-card {
-                padding: 20px;
-            }
         }
 
         .motif-editorial-card:hover {
@@ -2037,6 +2230,387 @@
             color: #cbd5e1;
         }
 
+        /* =========================================
+           RESPONSIVE OVERRIDES (TABLET & MOBILE)
+           ========================================= */
+
+        /* ---- TABLET (≤991.98px) ---- */
+        @media (max-width: 991.98px) {
+            html, body {
+                width: 100vw !important;
+                max-width: 100% !important;
+                overflow-x: hidden !important;
+            }
+
+            section {
+                overflow-x: hidden !important;
+                max-width: 100% !important;
+            }
+
+            .section-padding { padding: 60px 0 !important; }
+
+            /* Hero */
+            .hero-section { min-height: auto !important; padding: 60px 0 70px !important; }
+            .hero-main-title { font-size: 32px !important; }
+            .hero-lead-text { font-size: 16px !important; max-width: 100% !important; }
+            .hero-content-left { max-width: 100% !important; }
+
+            /* Section Headers */
+            .section-header-title { font-size: 26px !important; }
+            .about-main-title { font-size: 24px !important; }
+
+            /* Navbar */
+            .main-navbar { height: 66px !important; }
+            .navbar-brand-logo { height: 42px !important; max-height: 42px !important; }
+
+            /* Batik Manes */
+            .batik-manes-section { padding: 60px 0 !important; }
+            .motif-content-box { padding: 0 !important; margin-top: 18px !important; }
+            .motif-item-title { font-size: 20px !important; }
+
+            /* Workshop */
+            .workshop-card-bg-1, .workshop-card-bg-2 { padding: 28px 22px !important; }
+            .workshop-card-bg-1 h3, .workshop-card-bg-2 h3 { font-size: 19px !important; }
+
+            /* Events */
+            .events-section { padding: 60px 0 !important; }
+            .event-col-right-staggered { padding-top: 0 !important; }
+            .event-img-wrap { height: 220px !important; }
+
+            /* Gallery */
+            .gallery-section { padding: 60px 0 !important; }
+            .gallery-clean-card { height: 180px !important; }
+
+            /* Swiper navigation buttons */
+            .swiper-nav-btn { display: none !important; }
+
+            /* Footer */
+            .main-footer { padding: 50px 0 30px !important; }
+            .footer-nav-links { gap: 16px !important; }
+        }
+
+        /* ---- MOBILE (≤767.98px) ---- */
+        @media (max-width: 767.98px) {
+            html, body {
+                width: 100% !important;
+                max-width: 100% !important;
+                overflow-x: hidden !important;
+                position: relative !important;
+            }
+
+            * {
+                box-sizing: border-box !important;
+            }
+
+            .container, .container-fluid {
+                padding-left: 14px !important;
+                padding-right: 14px !important;
+                max-width: 100% !important;
+                overflow-x: hidden !important;
+            }
+
+            .row {
+                margin-left: -7px !important;
+                margin-right: -7px !important;
+            }
+
+            .row > * {
+                padding-left: 7px !important;
+                padding-right: 7px !important;
+            }
+
+            section {
+                padding: 45px 0 !important;
+                width: 100% !important;
+                max-width: 100% !important;
+                overflow-x: hidden !important;
+            }
+
+            .section-padding { padding: 45px 0 !important; }
+
+            /* Topbar */
+            .topbar-header { display: none !important; }
+
+            /* Navbar */
+            .main-navbar {
+                height: 58px !important;
+                padding: 0 !important;
+            }
+            .main-navbar.scrolled {
+                height: 54px !important;
+            }
+            .navbar-brand-logo {
+                height: 36px !important;
+                max-height: 36px !important;
+            }
+
+            /* Mobile Sidebar */
+            .mobile-sidebar {
+                width: 290px !important;
+                max-width: 82vw !important;
+                padding: 20px 22px !important;
+            }
+            .mobile-sidebar .mobile-nav a {
+                font-size: 15px !important;
+                padding: 12px 0 !important;
+                letter-spacing: 1px !important;
+            }
+
+            /* Hero */
+            .hero-section {
+                min-height: auto !important;
+                padding: 40px 0 50px 0 !important;
+            }
+            .hero-content-left {
+                width: 100% !important;
+                max-width: 100% !important;
+                padding: 0 !important;
+            }
+            .hero-location-tag {
+                font-size: 10px !important;
+                letter-spacing: 1.5px !important;
+                margin-bottom: 10px !important;
+                flex-wrap: wrap !important;
+            }
+            .hero-main-title {
+                font-size: 24px !important;
+                line-height: 1.25 !important;
+                letter-spacing: 0 !important;
+                margin-bottom: 14px !important;
+                word-wrap: break-word !important;
+                word-break: break-word !important;
+            }
+            .hero-lead-text {
+                font-size: 14px !important;
+                line-height: 1.65 !important;
+                margin-bottom: 22px !important;
+            }
+            .hero-tagline-accent {
+                font-size: 0.95em !important;
+                display: block !important;
+                margin-top: 6px !important;
+            }
+            .btn-hero-primary, .btn-hero-secondary {
+                width: 100% !important;
+                height: 44px !important;
+                padding: 0 16px !important;
+                font-size: 12px !important;
+                letter-spacing: 0.5px !important;
+                justify-content: center !important;
+                text-align: center !important;
+                margin-left: 0 !important;
+                margin-bottom: 8px !important;
+            }
+            .hero-scroll-indicator { display: none !important; }
+
+            /* Section Headers */
+            .section-header-title, .about-main-title {
+                font-size: 20px !important;
+                letter-spacing: 0.5px !important;
+                line-height: 1.3 !important;
+            }
+            .about-section-header { margin-bottom: 28px !important; }
+            .about-title-underline { margin: 10px auto 0 auto !important; }
+
+            /* About Section */
+            section.about { padding: 45px 0 !important; }
+            .about-photo-wrapper { max-width: 100% !important; margin-bottom: 22px !important; }
+            .about-text-clean { padding-left: 0 !important; }
+            .about-text-clean p { font-size: 13.5px !important; line-height: 1.75 !important; text-align: left !important; }
+
+            /* Batik Manes Showcase */
+            .batik-manes-section { padding: 45px 0 !important; }
+            .batik-manes-section .section-subtitle-lead { font-size: 13.5px !important; padding: 0 5px !important; }
+            .motif-editorial-row { margin-bottom: 28px !important; }
+            .motif-visual-wrapper { max-width: 100% !important; }
+            .motif-content-box { padding: 0 !important; margin-top: 14px !important; }
+            .motif-item-title { font-size: 18px !important; margin-bottom: 8px !important; }
+            .motif-item-desc { font-size: 13.5px !important; line-height: 1.7 !important; }
+
+            /* Products Carousel */
+            .products-section { padding: 45px 0 !important; }
+            .swiper-nav-btn { display: none !important; }
+            .product-card {
+                border-radius: 14px !important;
+                display: flex !important;
+                flex-direction: column !important;
+                height: 100% !important;
+            }
+            .product-image-wrap { aspect-ratio: 1 / 1 !important; padding: 0 !important; }
+            .product-info-box {
+                padding: 14px 12px !important;
+                display: flex !important;
+                flex-direction: column !important;
+                flex: 1 1 auto !important;
+            }
+            .product-info-box h5 {
+                font-size: 13px !important;
+                min-height: 50px !important;
+                height: auto !important;
+                margin-bottom: 6px !important;
+                display: block !important;
+                overflow: visible !important;
+            }
+            .product-rating-price { margin-top: auto !important; padding-top: 6px !important; }
+            .product-price-tag { font-size: 14px !important; }
+            .btn-order-product { font-size: 12px !important; padding: 8px 12px !important; margin-top: 10px !important; }
+
+            /* Custom Order Banner Responsive */
+            .custom-order-box {
+                padding: 30px 20px !important;
+                border-radius: 16px !important;
+                margin-top: 36px !important;
+            }
+            .custom-order-title { font-size: 20px !important; }
+            .custom-order-desc { font-size: 13.5px !important; }
+            .custom-order-meta { font-size: 12px !important; }
+            .custom-order-price-line { font-size: 13px !important; margin-bottom: 18px !important; }
+            .btn-custom-consult { width: 100% !important; text-align: center !important; font-size: 12px !important; padding: 12px 18px !important; }
+
+            /* Workshop & Partnership */
+            .workshop-card-bg-1, .workshop-card-bg-2 {
+                padding: 22px 18px !important;
+                border-radius: 16px !important;
+                margin-bottom: 18px !important;
+            }
+            .workshop-card-bg-1 h3, .workshop-card-bg-2 h3 {
+                font-size: 17px !important;
+                line-height: 1.3 !important;
+            }
+            .workshop-card-bg-1 p, .workshop-card-bg-2 p {
+                font-size: 13px !important;
+                line-height: 1.6 !important;
+                margin-bottom: 18px !important;
+            }
+            .btn-lihat-kelas, .btn-tanya-kami {
+                width: 100% !important;
+                text-align: center !important;
+                padding: 10px 16px !important;
+                font-size: 12px !important;
+                display: block !important;
+            }
+
+            /* Accordion Visi Misi */
+            #accordionVisiMisi .accordion-button {
+                font-size: 14.5px !important;
+                padding: 12px 0 !important;
+            }
+            #accordionVisiMisi .accordion-body {
+                font-size: 13px !important;
+                padding: 8px 0 14px 0 !important;
+                line-height: 1.65 !important;
+            }
+
+            /* Events */
+            .events-section { padding: 45px 0 50px 0 !important; }
+            .event-card { border-radius: 12px !important; margin-bottom: 18px !important; }
+            .event-img-wrap { height: 180px !important; }
+            .event-content-box {
+                padding: 14px 14px !important;
+                gap: 12px !important;
+                flex-direction: column !important;
+            }
+            .event-date-col {
+                display: flex !important;
+                align-items: baseline !important;
+                gap: 6px !important;
+                min-width: auto !important;
+                text-align: left !important;
+                padding-top: 0 !important;
+            }
+            .event-date-col .event-day { font-size: 20px !important; line-height: 1 !important; }
+            .event-date-col .event-month { font-size: 11px !important; margin-bottom: 0 !important; }
+            .event-info-col h4 { font-size: 15px !important; line-height: 1.35 !important; }
+            .event-info-col p { font-size: 12.5px !important; line-height: 1.6 !important; }
+
+            /* Gallery Grid — Neat 2 columns on mobile */
+            .gallery-section { padding: 45px 0 !important; }
+            #galleryGrid {
+                margin-left: -5px !important;
+                margin-right: -5px !important;
+            }
+            #galleryGrid > [class*="col-"] {
+                width: 50% !important;
+                max-width: 50% !important;
+                flex: 0 0 50% !important;
+                padding-left: 5px !important;
+                padding-right: 5px !important;
+                margin-bottom: 10px !important;
+            }
+            .gallery-clean-card {
+                height: 140px !important;
+                border-radius: 8px !important;
+            }
+            .gallery-clean-date {
+                font-size: 9.5px !important;
+                padding: 2px 6px !important;
+            }
+
+            /* Contact Form & FAQ */
+            #contact .p-md-5 { padding: 20px 16px !important; }
+            #contact h3 { font-size: 18px !important; }
+            .form-control {
+                font-size: 14px !important;
+                padding: 10px 12px !important;
+            }
+            .btn-kirim {
+                padding: 12px 18px !important;
+                font-size: 13px !important;
+                letter-spacing: 1px !important;
+            }
+
+            /* FAQ Accordion */
+            .accordion-custom .accordion-button {
+                padding: 14px 16px !important;
+                font-size: 13.5px !important;
+            }
+            .accordion-custom .accordion-body {
+                padding: 4px 14px 14px 14px !important;
+                font-size: 12.5px !important;
+            }
+            .faq-icon-wrap {
+                width: 28px !important;
+                height: 28px !important;
+                font-size: 11px !important;
+                margin-right: 8px !important;
+            }
+
+            /* Footer */
+            .main-footer { padding: 40px 0 25px 0 !important; }
+            .footer-logo-title { font-size: 17px !important; margin-bottom: 16px !important; }
+            .footer-social-icons { gap: 10px !important; margin-bottom: 20px !important; }
+            .footer-social-icons a { width: 36px !important; height: 36px !important; font-size: 14px !important; }
+            .footer-nav-links { gap: 10px 16px !important; margin-bottom: 22px !important; }
+            .footer-nav-links a { font-size: 11px !important; letter-spacing: 0.8px !important; }
+
+            /* Floating WhatsApp Button */
+            .btn-wa-float {
+                width: 48px !important;
+                height: 48px !important;
+                font-size: 24px !important;
+                bottom: 16px !important;
+                right: 16px !important;
+            }
+
+            /* Map */
+            .section-map-full iframe { height: 260px !important; }
+            .map-overlay-badge {
+                top: 10px !important;
+                left: 10px !important;
+                padding: 6px 12px !important;
+                font-size: 11px !important;
+            }
+        }
+
+        /* ---- SMALL MOBILE (≤380px) ---- */
+        @media (max-width: 380px) {
+            .hero-main-title { font-size: 21px !important; }
+            .hero-lead-text { font-size: 13px !important; }
+            .section-header-title, .about-main-title { font-size: 18px !important; }
+            .gallery-clean-card { height: 120px !important; }
+            .event-img-wrap { height: 150px !important; }
+        }
+
     </style>
     <script>
         // Progressive enhancement flag
@@ -2044,6 +2618,16 @@
     </script>
 </head>
 <body>
+@php
+    $rawWa = $content['whatsapp_number'] ?? '6285179915856';
+    $cleanWa = preg_replace('/[^0-9]/', '', $rawWa);
+    if (str_starts_with($cleanWa, '0')) {
+        $cleanWa = '62' . substr($cleanWa, 1);
+    }
+    if (empty($cleanWa)) {
+        $cleanWa = '6285179915856';
+    }
+@endphp
 
     <!-- ============================================ -->
     <!-- HEADER FIXED WRAPPER                         -->
@@ -2052,11 +2636,16 @@
 
     <!-- TOP BAR -->
     <div class="topbar-header">
-        <div class="container d-flex justify-content-end align-items-center">
-            <div class="topbar-socials d-flex align-items-center">
-                <a href="{{ $content['instagram_url'] ?? 'https://www.instagram.com/rumahbatik_bintan?utm_source=ig_web_button_share_sheet&igsi=ZDNlZDc0MzIxNw==' }}" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-                <a href="{{ $content['youtube_url'] ?? 'https://youtube.com/@rumahbatikbintan?si=iLgcUodFtjie7UJV' }}" target="_blank" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
-                <a href="mailto:{{ $content['contact_email'] ?? 'officialrumahbatik@gmail.com' }}" aria-label="Email"><i class="far fa-envelope"></i></a>
+        <div class="container">
+            <div class="topbar-left-info">
+                <span>{{ $content['address'] ?? 'Desa Ekang Anculai, Kecamatan Teluk Sebong, Kabupaten Bintan' }}</span>
+                <span class="d-none d-lg-inline-block text-secondary">•</span>
+                <span class="d-none d-lg-inline-block">Buka 08.00 - 17.00 WIB</span>
+            </div>
+            <div class="topbar-right-actions">
+                <a href="{{ $content['instagram_url'] ?? 'https://www.instagram.com/rumahbatik_bintan' }}" target="_blank" rel="noopener noreferrer" class="topbar-social-link" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="{{ $content['youtube_url'] ?? 'https://youtube.com/@rumahbatikbintan' }}" target="_blank" rel="noopener noreferrer" class="topbar-social-link" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                <a href="mailto:{{ $content['contact_email'] ?? 'officialrumahbatik@gmail.com' }}" class="topbar-social-link" aria-label="Email"><i class="far fa-envelope"></i></a>
             </div>
         </div>
     </div>
@@ -2068,22 +2657,28 @@
         <div class="container">
             <a class="navbar-brand" href="#home" aria-label="Rumah Batik Bintan">
                 <img src="/assets/logo_rbb_cropped.png" alt="Rumah Batik Bintan" class="navbar-brand-logo">
+                <div class="brand-text-block d-none d-xl-flex">
+                    <span class="brand-text-title">Rumah Batik Bintan</span>
+                    <span class="brand-text-sub">Eduwisata & Batik Tulis</span>
+                </div>
             </a>
 
             <div class="d-none d-lg-flex align-items-center ms-auto desktop-nav-menu">
                 <a href="#home" class="nav-link-custom">Beranda</a>
                 <a href="#profile" class="nav-link-custom">Tentang Kami</a>
                 <a href="#batik-manes" class="nav-link-custom">Batik Manes</a>
-                <a href="#workshop" class="nav-link-custom">Workshop</a>
                 <a href="#shop" class="nav-link-custom">Produk</a>
-                <a href="#events" class="nav-link-custom">Event</a>
+                <a href="#workshop" class="nav-link-custom">Workshop</a>
+                <a href="#events" class="nav-link-custom">Aktivitas</a>
                 <a href="#gallery" class="nav-link-custom">Galeri</a>
                 <a href="#faq" class="nav-link-custom">FAQ</a>
                 <a href="#contact" class="nav-link-custom">Kontak</a>
-                <button type="button" class="nav-cta-btn border-0" onclick="bookWorkshop('Batik Experience (Kelas Membatik 2 Jam)')">{{ $content['nav_cta_btn'] ?? 'Daftar Workshop' }}</button>
+                <button type="button" class="nav-cta-btn border-0" onclick="bookWorkshop('Batik Experience (Kelas Membatik 2 Jam)')">
+                    {{ $content['nav_cta_btn'] ?? 'Reservasi Workshop' }}
+                </button>
             </div>
 
-            <button class="navbar-toggler-custom d-lg-none" id="sidebarToggle" aria-label="Open menu">
+            <button class="navbar-toggler-custom d-lg-none" id="sidebarToggle" aria-label="Menu">
                 <span></span>
                 <span></span>
                 <span></span>
@@ -2095,27 +2690,35 @@
     <!-- Mobile Sidebar -->
     <div class="sidebar-overlay" id="sidebarOverlay"></div>
     <div class="mobile-sidebar" id="mobileSidebar" aria-hidden="true">
-        <button class="close-btn" id="sidebarClose" aria-label="Close menu">
-            <i class="fas fa-times"></i>
-        </button>
+        <div class="d-flex align-items-center justify-content-between pb-3 mb-3 border-bottom border-secondary border-opacity-25">
+            <div class="d-flex align-items-center gap-2">
+                <img src="/assets/logo_rbb_cropped.png" alt="Rumah Batik Bintan" style="height: 36px;">
+                <span class="fw-bold text-white" style="font-size: 13px;">Rumah Batik Bintan</span>
+            </div>
+            <button class="close-btn position-static" id="sidebarClose" aria-label="Tutup">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
         <nav class="mobile-nav">
             <a href="#home" class="sidebar-link">Beranda</a>
             <a href="#profile" class="sidebar-link">Tentang Kami</a>
             <a href="#batik-manes" class="sidebar-link">Batik Manes</a>
-            <a href="#workshop" class="sidebar-link">Kelas Workshop</a>
-            <a href="#shop" class="sidebar-link">Koleksi Produk</a>
-            <a href="#events" class="sidebar-link">Event & Kegiatan</a>
-            <a href="#gallery" class="sidebar-link">Galeri & Dokumentasi</a>
-            <a href="#faq" class="sidebar-link">FAQ & Bantuan</a>
-            <a href="#contact" class="sidebar-link">Hubungi Kami</a>
+            <a href="#shop" class="sidebar-link">Produk</a>
+            <a href="#workshop" class="sidebar-link">Workshop</a>
+            <a href="#events" class="sidebar-link">Aktivitas</a>
+            <a href="#gallery" class="sidebar-link">Galeri</a>
+            <a href="#faq" class="sidebar-link">FAQ</a>
+            <a href="#contact" class="sidebar-link">Kontak</a>
         </nav>
-        <div class="mobile-login">
-            <button type="button" class="nav-cta-btn w-100 justify-content-center border-0" onclick="bookWorkshop('Batik Experience (Kelas Membatik 2 Jam)')">{{ $content['nav_cta_btn'] ?? 'Daftar Workshop' }}</button>
+        <div class="mobile-login mt-3">
+            <button type="button" class="nav-cta-btn w-100 justify-content-center py-2.5 border-0" onclick="bookWorkshop('Batik Experience (Kelas Membatik 2 Jam)')">
+                {{ $content['nav_cta_btn'] ?? 'Reservasi Workshop' }}
+            </button>
         </div>
-        <div class="sidebar-social">
-            <a href="{{ $content['instagram_url'] ?? 'https://instagram.com' }}" target="_blank"><i class="fab fa-instagram"></i></a>
-            <a href="https://wa.me/{{ str_replace(['+', ' ', '-'], '', $content['whatsapp_number'] ?? '6283165359785') }}" target="_blank"><i class="fab fa-whatsapp"></i></a>
-            <a href="{{ $content['youtube_url'] ?? 'https://youtube.com' }}" target="_blank"><i class="fab fa-youtube"></i></a>
+        <div class="sidebar-social mt-3 pt-3 border-top border-secondary border-opacity-25">
+            <a href="{{ $content['instagram_url'] ?? 'https://instagram.com' }}" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="https://wa.me/{{ $cleanWa }}" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+            <a href="{{ $content['youtube_url'] ?? 'https://youtube.com' }}" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
         </div>
     </div>
 
@@ -2124,31 +2727,31 @@
     <!-- ============================================ -->
     <section id="home" class="hero-section">
         <div class="hero-bg" id="heroBgSlideshow">
-            <div class="hero-slide active" style="background-image: url('{{ asset($content['hero_slide_1'] ?? ($content['media_hero_bg'] ?? '/assets/hero_banner.png')) }}');"></div>
-            <div class="hero-slide" style="background-image: url('{{ asset($content['hero_slide_2'] ?? '/assets/activity_1.png') }}');"></div>
-            <div class="hero-slide" style="background-image: url('{{ asset($content['hero_slide_3'] ?? '/assets/activity_2.png') }}');"></div>
-            <div class="hero-slide" style="background-image: url('{{ asset($content['hero_slide_4'] ?? '/assets/activity_3.png') }}');"></div>
-            <div class="hero-slide" style="background-image: url('{{ asset($content['hero_slide_5'] ?? '/assets/workshop_event.png') }}');"></div>
+            <div class="hero-slide active" style="background-image: url('{{ asset(ltrim($content['hero_slide_1'] ?? ($content['media_hero_bg'] ?? '/assets/hero_banner.png'), '/')) }}');"></div>
+            <div class="hero-slide" style="background-image: url('{{ asset(ltrim($content['hero_slide_2'] ?? '/assets/activity_1.png', '/')) }}');"></div>
+            <div class="hero-slide" style="background-image: url('{{ asset(ltrim($content['hero_slide_3'] ?? '/assets/activity_2.png', '/')) }}');"></div>
+            <div class="hero-slide" style="background-image: url('{{ asset(ltrim($content['hero_slide_4'] ?? '/assets/activity_3.png', '/')) }}');"></div>
+            <div class="hero-slide" style="background-image: url('{{ asset(ltrim($content['hero_slide_5'] ?? '/assets/workshop_event.png', '/')) }}');"></div>
         </div>
         <div class="hero-overlay"></div>
 
         <div class="container">
             <div class="hero-content-left">
                 <div class="hero-location-tag mb-3">
-                    <span class="dot-gold"></span> {{ $content['hero_location_tag'] ?? 'DESA WISATA EKANG ANCULAI • KABUPATEN BINTAN' }}
+                    <span class="dot-gold"></span> {{ $content['hero_location_tag'] ?? 'DESA EKANG ANCULAI • KABUPATEN BINTAN • KEPULAUAN RIAU' }}
                 </div>
-                <h1 class="hero-main-title">{{ $content['hero_title'] ?? 'Melestarikan Warisan Seni Batik Tulis Kontemporer Indonesia' }}</h1>
+                <h1 class="hero-main-title">{{ $content['hero_title'] ?? 'Jelajahi Bintan Melalui Seni Batik' }}</h1>
                 
                 <p class="hero-lead-text">
-                    {{ $content['hero_lead_text'] ?? 'Melestarikan seni batik tulis khas Bintan melalui eduwisata budaya inklusif.' }} <span class="hero-tagline-accent">“{{ $content['hero_tagline'] ?? 'Ingat ya, Batik itu dicanting bukan diprint!' }}”</span>
+                    {{ $content['hero_lead_text'] ?? 'Rasakan keindahan seni, budaya, dan kreativitas khas Bintan melalui mahakarya batik.' }} <span class="hero-tagline-accent">{{ $content['hero_tagline'] ?? 'Temukan batik khas Bintan, kenali cerita di balik setiap motif, dan ciptakan karya Anda sendiri bersama perajin lokal.' }}</span>
                 </p>
 
                 <div class="d-flex flex-wrap gap-3 align-items-center mt-4">
                     <button type="button" class="btn-hero-primary border-0" onclick="bookWorkshop('Batik Experience (Kelas Membatik 2 Jam)')">
-                        {{ $content['hero_cta_primary'] ?? 'Daftar Workshop' }}
+                        {{ $content['hero_cta_primary'] ?? 'Reservasi Workshop Membatik' }}
                     </button>
-                    <a href="#shop" class="btn-hero-secondary">
-                        {{ $content['hero_cta_secondary'] ?? 'Lihat Produk' }}
+                    <a href="#batik-manes" class="btn-hero-secondary">
+                        {{ $content['hero_cta_secondary'] ?? 'Pelajari Batik Manes' }}
                     </a>
                 </div>
             </div>
@@ -2161,7 +2764,7 @@
     <section class="about" id="profile" style="background: linear-gradient(rgba(247,243,238,0.93), rgba(247,243,238,0.90)), url('{{ asset($content['media_about_bg'] ?? '/assets/activity_1.png') }}'); background-size: cover; background-position: center;">
         <div class="container">
             <div class="about-section-header">
-                <h2 class="about-main-title">{{ $content['profile_title'] ?? 'PROFIL RUMAH BATIK BINTAN' }}</h2>
+                <h2 class="about-main-title">{{ $content['profile_title'] ?? 'LEBIH DARI SEKADAR BATIK: KISAH & BUDAYA BINTAN' }}</h2>
                 <div class="about-title-underline"></div>
             </div>
 
@@ -2177,12 +2780,18 @@
                 <div class="col-lg-6">
                     <div class="about-text-clean">
                         <p>
-                            {!! $content['profile_desc'] ?? '<strong>Rumah Batik Bintan</strong> dirintis sejak tahun 2019 dan mulai aktif berproduksi penuh pada tahun 2025 oleh <strong>Bapak Trimajniko (Miko)</strong> di Desa Wisata Ekang Anculai, Kabupaten Bintan. Kami menawarkan berbagai macam kelas membatik untuk semua kalangan tidak terkecuali kawan disabilitas, pejuang kanker, serta para ibu lokal di Bintan.' !!}
+                            {!! $content['profile_desc'] ?? '<strong>Rumah Batik Bintan</strong> adalah pusat kreativitas, pelestarian budaya, dan edukasi wisata yang mengembangkan batik khas Bintan melalui kearifan lokal dan pemberdayaan masyarakat.' !!}
                         </p>
                         
                         <p>
-                            {!! $content['profile_desc_2'] ?? 'Melalui program unggulan <strong>Batik Experience (±2 Jam)</strong>, kami selalu senantiasa memberikan pembelajaran dan memastikan Anda memiliki pengalaman membatik yang tak terlupakan. Kami juga menawarkan penjualan batik berkualitas tinggi bermotif khas <strong>Batik Manes Bintan</strong> yang dibuat oleh para seniman terampil.' !!}
+                            {!! $content['profile_desc_2'] ?? 'Berada di Desa Ekang Anculai, Rumah Batik Bintan menghadirkan pengalaman untuk mengenal, belajar, dan mencintai batik sebagai bagian dari identitas Bintan.<br><br><strong>Budaya &bull; Kreativitas &bull; Pemberdayaan Masyarakat</strong>' !!}
                         </p>
+
+                        <div class="mt-4">
+                            <a href="#batik-manes" class="d-inline-block text-decoration-none fw-bold" style="color: var(--primary); font-size: 12.5px; letter-spacing: 1.5px; text-transform: uppercase; border-bottom: 1.5px solid var(--accent); padding-bottom: 3px;">
+                                PELAJARI LEBIH LANJUT
+                            </a>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -2195,10 +2804,14 @@
     <section class="batik-manes-section" id="batik-manes">
         <div class="container">
             <div class="about-section-header">
+                <p class="text-muted text-uppercase mb-2" style="letter-spacing: 2.5px; font-size: 12px; font-weight: 600; color: var(--accent) !important;">WARISAN BUDAYA &bull; IDENTITAS BINTAN</p>
                 <h2 class="about-main-title">{{ $content['batik_manes_title'] ?? 'BATIK MANES BINTAN' }}</h2>
                 <div class="about-title-underline"></div>
                 <p class="section-subtitle-lead mt-3 mx-auto">
-                    Karya seni canting tulis kontemporer yang merekam kearifan lokal, flora maritim, dan filosofi kebudayaan Melayu Kepulauan Riau.
+                    {{ $content['batik_manes_subtitle'] ?? 'Batik Manes Bintan lahir dari inspirasi alam dan kehidupan masyarakat Bintan. Motif daun ubi menjadi salah satu identitas visual yang dikembangkan menjadi karya batik dengan karakter khas Bintan. Setiap motif membawa cerita tentang alam, budaya, dan kehidupan masyarakat lokal.' }}
+                </p>
+                <p class="text-secondary mt-3 mb-0" style="font-style: italic; font-size: 15px;">
+                    Kisah Keindahan Bintan yang Terajut dalam Mahakarya Batik.
                 </p>
             </div>
 
@@ -2225,13 +2838,63 @@
     </section>
 
     <!-- ============================================ -->
+    <!-- C2. OUR BATIK (Crafted by Hand)              -->
+    <!-- ============================================ -->
+    <section class="section-padding bg-light" id="our-batik" style="padding: 70px 0;">
+        <div class="container">
+            <div class="about-section-header text-center mb-5">
+                <p class="text-muted text-uppercase mb-2" style="letter-spacing: 2px; font-size: 12px; font-weight: 600;">Karya Tangan &amp; Dedikasi Perajin Lokal</p>
+                <h2 class="about-main-title">RAGAM BATIK KAMI</h2>
+                <div class="about-title-underline mx-auto"></div>
+                <p class="section-subtitle-lead mt-3 mx-auto" style="max-width: 650px;">
+                    Kami mengembangkan batik melalui teknik tradisional dengan sentuhan kreativitas lokal.
+                </p>
+            </div>
+
+            <div class="row g-4 justify-content-center text-start">
+                <div class="col-md-4">
+                    <div class="p-4 h-100 bg-white border rounded-3 shadow-none">
+                        <h4 class="fw-bold mb-2" style="font-size: 19px; color: var(--primary); font-family: var(--font-heading);">Batik Tulis</h4>
+                        <p class="text-secondary small mb-0" style="line-height: 1.7;">Dibuat dengan ketelitian tangan menggunakan canting.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="p-4 h-100 bg-white border rounded-3 shadow-none">
+                        <h4 class="fw-bold mb-2" style="font-size: 19px; color: var(--primary); font-family: var(--font-heading);">Batik Cap</h4>
+                        <p class="text-secondary small mb-0" style="line-height: 1.7;">Menggunakan teknik cap untuk menghasilkan pola yang konsisten.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="p-4 h-100 bg-white border rounded-3 shadow-none">
+                        <h4 class="fw-bold mb-2" style="font-size: 19px; color: var(--primary); font-family: var(--font-heading);">Batik Kombinasi</h4>
+                        <p class="text-secondary small mb-0" style="line-height: 1.7;">Memadukan teknik tulis dan cap untuk menghasilkan karakter visual yang lebih beragam.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-5">
+                <a href="#shop" class="d-inline-block text-decoration-none fw-semibold" style="color: var(--primary); font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; border-bottom: 1.5px solid var(--primary); padding-bottom: 4px;">
+                    LIHAT KOLEKSI PRODUK
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================ -->
     <!-- D. PRODUK TERLARIS                           -->
     <!-- ============================================ -->
     <section id="shop" class="products-section section-padding">
         <div class="container">
-            <div class="about-section-header mb-5">
-                <h2 class="about-main-title text-white">{{ $content['products_section_title'] ?? 'PRODUK TERLARIS' }}</h2>
+            <div class="about-section-header mb-4 text-center">
+                <p class="text-white-50 text-uppercase mb-2" style="letter-spacing: 2px; font-size: 12px; font-weight: 500;">Cinderamata &amp; Busana Khas Bintan</p>
+                <h2 class="about-main-title text-white">{{ $content['products_section_title'] ?? 'PRODUK BATIK BINTAN' }}</h2>
                 <div class="about-title-underline mx-auto"></div>
+                <p class="section-subtitle-lead text-white-50 mt-3 mx-auto" style="max-width: 700px;">
+                    {{ $content['products_section_subtitle'] ?? 'Temukan koleksi batik dan produk kreatif khas Bintan yang dibuat dengan tangan dan membawa cerita lokal.' }}
+                </p>
+                <p class="text-white-50 mt-2 mb-0" style="font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase;">
+                    Kain Batik &bull; Busana &bull; Cinderamata &bull; Pesanan Motif Khusus
+                </p>
             </div>
 
             <div class="position-relative">
@@ -2247,12 +2910,11 @@
                                 <img src="{{ asset($product->image_url ?? '/assets/product_kimono_orange.png') }}" alt="{{ $product->name }}" loading="lazy">
                             </div>
                             <div class="product-info-box">
-                                <h5>{{ $product->name }}</h5>
+                                <h5 title="{{ $product->name }}">{{ $product->name }}</h5>
                                 <div class="product-rating-price">
-                                    <span class="small fw-semibold text-secondary"><i class="fas fa-star text-warning me-1"></i>{{ $product->rating ?? '5.0' }}</span>
                                     <div class="product-price-tag">{{ $product->price }}</div>
                                 </div>
-                                <button type="button" class="btn btn-sm rounded-pill btn-order-product mt-3 w-100 fw-bold py-2" onclick="orderProduct('{{ addslashes($product->name) }}', '{{ addslashes($product->price) }}')" style="background: var(--accent); color: #fff; border: none; font-size: 13px;">Pesan Sekarang</button>
+                                <button type="button" class="btn btn-sm rounded-pill btn-order-product w-100 fw-bold py-2" onclick="orderProduct('{{ addslashes($product->name) }}', '{{ addslashes($product->price) }}')" style="background: var(--accent); color: #fff; border: none; font-size: 13px;">Pesan Sekarang</button>
                             </div>
                         </div>
                     </div>
@@ -2267,6 +2929,22 @@
                 <div class="swiper-pagination mt-4"></div>
             </div>
             </div>
+
+            <!-- ============================================ -->
+            <!-- PESANAN MOTIF CUSTOM (SEDERHANA & BERSIH)   -->
+            <!-- ============================================ -->
+            <div class="custom-order-simple">
+                <h3>{{ $content['custom_order_title'] ?? 'Menerima Pesanan Khusus Motif Custom' }}</h3>
+                <p>
+                    {{ $content['custom_order_desc'] ?? 'Kami melayani pesanan kain batik, baju batik, seragam, tas, topi, dan aneka produk kreatif lainnya dengan motif custom sesuai kebutuhan Anda.' }}
+                    @if(!empty($content['custom_order_price']))
+                        <strong>Harga: {{ $content['custom_order_price'] }}.</strong>
+                    @endif
+                </p>
+                <a href="https://wa.me/{{ $cleanWa }}?text=Halo%20Rumah%20Batik%20Bintan,%20saya%20tertarik%20memesan%20kain/baju/tas/topi%20dengan%20motif%20custom.%20Mohon%20informasi%20ketentuan%20dan%20konsultasi%20harganya." target="_blank" rel="noopener noreferrer" class="btn-custom-order-wa">
+                    <i class="fab fa-whatsapp me-2"></i> Konsultasi Pesanan Custom via WhatsApp
+                </a>
+            </div>
         </div>
     </section>
 
@@ -2280,39 +2958,53 @@
                 <div class="col-lg-6 reveal">
                     <!-- Card 1: Batik Experience 2 Jam -->
                     <div class="workshop-card-bg-1 mb-4" style="background: linear-gradient(135deg, rgba(20, 24, 30, 0.84) 0%, rgba(12, 14, 18, 0.90) 100%), url('{{ asset($content['media_workshop_bg_1'] ?? '/assets/activity_3.png') }}'); background-size: cover; background-position: center;">
-                        <span class="badge bg-warning text-dark px-3 py-1 rounded-pill mb-2 fw-bold" style="font-size: 11px; letter-spacing: 1px;">WISATA BUDAYA</span>
-                        <h3 class="fw-bold mb-2" style="letter-spacing: 1px; text-transform: uppercase; font-size: 22px; text-shadow: 0 2px 8px rgba(0,0,0,0.5);">{{ $content['workshop_card_title'] ?? 'BATIK EXPERIENCE (DURASI ±2 JAM)' }}</h3>
-                        <p style="color: rgba(255,255,255,0.92); font-size: 14.5px;" class="mb-4">
-                            {{ $content['workshop_card_desc'] ?? 'Nikmati pengalaman unik eduwisata membatik khas Bintan bagi wisatawan dengan durasi ±2 jam. Belajar canting, pola, pewarnaan alami, hingga membawa pulang hasil karya batik milikmu sendiri.' }}
+                        <p class="text-uppercase fw-semibold mb-2" style="font-size: 11px; letter-spacing: 2px; color: var(--accent-warm);">{{ $content['workshop_card_badge'] ?? 'WORKSHOP EDUKASI BATIK KHAS BINTAN' }}</p>
+                        <h3 class="fw-bold mb-2" style="letter-spacing: 1px; text-transform: uppercase; font-size: 22px; text-shadow: 0 2px 8px rgba(0,0,0,0.5);">{{ $content['workshop_card_title'] ?? 'PENGALAMAN MEMBATIK (BATIK WORKSHOP)' }}</h3>
+                        <p style="color: rgba(255,255,255,0.92); font-size: 14px;" class="mb-3">
+                            {{ $content['workshop_card_desc'] ?? 'Rasakan pengalaman membatik secara langsung bersama perajin Rumah Batik Bintan. Belajar mengenal batik, membuat pola, menggunakan canting, mengenal proses pewarnaan, dan menghasilkan karya yang dapat Anda bawa pulang.' }}
                         </p>
-                        <button type="button" class="btn-lihat-kelas border-0" onclick="bookWorkshop('Batik Experience (Kelas Membatik 2 Jam)')">RESERVASI KELAS</button>
+                        <div class="p-3 rounded-3 mb-3" style="background: rgba(255,255,255,0.08); border-left: 3px solid var(--accent-warm);">
+                            <div class="fw-bold text-warning small mb-1" style="letter-spacing: 0.5px;">ALUR KEGIATAN:</div>
+                            <div class="text-white small mb-1 fw-semibold">Belajar → Mencanting → Pewarnaan → Bawa Pulang</div>
+                            <div class="text-white-50 small">Durasi ±2 Jam | Praktik Langsung | Perajin Lokal</div>
+                            <div class="text-white-50 mt-1 small" style="font-style: italic;">Cocok untuk wisatawan, keluarga, sekolah, komunitas, dan kelompok.</div>
+                        </div>
+                        <button type="button" class="btn-lihat-kelas border-0" onclick="bookWorkshop('Batik Experience (Kelas Membatik 2 Jam)')">DAFTAR WORKSHOP SEKARANG</button>
                     </div>
 
                     <!-- Card 2: Kemitraan & Kerjasama -->
                     <div class="workshop-card-bg-2" style="background: linear-gradient(135deg, rgba(20, 24, 30, 0.84) 0%, rgba(12, 14, 18, 0.90) 100%), url('{{ asset($content['media_workshop_bg_2'] ?? '/assets/workshop_event.png') }}'); background-size: cover; background-position: center;">
-                        <h3 class="fw-bold mb-3" style="letter-spacing: 1px; text-transform: uppercase; font-size: 22px; text-shadow: 0 2px 8px rgba(0,0,0,0.5);">{{ $content['partnership_card_title'] ?? 'KERJASAMA & KEMITRAAN' }}</h3>
-                        <p style="color: rgba(255,255,255,0.92); font-size: 14.5px;" class="mb-4">
-                            {{ $content['partnership_card_desc'] ?? 'Kami terbuka bekerja sama dengan travel agent, instansi, hotel, serta komunitas dalam melestarikan eduwisata batik di Kepulauan Riau.' }}
+                        <p class="text-uppercase fw-semibold mb-2" style="font-size: 11px; letter-spacing: 2px; color: var(--accent-warm);">KOLABORASI &amp; KEMITRAAN</p>
+                        <h3 class="fw-bold mb-2" style="letter-spacing: 1px; text-transform: uppercase; font-size: 22px; text-shadow: 0 2px 8px rgba(0,0,0,0.5);">{{ $content['partnership_card_title'] ?? 'KOLABORASI & KEMITRAAN STRATEGIS' }}</h3>
+                        <p class="text-warning small mb-2 fw-semibold" style="letter-spacing: 0.3px;">Hotel &amp; Resor &bull; Agen Wisata &bull; Sekolah &bull; Universitas &bull; Perusahaan &bull; Instansi Pemerintah &bull; Komunitas</p>
+                        <p style="color: rgba(255,255,255,0.92); font-size: 14px;" class="mb-4">
+                            {{ $content['partnership_card_desc'] ?? 'Kami terbuka untuk berkolaborasi dengan berbagai pihak. Mari bersama-sama mengembangkan wisata budaya, ekonomi kreatif, dan pemberdayaan masyarakat Bintan.' }}
                         </p>
-                        <a href="https://wa.me/{{ str_replace(['+', ' ', '-'], '', $content['whatsapp_number'] ?? '6283165359785') }}?text=Halo%20Rumah%20Batik%20Bintan,%20saya%20tertarik%20bekerja%20sama" target="_blank" class="btn-tanya-kami">HUBUNGI KAMI</a>
+                        <a href="https://wa.me/{{ $cleanWa }}?text=Halo%20Rumah%20Batik%20Bintan,%20kami%20tertarik%20berkolaborasi" target="_blank" rel="noopener noreferrer" class="btn-tanya-kami">KONSULTASI KEMITRAAN</a>
                     </div>
                 </div>
 
                 <!-- Right Column: Values & Accordion (Clean, Non-Redundant) -->
                 <div class="col-lg-6 reveal">
-                    <h3 class="fw-bold mb-4" style="letter-spacing: 0.5px; font-size: 22px; color: var(--primary);">{{ $content['values_section_title'] ?? 'NILAI & FILOSOFI SANGGAR' }}</h3>
+                    <h3 class="fw-bold mb-4" style="letter-spacing: 0.5px; font-size: 22px; color: var(--primary);">{{ $content['values_section_title'] ?? 'NILAI & PRINSIP KAMI' }}</h3>
 
                     <!-- Accordion Visi Misi & HAKI Batik Manes -->
                     <div class="accordion" id="accordionVisiMisi">
                         <div class="accordion-item border-0 mb-3 border-bottom pb-2">
                             <h2 class="accordion-header" id="headingVisi">
                                 <button class="accordion-button collapsed fw-bold bg-transparent text-dark shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#collapseVisi" aria-expanded="false" aria-controls="collapseVisi" style="font-size: 17px; letter-spacing: 0.5px;">
-                                    {{ $content['visi_title'] ?? 'VISI SANGGAR' }}
+                                    {{ $content['visi_title'] ?? 'MENGAPA MEMILIH RUMAH BATIK BINTAN?' }}
                                 </button>
                             </h2>
                             <div id="collapseVisi" class="accordion-collapse collapse" aria-labelledby="headingVisi" data-bs-parent="#accordionVisiMisi">
-                                <div class="accordion-body text-muted" style="font-size: 14.5px; line-height: 1.7;">
-                                    "{{ $content['visi_desc'] ?? 'Menjadi pusat pembelajaran batik yang inovatif, berkelanjutan, dan berdaya lingkungan yang menginspirasi masyarakat untuk melestarikan seni batik Indonesia sambil mempromosikan praktik ramah lingkungan.' }}"
+                                <div class="accordion-body text-muted" style="font-size: 14px; line-height: 1.8;">
+                                    <div class="fw-bold text-dark mb-2">Keunggulan &amp; Nilai Autentik</div>
+                                    <ul class="list-unstyled mb-0">
+                                        <li class="mb-2"><strong class="text-gold">LOKAL</strong> — Dikembangkan bersama perajin dan masyarakat lokal.</li>
+                                        <li class="mb-2"><strong class="text-gold">AUTENTIK</strong> — Mengangkat inspirasi alam, budaya, dan identitas Bintan.</li>
+                                        <li class="mb-2"><strong class="text-gold">KREATIF</strong> — Mengembangkan batik tradisional dengan kreativitas masa kini.</li>
+                                        <li><strong class="text-gold">BERKELANJUTAN</strong> — Mendorong pemanfaatan bahan lokal dan pewarna alami serta ekonomi kreatif berkelanjutan.</li>
+                                    </ul>
                                 </div>
                             </div>
                         </div>
@@ -2320,12 +3012,14 @@
                         <div class="accordion-item border-0 mb-3 border-bottom pb-2">
                             <h2 class="accordion-header" id="headingMisi">
                                 <button class="accordion-button collapsed fw-bold bg-transparent text-dark shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#collapseMisi" aria-expanded="false" aria-controls="collapseMisi" style="font-size: 17px; letter-spacing: 0.5px;">
-                                    {{ $content['misi_title'] ?? 'MISI SANGGAR' }}
+                                    {{ $content['misi_title'] ?? 'BUDAYA, KOMUNITAS, & KEBERLANJUTAN' }}
                                 </button>
                             </h2>
                             <div id="collapseMisi" class="accordion-collapse collapse" aria-labelledby="headingMisi" data-bs-parent="#accordionVisiMisi">
-                                <div class="accordion-body text-muted" style="font-size: 14.5px; line-height: 1.7;">
-                                    "{{ $content['misi_desc'] ?? 'Menyediakan program pendidikan dan pelatihan berkualitas untuk mengajarkan teknik-teknik pembuatan batik kepada masyarakat, baik pemula maupun yang berpengalaman dan memproduksi kain kain yang memiliki selera semua kalangan khususnya untuk anak muda.' }}"
+                                <div class="accordion-body text-muted" style="font-size: 14px; line-height: 1.7;">
+                                    <p class="mb-2">Bagi kami, batik bukan hanya tentang kain.</p>
+                                    <p class="mb-2">Batik adalah cara untuk menjaga budaya, membuka ruang kreativitas, memberdayakan masyarakat, dan menciptakan nilai ekonomi dari potensi lokal.</p>
+                                    <p class="fw-bold text-gold mb-0">Melestarikan Budaya &bull; Memberdayakan Masyarakat &bull; Menciptakan Manfaat Berkelanjutan</p>
                                 </div>
                             </div>
                         </div>
@@ -2333,15 +3027,15 @@
                         <div class="accordion-item border-0 mb-3">
                             <h2 class="accordion-header" id="headingManesIG">
                                 <button class="accordion-button collapsed fw-bold bg-transparent text-dark shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#collapseManesIG" aria-expanded="false" aria-controls="collapseManesIG" style="font-size: 17px; letter-spacing: 0.5px;">
-                                    {{ $content['haki_title'] ?? 'MOTIF BATIK MANES & INDIKASI GEOGRAFIS (IG)' }}
+                                    {{ $content['haki_title'] ?? 'BATIK DENGAN HAK KEKAYAAN INTELEKTUAL (HAKI)' }}
                                 </button>
                             </h2>
                             <div id="collapseManesIG" class="accordion-collapse collapse" aria-labelledby="headingManesIG" data-bs-parent="#accordionVisiMisi">
-                                <div class="accordion-body text-muted" style="font-size: 14.5px; line-height: 1.7;">
-                                    "{!! $content['haki_desc'] ?? 'Rumah Batik Bintan secara aktif mengembangkan dan mendorong motif khas <strong>Batik Manes</strong> untuk memperoleh perlindungan hukum <strong>Indikasi Geografis (IG)</strong> dari pemerintah sebagai warisan budaya dan kekayaan intelektual resmi khas Kabupaten Bintan.' !!}"
+                                <div class="accordion-body text-muted" style="font-size: 14px; line-height: 1.7;">
+                                    {!! $content['haki_desc'] ?? 'Batik Manes Bintan lahir dari inspirasi alam dan kehidupan masyarakat Bintan. Motif <strong>daun ubi</strong> menjadi salah satu identitas visual yang dikembangkan menjadi karya batik dengan karakter khas Bintan. Setiap motif membawa cerita tentang alam, budaya, dan kehidupan masyarakat lokal.' !!}
+                                    <div class="mt-2 fw-semibold text-gold" style="font-style: italic;">Kisah Keindahan Bintan yang Terajut dalam Mahakarya Batik.</div>
                                 </div>
                             </div>
-                        </div>
                     </div>
                 </div>
             </div>
@@ -2357,8 +3051,9 @@
     <section id="events" class="events-section reveal">
         <div class="container">
             <div class="text-center mb-5">
-                <h2 class="section-header-title text-center" style="font-size: 32px; font-weight: 600; color: var(--dark); letter-spacing: 0.5px;">{{ $content['events_section_title'] ?? 'EVENT & KEGIATAN' }}</h2>
-                <p class="text-muted mx-auto mb-0" style="font-size: 14px; color: #666; max-width: 620px;">{{ $content['events_section_subtitle'] ?? 'Di sini kami menyelenggarakan berbagai acara menarik serta kegiatan eduwisata membatik yang diikuti oleh banyak orang.' }}</p>
+                <p class="text-gold text-uppercase fw-semibold small mb-2" style="letter-spacing: 2.5px; font-size: 11.5px;">Belajar &bull; Berkarya &bull; Berkolaborasi</p>
+                <h2 class="section-header-title text-center" style="font-size: 32px; font-weight: 600; color: var(--dark); letter-spacing: 0.5px;">{{ $content['events_section_title'] ?? 'AGENDA & KEGIATAN TERBARU' }}</h2>
+                <p class="text-muted mx-auto mb-0" style="font-size: 14px; color: #666; max-width: 620px;">{{ $content['events_section_subtitle'] ?? 'Ikuti berbagai kegiatan dan aktivitas di Rumah Batik Bintan. Mulai dari workshop membatik, edukasi budaya, kunjungan sekolah, kegiatan komunitas, hingga kolaborasi bersama berbagai pihak.' }}</p>
             </div>
 
             <div class="row g-4">
@@ -2431,23 +3126,30 @@
     <!-- ============================================ -->
     <section id="gallery" class="gallery-section reveal">
         <div class="container">
-            <div class="about-section-header mb-5">
-                <h2 class="about-main-title">{{ $content['gallery_section_title'] ?? 'GALERI & DOKUMENTASI' }}</h2>
+            <div class="about-section-header mb-5 text-center">
+                <p class="text-gold text-uppercase fw-semibold small mb-2" style="letter-spacing: 2.5px; font-size: 11.5px;">DOKUMENTASI VISUAL &bull; PENGALAMAN KUNJUNGAN</p>
+                <h2 class="about-main-title">{{ $content['gallery_section_title'] ?? 'GALERI' }}</h2>
                 <div class="about-title-underline mx-auto"></div>
+                <p class="section-subtitle-lead mt-3 mx-auto" style="max-width: 650px;">
+                    {{ $content['gallery_section_subtitle'] ?? 'Lihat bagaimana batik dibuat, bagaimana wisatawan berkarya, dan bagaimana masyarakat bersama-sama mengembangkan Rumah Batik Bintan.' }}
+                </p>
             </div>
 
             <!-- Gallery Uniform Grid -->
             <div class="row g-4" id="galleryGrid">
                 @forelse($galleries as $g)
                 @php
-                    $updatedAt = $g->updated_at ? $g->updated_at->format('d M Y, H:i') : ($g->created_at ? $g->created_at->format('d M Y, H:i') : '-');
+                    $rawImg = $g->image_url ?? ($g->image ?? '/assets/workshop_event.png');
+                    $imgSrc = asset(ltrim($rawImg, '/'));
+                    $gDate = $g->updated_at ? $g->updated_at->format('d M Y') : ($g->created_at ? $g->created_at->format('d M Y') : '-');
+                    $gTitle = $g->judul ?? ($g->title ?? 'Galeri Rumah Batik Bintan');
                 @endphp
                 <div class="col-lg-3 col-md-4 col-sm-6">
-                    <div class="gallery-clean-card" onclick="openGalleryModal('{{ asset($g->image_url) }}', '{{ $updatedAt }}')">
-                        <img src="{{ asset($g->image_url) }}" alt="Foto Galeri" class="gallery-clean-img" loading="lazy">
+                    <div class="gallery-clean-card" onclick="openGalleryModal('{{ $imgSrc }}', '{{ addslashes($gTitle) }}')">
+                        <img src="{{ $imgSrc }}" alt="{{ $gTitle }}" class="gallery-clean-img" loading="lazy">
                         <div class="gallery-clean-overlay">
                             <span class="gallery-clean-date">
-                                {{ $updatedAt }}
+                                {{ $gTitle }}
                             </span>
                         </div>
                     </div>
@@ -2467,31 +3169,30 @@
     <section id="contact" class="section-padding" style="background: linear-gradient(rgba(247,243,238,0.93), rgba(247,243,238,0.90)), url('{{ $content['media_contact_bg'] ?? '/assets/activity_1.png' }}'); background-size: cover; background-position: center;">
         <div class="container">
             <div class="row g-5 align-items-stretch">
-                <!-- Left Column: Form Kontak & Feedback -->
+                <!-- Left Column: Form Kontak Resmi -->
                 <div class="col-lg-6 reveal">
                     <div class="bg-white p-4 p-md-5 rounded-4 shadow-sm h-100 border">
                         <div class="mb-4">
-                            <span class="badge bg-warning bg-opacity-10 text-dark border px-3 py-1 rounded-pill fw-bold text-uppercase mb-2" style="font-size: 11px; letter-spacing: 1px;">Formulir Pesan</span>
-                            <h3 class="fw-bold text-dark mb-1" style="font-size: 24px;">{{ $content['contact_section_title'] ?? 'KIRIM PESAN & FEEDBACK' }}</h3>
-                            <p class="text-secondary small">Sampaikan pertanyaan, pemesanan kustom, atau saran Anda kepada kami.</p>
+                            <p class="text-gold text-uppercase fw-semibold small mb-1" style="letter-spacing: 2px; font-size: 11px;">Kontak Sanggar</p>
+                            <h3 class="fw-bold text-dark mb-1" style="font-size: 24px;">{{ $content['contact_section_title'] ?? 'Kirim Pesan & Konsultasi' }}</h3>
+                            <p class="text-secondary small">Sampaikan pertanyaan, reservasi kunjungan, atau konsultasi pemesanan batik Anda langsung kepada pengelola Rumah Batik Bintan.</p>
                         </div>
                         <form id="feedbackForm">
                             <div class="mb-3">
-                                <input type="text" id="fullname" class="form-control form-control-lg bg-light" placeholder="NAMA LENGKAP...*" required style="font-size: 14px;">
+                                <input type="text" id="fullname" class="form-control form-control-lg bg-light" placeholder="Nama Lengkap *" required style="font-size: 14px;">
                             </div>
                             <div class="mb-3">
-                                <input type="email" id="email" class="form-control form-control-lg bg-light" placeholder="ALAMAT EMAIL...*" required style="font-size: 14px;">
+                                <input type="email" id="email" class="form-control form-control-lg bg-light" placeholder="Alamat Email *" required style="font-size: 14px;">
                             </div>
                             <div class="mb-3">
-                                <input type="text" id="subject" class="form-control form-control-lg bg-light" placeholder="SUBJEK PESAN...*" required style="font-size: 14px;">
+                                <input type="text" id="subject" class="form-control form-control-lg bg-light" placeholder="Subjek Pesan *" required style="font-size: 14px;">
                             </div>
                             <div class="mb-4">
-                                <textarea id="message" class="form-control form-control-lg bg-light" rows="4" placeholder="TULIS PESAN ANDA KEPADA SANGGAR...*" required style="font-size: 14px;"></textarea>
+                                <textarea id="message" class="form-control form-control-lg bg-light" rows="4" placeholder="Tulis pesan atau pertanyaan Anda di sini... *" required style="font-size: 14px;"></textarea>
                             </div>
                             <button type="submit" class="btn-kirim w-100 justify-content-center" id="submitBtn">
                                 <span id="btnText">KIRIM PESAN SEKARANG</span>
                                 <span id="btnSpinner" class="spinner" style="display:none;"></span>
-                                <i id="btnIcon" class="fas fa-paper-plane ms-2"></i>
                             </button>
                         </form>
                     </div>
@@ -2501,29 +3202,77 @@
                 <div class="col-lg-6 reveal" id="faq">
                     <div class="bg-white p-4 p-md-5 rounded-4 shadow-sm h-100 border">
                         <div class="mb-4">
-                            <span class="badge bg-warning bg-opacity-10 text-dark border px-3 py-1 rounded-pill fw-bold text-uppercase mb-2" style="font-size: 11px; letter-spacing: 1px;">Pusat Bantuan & Bimbingan</span>
-                            <h3 class="fw-bold text-dark mb-1" style="font-size: 24px;">{{ $content['faq_section_title'] ?? 'PERTANYAAN UMUM (FAQ)' }}</h3>
-                            <p class="text-secondary small mb-0">Jawaban singkat atas pertanyaan yang sering diajukan pengunjung eduwisata.</p>
+                            <p class="text-gold text-uppercase fw-semibold small mb-1" style="letter-spacing: 2px; font-size: 11px;">Pertanyaan Umum &bull; FAQ</p>
+                            <h3 class="fw-bold text-dark mb-1" style="font-size: 24px;">{{ $content['faq_section_title'] ?? 'Pertanyaan yang Sering Diajukan' }}</h3>
+                            <p class="text-secondary small mb-0">Jawaban resmi atas pertanyaan seputar program workshop, pemesanan produk, dan kunjungan sanggar.</p>
                         </div>
                         
+                        @php
+                            $defaultOwnerFaqs = [
+                                [
+                                    'question' => 'Apa itu program Batik Experience di Rumah Batik Bintan?',
+                                    'answer' => 'Batik Experience adalah aktivitas edukasi budaya dan workshop praktik membatik secara langsung bersama perajin lokal Rumah Batik Bintan di Desa Ekang Anculai. Peserta diajak mengenal nilai budaya batik, belajar membuat pola, mencanting dengan lilin malam panas, proses pewarnaan, hingga menghasilkan karya batik buatan tangan sendiri.'
+                                ],
+                                [
+                                    'question' => 'Berapa lama durasi kegiatan workshop membatik?',
+                                    'answer' => 'Program workshop standar berlangsung sekitar 1,5 hingga 2 jam. Jadwal dirancang santai, nyaman, dan fleksibel baik untuk wisatawan perorangan, keluarga, maupun rombongan.'
+                                ],
+                                [
+                                    'question' => 'Apakah pemula atau anak-anak bisa mengikuti workshop?',
+                                    'answer' => 'Sangat bisa. Seluruh aktivitas dirancang ramah untuk segala usia dan pemula tanpa pengalaman membatik sebelumnya. Setiap peserta akan didampingi secara langsung dan sabar oleh perajin kami.'
+                                ],
+                                [
+                                    'question' => 'Apakah kain batik hasil karya workshop bisa langsung dibawa pulang?',
+                                    'answer' => 'Ya. Setelah proses pewarnaan dan pengeringan selesai, kain batik hasil karya Anda dapat langsung dibawa pulang sebagai cinderamata personal dan autentik dari Bintan.'
+                                ],
+                                [
+                                    'question' => 'Apakah menerima kunjungan rombongan dan wisatawan mancanegara?',
+                                    'answer' => 'Ya, kami menyambut hangat kunjungan rombongan sekolah, universitas, instansi pemerintah, perusahaan swasta, agen perjalanan wisata, maupun wisatawan mancanegara (international visitors).'
+                                ],
+                                [
+                                    'question' => 'Apakah perlu melakukan reservasi terlebih dahulu sebelum berkunjung?',
+                                    'answer' => 'Untuk memastikan ketersediaan bahan, alat canting, dan pendampingan maksimal dari perajin kami, pengunjung disarankan untuk melakukan reservasi terlebih dahulu melalui WhatsApp resmi atau formulir kontak di website ini.'
+                                ],
+                                [
+                                    'question' => 'Apakah Rumah Batik Bintan menerima pesanan khusus (custom) motif atau seragam?',
+                                    'answer' => 'Ya, kami melayani pemesanan kain batik, busana, seragam instansi, tas, topi, dan aneka cinderamata dengan motif custom sesuai kebutuhan Anda. Harga bersifat fleksibel dan dapat dinegosiasikan disesuaikan dengan bahan serta kuantitas.'
+                                ],
+                            ];
+
+                            // Validasi agar tidak menampilkan sisa FAQ lama yang berbahasa Inggris
+                            $hasEnglishFaq = false;
+                            if (!empty($faqs)) {
+                                foreach ($faqs as $f) {
+                                    $qText = is_array($f) ? ($f['question'] ?? '') : ($f->question ?? '');
+                                    if (stripos($qText, 'What is Batik Experience') !== false || stripos($qText, 'How long does') !== false) {
+                                        $hasEnglishFaq = true;
+                                        break;
+                                    }
+                                }
+                            }
+                            $activeFaqs = (!empty($faqs) && count($faqs) > 0 && !$hasEnglishFaq) ? $faqs : $defaultOwnerFaqs;
+                        @endphp
+
                         <div class="accordion accordion-custom" id="faqAccordion">
-                            @forelse($faqs as $index => $faq)
+                            @foreach($activeFaqs as $index => $faqItem)
+                            @php
+                                $q = is_array($faqItem) ? $faqItem['question'] : $faqItem->question;
+                                $a = is_array($faqItem) ? $faqItem['answer'] : $faqItem->answer;
+                                $itemId = is_array($faqItem) ? $index : ($faqItem->id ?? $index);
+                            @endphp
                             <div class="accordion-item border rounded-3 mb-3 shadow-sm">
-                                <h2 class="accordion-header" id="faqHeading{{ $faq->id ?? $index }}">
-                                    <button class="accordion-button {{ $index !== 0 ? 'collapsed' : '' }} fw-bold text-dark py-3" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse{{ $faq->id ?? $index }}" aria-expanded="{{ $index === 0 ? 'true' : 'false' }}" aria-controls="faqCollapse{{ $faq->id ?? $index }}" style="font-size: 14px;">
-                                        <div class="faq-icon-wrap"><i class="{{ $index === 0 ? 'fas fa-clock' : ($index === 1 ? 'fas fa-users' : ($index === 2 ? 'fab fa-whatsapp' : 'fas fa-gift')) }}"></i></div>
-                                        <span>{{ $faq->question }}</span>
+                                <h2 class="accordion-header" id="faqHeading{{ $itemId }}">
+                                    <button class="accordion-button {{ $index !== 0 ? 'collapsed' : '' }} fw-bold text-dark py-3" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse{{ $itemId }}" aria-expanded="{{ $index === 0 ? 'true' : 'false' }}" aria-controls="faqCollapse{{ $itemId }}" style="font-size: 14px;">
+                                        <span class="pe-2">{{ $q }}</span>
                                     </button>
                                 </h2>
-                                <div id="faqCollapse{{ $faq->id ?? $index }}" class="accordion-collapse collapse {{ $index === 0 ? 'show' : '' }}" aria-labelledby="faqHeading{{ $faq->id ?? $index }}" data-bs-parent="#faqAccordion">
-                                    <div class="accordion-body text-secondary small pt-1">
-                                        {!! nl2br(e($faq->answer)) !!}
+                                <div id="faqCollapse{{ $itemId }}" class="accordion-collapse collapse {{ $index === 0 ? 'show' : '' }}" aria-labelledby="faqHeading{{ $itemId }}" data-bs-parent="#faqAccordion">
+                                    <div class="accordion-body text-secondary small pt-1" style="line-height: 1.7;">
+                                        {!! nl2br(e($a)) !!}
                                     </div>
                                 </div>
                             </div>
-                            @empty
-                            <p class="text-muted small">Belum ada FAQ yang ditampilkan.</p>
-                            @endforelse
+                            @endforeach
                         </div>
                     </div>
                 </div>
@@ -2533,30 +3282,21 @@
             <div class="mt-5 pt-4 border-top border-secondary border-opacity-10 text-center">
                 <div class="row g-4 justify-content-center">
                     <div class="col-md-4">
-                        <div class="d-flex align-items-center justify-content-center gap-3">
-                            <div class="faq-icon-wrap my-0"><i class="fab fa-whatsapp"></i></div>
-                            <div class="text-start">
-                                <small class="text-muted d-block fw-semibold" style="font-size: 11px; letter-spacing: 0.5px;">WHATSAPP RESMI</small>
-                                <a href="https://wa.me/{{ str_replace(['+', ' ', '-'], '', $content['whatsapp_number'] ?? '6283165359785') }}" target="_blank" class="fw-bold text-dark text-decoration-none" style="font-size: 14px;">{{ $content['whatsapp_number'] ?? '+62 831-6535-9785' }}</a>
-                            </div>
+                        <div class="text-start p-3 border rounded-3 bg-white h-100 shadow-none">
+                            <small class="text-muted d-block fw-bold mb-1" style="font-size: 11px; letter-spacing: 1.5px;">WHATSAPP RESMI</small>
+                            <a href="https://wa.me/{{ $cleanWa }}" target="_blank" rel="noopener noreferrer" class="fw-bold text-dark text-decoration-none" style="font-size: 14px;">{{ $content['whatsapp_number'] ?? '+62 851-7991-5856' }}</a>
                         </div>
                     </div>
                     <div class="col-md-4">
-                        <div class="d-flex align-items-center justify-content-center gap-3">
-                            <div class="faq-icon-wrap my-0"><i class="far fa-envelope"></i></div>
-                            <div class="text-start">
-                                <small class="text-muted d-block fw-semibold" style="font-size: 11px; letter-spacing: 0.5px;">EMAIL SANGGAR</small>
-                                <a href="mailto:{{ $content['contact_email'] ?? 'officialrumahbatik@gmail.com' }}" class="fw-bold text-dark text-decoration-none" style="font-size: 14px;">{{ $content['contact_email'] ?? 'officialrumahbatik@gmail.com' }}</a>
-                            </div>
+                        <div class="text-start p-3 border rounded-3 bg-white h-100 shadow-none">
+                            <small class="text-muted d-block fw-bold mb-1" style="font-size: 11px; letter-spacing: 1.5px;">EMAIL SANGGAR</small>
+                            <a href="mailto:{{ $content['contact_email'] ?? 'officialrumahbatik@gmail.com' }}" class="fw-bold text-dark text-decoration-none" style="font-size: 14px;">{{ $content['contact_email'] ?? 'officialrumahbatik@gmail.com' }}</a>
                         </div>
                     </div>
                     <div class="col-md-4">
-                        <div class="d-flex align-items-center justify-content-center gap-3">
-                            <div class="faq-icon-wrap my-0"><i class="fas fa-map-marker-alt"></i></div>
-                            <div class="text-start">
-                                <small class="text-muted d-block fw-semibold" style="font-size: 11px; letter-spacing: 0.5px;">LOKASI SANGGAR</small>
-                                <span class="fw-bold text-dark d-block" style="font-size: 13px;">{{ $content['address'] ?? 'Desa Wisata Ekang Anculai, Kec. Teluk Sebong, Kabupaten Bintan, Kepulauan Riau 29152' }}</span>
-                            </div>
+                        <div class="text-start p-3 border rounded-3 bg-white h-100 shadow-none">
+                            <small class="text-muted d-block fw-bold mb-1" style="font-size: 11px; letter-spacing: 1.5px;">LOKASI SANGGAR</small>
+                            <span class="fw-bold text-dark d-block" style="font-size: 13px;">{{ $content['address'] ?? 'Desa Ekang Anculai, Kecamatan Teluk Sebong, Kabupaten Bintan, Kepulauan Riau, Indonesia' }}</span>
                         </div>
                     </div>
                 </div>
@@ -2565,27 +3305,59 @@
     </section>
 
     <!-- ============================================ -->
-    <!-- INTERACTIVE GOOGLE MAPS SECTION              -->
+    <!-- 14. VISIT US & INTERACTIVE GOOGLE MAPS       -->
     <!-- ============================================ -->
-    <section class="section-map-full">
-        <div class="map-overlay-badge d-none d-md-flex align-items-center gap-2">
-            <i class="fas fa-map-marked-alt text-warning"></i>
-            <div>
-                <strong class="d-block text-white" style="font-size: 13px;">Peta Lokasi Sanggar Batik</strong>
-                <small class="text-white-50" style="font-size: 11px;">Desa Wisata Ekang Anculai, Bintan</small>
+    <section class="section-padding bg-light" id="visit" style="padding: 60px 0 0 0;">
+        <div class="container text-center mb-4">
+            <p class="text-gold text-uppercase fw-semibold small mb-2" style="letter-spacing: 2.5px; font-size: 11.5px;">Lokasi &amp; Panduan Kunjungan</p>
+            <h2 class="about-main-title">KUNJUNGI KAMI</h2>
+            <div class="about-title-underline mx-auto mb-3"></div>
+            
+            <p class="text-secondary mb-1" style="font-size: 15px;">Datang sebagai wisatawan. • Belajar dari budaya lokal.</p>
+            <p class="text-secondary mb-3" style="font-size: 15px;">Berkarya bersama perajin. • Pulang membawa cerita dari Bintan.</p>
+
+            <div class="d-flex flex-wrap justify-content-center gap-3 mt-4 mb-4">
+                <a href="https://maps.google.com/?q=Rumah+Batik+Bintan+Desa+Wisata+Ekang+Anculai+Bintan" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-dark rounded-pill px-4 py-2 fw-semibold" style="font-size: 12.5px; letter-spacing: 1px;">
+                    PETUNJUK ARAH (MAPS)
+                </a>
+                <a href="https://wa.me/{{ $cleanWa }}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-dark rounded-pill px-4 py-2 fw-semibold" style="font-size: 12.5px; letter-spacing: 1px;">
+                    HUBUNGI KAMI
+                </a>
+                <button type="button" class="btn btn-sm rounded-pill px-4 py-2 fw-bold text-white" onclick="bookWorkshop('Batik Experience (Kelas Membatik 2 Jam)')" style="background: var(--accent); border: none; font-size: 12.5px; letter-spacing: 1px;">
+                    RESERVASI WORKSHOP
+                </button>
             </div>
-            <a href="https://maps.google.com/?q=Rumah+Batik+Bintan+Desa+Wisata+Ekang+Anculai+Bintan" target="_blank" class="btn btn-sm btn-outline-light rounded-pill ms-2 px-3" style="font-size: 11px;">Petunjuk Arah</a>
         </div>
-        <iframe 
-            src="{{ $content['maps_embed_url'] ?? 'https://maps.google.com/maps?q=Rumah+Batik+Bintan+Desa+Wisata+Ekang+Anculai+Bintan&t=&z=14&ie=UTF8&iwloc=&output=embed' }}" 
-            width="100%" 
-            height="320" 
-            style="border:0; filter: grayscale(15%) contrast(105%); display: block;" 
-            allowfullscreen="" 
-            loading="lazy" 
-            referrerpolicy="no-referrer-when-downgrade"
-            title="Peta Lokasi Rumah Batik Bintan di Google Maps">
-        </iframe>
+
+        <div class="section-map-full position-relative">
+            <iframe 
+                src="{{ $content['maps_embed_url'] ?? 'https://maps.google.com/maps?q=Rumah+Batik+Bintan+Desa+Wisata+Ekang+Anculai+Bintan&t=&z=14&ie=UTF8&iwloc=&output=embed' }}" 
+                width="100%" 
+                height="340" 
+                style="border:0; filter: grayscale(15%) contrast(105%); display: block;" 
+                allowfullscreen="" 
+                loading="lazy" 
+                referrerpolicy="no-referrer-when-downgrade"
+                title="Peta Lokasi Rumah Batik Bintan di Google Maps">
+            </iframe>
+        </div>
+    </section>
+
+    <!-- ============================================ -->
+    <!-- 15. FINAL CALL TO ACTION                     -->
+    <!-- ============================================ -->
+    <section class="section-padding text-center text-white position-relative" style="background: #14171c; padding: 80px 20px; border-top: 1px solid rgba(255,255,255,0.06);">
+        <div class="container">
+            <h2 class="fw-bold mb-3" style="font-family: var(--font-heading); font-size: clamp(22px, 3.5vw, 32px); letter-spacing: 0.5px; color: #fff;">
+                Bukan Sekadar Cinderamata. Bawa Pulang Pengalaman Berharga.
+            </h2>
+            <p class="text-white-50 mb-4 mx-auto" style="font-size: 15px; max-width: 550px;">
+                Ciptakan karya seni dan kenangan budaya batik Anda sendiri bersama perajin lokal di Bintan.
+            </p>
+            <button type="button" class="btn border-0 px-5 py-3 rounded-pill fw-bold" onclick="bookWorkshop('Batik Experience (Kelas Membatik 2 Jam)')" style="font-size: 12.5px; letter-spacing: 1.5px; background: var(--accent); color: #fff; text-transform: uppercase;">
+                RESERVASI PENGALAMAN MEMBATIK
+            </button>
+        </div>
     </section>
 
     <!-- ============================================ -->
@@ -2599,27 +3371,34 @@
             </div>
 
             <div class="footer-social-icons">
-                <a href="{{ $content['instagram_url'] ?? 'https://www.instagram.com/rumahbatik_bintan?utm_source=ig_web_button_share_sheet&igsi=ZDNlZDc0MzIxNw==' }}" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-                <a href="{{ $content['youtube_url'] ?? 'https://youtube.com/@rumahbatikbintan?si=iLgcUodFtjie7UJV' }}" target="_blank" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
-                <a href="https://wa.me/{{ str_replace(['+', ' ', '-'], '', $content['whatsapp_number'] ?? '6283165359785') }}" target="_blank" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                <a href="{{ $content['instagram_url'] ?? 'https://www.instagram.com/rumahbatik_bintan?utm_source=ig_web_button_share_sheet&igsi=ZDNlZDc0MzIxNw==' }}" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="{{ $content['facebook_url'] ?? 'https://facebook.com' }}" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="{{ $content['tiktok_url'] ?? 'https://tiktok.com/@rumahbatikbintan' }}" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+                <a href="{{ $content['youtube_url'] ?? 'https://youtube.com/@rumahbatikbintan?si=iLgcUodFtjie7UJV' }}" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                <a href="https://wa.me/{{ $cleanWa }}" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
                 <a href="mailto:{{ $content['contact_email'] ?? 'officialrumahbatik@gmail.com' }}" aria-label="Email"><i class="far fa-envelope"></i></a>
-                <a href="{{ $content['facebook_url'] ?? 'https://facebook.com' }}" target="_blank" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
             </div>
 
             <div class="footer-nav-links">
                 <a href="#home">Beranda</a>
                 <a href="#profile">Tentang Kami</a>
                 <a href="#batik-manes">Batik Manes</a>
-                <a href="#workshop">Workshop</a>
                 <a href="#shop">Produk</a>
-                <a href="#events">Event</a>
+                <a href="#workshop">Workshop</a>
+                <a href="#events">Aktivitas</a>
                 <a href="#gallery">Galeri</a>
+                <a href="#faq">FAQ</a>
                 <a href="#contact">Kontak</a>
+            </div>
+
+            <div class="text-center mb-4">
+                <p class="text-white-50 mb-1" style="font-size: 14px; letter-spacing: 1px;">Batik &bull; Budaya &bull; Eduwisata &bull; Komunitas</p>
+                <p class="text-white-50 small mb-0" style="font-style: italic;">Pusat edukasi dan pelestarian seni batik khas Kabupaten Bintan.</p>
             </div>
 
             <div class="pt-4 mt-4 border-top border-white border-opacity-10 text-center">
                 <p class="mb-0 text-white-50 small">
-                    © 2026 Rumah Batik Bintan. Seluruh hak cipta dilindungi undang-undang.
+                    &copy; {{ date('Y') }} Rumah Batik Bintan. Seluruh hak cipta dilindungi.
                 </p>
             </div>
         </div>
@@ -2768,14 +3547,14 @@
         // ===========================
         // 7. FEEDBACK FORM
         // ===========================
-        var officialWaNumber = "{{ preg_replace('/[^0-9]/', '', $content['whatsapp_number'] ?? '6283165359785') }}";
+        var officialWaNumber = "{{ $cleanWa }}";
         var form = document.getElementById('feedbackForm');
         var submitBtn = document.getElementById('submitBtn');
         var btnText = document.getElementById('btnText');
         var btnSpinner = document.getElementById('btnSpinner');
-        var btnIcon = document.getElementById('btnIcon');
         var modal = document.getElementById('successModal');
         var modalClose = document.getElementById('modalCloseBtn');
+        var csrfToken = document.querySelector('meta[name="csrf-token"]') ? document.querySelector('meta[name="csrf-token"]').getAttribute('content') : '';
 
         if (form) {
             form.addEventListener('submit', function (e) {
@@ -2798,15 +3577,15 @@
                 }
 
                 submitBtn.disabled = true;
-                btnText.textContent = 'Menyimpan & Mengirim...';
-                btnSpinner.style.display = 'inline-block';
-                btnIcon.style.display = 'none';
+                if (btnText) btnText.textContent = 'Menyimpan & Mengirim...';
+                if (btnSpinner) btnSpinner.style.display = 'inline-block';
 
                 fetch('/api/message', {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',
-                        'Accept': 'application/json'
+                        'Accept': 'application/json',
+                        'X-CSRF-TOKEN': csrfToken
                     },
                     body: JSON.stringify({
                         name: name,
@@ -2818,9 +3597,8 @@
                 .then(function (res) { return res.json(); })
                 .then(function (data) {
                     submitBtn.disabled = false;
-                    btnText.textContent = 'KIRIM PESAN SEKARANG';
-                    btnSpinner.style.display = 'none';
-                    btnIcon.style.display = 'inline';
+                    if (btnText) btnText.textContent = 'KIRIM PESAN SEKARANG';
+                    if (btnSpinner) btnSpinner.style.display = 'none';
 
                     if (data.status === 'success') {
                         var textMessage = encodeURIComponent("Halo Rumah Batik Bintan, nama saya " + name + " (" + email + ").\n\n• Subjek: " + subject + "\n• Pesan: " + msg);
@@ -2837,9 +3615,8 @@
                 })
                 .catch(function () {
                     submitBtn.disabled = false;
-                    btnText.textContent = 'KIRIM PESAN SEKARANG';
-                    btnSpinner.style.display = 'none';
-                    btnIcon.style.display = 'inline';
+                    if (btnText) btnText.textContent = 'KIRIM PESAN SEKARANG';
+                    if (btnSpinner) btnSpinner.style.display = 'none';
 
                     var textMessage = encodeURIComponent("Halo Rumah Batik Bintan, nama saya " + name + " (" + email + ").\n\n• Subjek: " + subject + "\n• Pesan: " + msg);
                     window.open("https://wa.me/" + officialWaNumber + "?text=" + textMessage, "_blank");
@@ -2862,45 +3639,6 @@
         }
 
         // ===========================
-        // 7.5. BATIK MANES MOTIF SWITCHER
-        // ===========================
-        var currentMotifIndex = 0;
-        var totalMotifs = 5;
-
-        window.switchMotif = function(index) {
-            currentMotifIndex = index;
-            for (var i = 0; i < totalMotifs; i++) {
-                var slide = document.getElementById('motifSlide' + i);
-                if (slide) {
-                    if (i === index) {
-                        slide.classList.remove('d-none');
-                    } else {
-                        slide.classList.add('d-none');
-                    }
-                }
-            }
-
-            var buttons = document.querySelectorAll('.motif-tab-btn');
-            buttons.forEach(function(btn, idx) {
-                if (idx === index) {
-                    btn.classList.add('active');
-                } else {
-                    btn.classList.remove('active');
-                }
-            });
-        };
-
-        window.nextMotif = function() {
-            var nextIndex = (currentMotifIndex + 1) % totalMotifs;
-            window.switchMotif(nextIndex);
-        };
-
-        window.prevMotif = function() {
-            var prevIndex = (currentMotifIndex - 1 + totalMotifs) % totalMotifs;
-            window.switchMotif(prevIndex);
-        };
-
-        // ===========================
         // 8. DIRECT WHATSAPP ORDERING & RESERVATION
         // ===========================
 
@@ -2912,6 +3650,9 @@
         window.bookWorkshop = function(workshopName) {
             if (document.getElementById('ws_package')) {
                 document.getElementById('ws_package').value = workshopName || "Batik Experience (Kelas Membatik 2 Jam)";
+            }
+            if (document.getElementById('ws_date')) {
+                document.getElementById('ws_date').min = new Date().toISOString().split('T')[0];
             }
             var modalEl = document.getElementById('workshopBookingModal');
             if (modalEl && typeof bootstrap !== 'undefined') {
@@ -2941,7 +3682,8 @@
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
-                    'Accept': 'application/json'
+                    'Accept': 'application/json',
+                    'X-CSRF-TOKEN': csrfToken
                 },
                 body: JSON.stringify({
                     name: name,
@@ -2955,7 +3697,7 @@
             .then(function (data) {
                 if (submitBtn) {
                     submitBtn.disabled = false;
-                    submitBtn.innerHTML = '<i class="fab fa-whatsapp me-2"></i> Kirim Pendaftaran via WhatsApp & Simpan';
+                    submitBtn.innerHTML = 'Kirim Pendaftaran via WhatsApp';
                 }
 
                 if (data.status === 'success') {
@@ -2977,30 +3719,10 @@
             .catch(function () {
                 if (submitBtn) {
                     submitBtn.disabled = false;
-                    submitBtn.innerHTML = '<i class="fab fa-whatsapp me-2"></i> Kirim Pendaftaran via WhatsApp & Simpan';
+                    submitBtn.innerHTML = 'Kirim Pendaftaran via WhatsApp';
                 }
                 var textMsg = encodeURIComponent("Halo Rumah Batik Bintan, saya mendaftar workshop " + pkg + ".\n\n• Nama: " + name + "\n• No WA: " + phone + "\n• Tanggal Datang: " + date + "\n• Peserta: " + participants + " orang.\n\nMohon konfirmasi reservasi tempat.");
                 window.open("https://wa.me/" + officialWaNumber + "?text=" + textMsg, "_blank");
-            });
-        };
-
-        // ===========================
-        // 8. GALLERY LIGHTBOX & CATEGORY FILTER
-        // ===========================
-        window.filterGalleryItems = function(category, btn) {
-            var buttons = document.querySelectorAll('.gallery-filter-btn');
-            buttons.forEach(function(b) { b.classList.remove('active'); });
-            if (btn) btn.classList.add('active');
-
-            var items = document.querySelectorAll('.gallery-item-wrap');
-            items.forEach(function(item) {
-                var itemCat = item.getAttribute('data-cat') || 'eduwisata';
-                if (category === 'all' || itemCat === category) {
-                    item.style.display = '';
-                    item.style.animation = 'fadeInUp 0.4s ease forwards';
-                } else {
-                    item.style.display = 'none';
-                }
             });
         };
 
@@ -3033,8 +3755,7 @@
                 </div>
                 <div class="gallery-modal-footer justify-content-center">
                     <div class="gallery-modal-pill">
-                        <i class="fas fa-history text-primary"></i>
-                        <span>Diupdate: <strong id="galleryModalUpdated" class="text-white"></strong></span>
+                        <span id="galleryModalUpdated" class="text-white fw-semibold"></span>
                     </div>
                 </div>
             </div>
@@ -3042,7 +3763,7 @@
     </div>
 
     <!-- Floating WhatsApp Button (Pemesanan & Tanya Jawab) -->
-    <a href="https://wa.me/{{ str_replace(['+', ' ', '-'], '', $content['whatsapp_number'] ?? '6283165359785') }}?text=Halo%20Rumah%20Batik%20Bintan,%20saya%20tertarik%20bertanya%20mengenai%20produk%20dan%20workshop" target="_blank" class="btn-wa-float" aria-label="Chat WhatsApp Pemesanan">
+    <a href="https://wa.me/{{ $cleanWa }}?text=Halo%20Rumah%20Batik%20Bintan,%20saya%20tertarik%20bertanya%20mengenai%20produk%20dan%20workshop" target="_blank" rel="noopener noreferrer" class="btn-wa-float" aria-label="Chat WhatsApp Pemesanan">
         <i class="fab fa-whatsapp"></i>
     </a>
 
@@ -3052,7 +3773,7 @@
             <div class="modal-content border-0 shadow-lg rounded-4">
                 <div class="modal-header border-0 pb-0">
                     <div>
-                        <span class="badge bg-warning bg-opacity-10 text-dark border px-3 py-1 rounded-pill fw-bold text-uppercase mb-1" style="font-size: 10.5px;">Batik Experience (±2 Jam)</span>
+                        <p class="text-uppercase fw-bold text-muted mb-1" style="font-size: 11px; letter-spacing: 1.5px;">BATIK EXPERIENCE (±2 JAM)</p>
                         <h5 class="modal-title fw-bold text-dark">Form Pendaftaran Workshop</h5>
                     </div>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
@@ -3070,7 +3791,7 @@
                         <div class="row g-3 mb-3">
                             <div class="col-md-6">
                                 <label class="form-label small fw-bold">Rencana Tanggal Datang *</label>
-                                <input type="date" id="ws_date" class="form-control" required>
+                                <input type="date" id="ws_date" class="form-control" min="{{ date('Y-m-d') }}" required>
                             </div>
                             <div class="col-md-6">
                                 <label class="form-label small fw-bold">Jumlah Peserta *</label>
@@ -3087,7 +3808,7 @@
                         </div>
                         <div class="d-grid gap-2 mt-4">
                             <button type="submit" class="btn py-2 text-white fw-bold rounded-pill" style="background: var(--accent);">
-                                <i class="fab fa-whatsapp me-2"></i> Kirim Pendaftaran via WhatsApp & Simpan
+                                Kirim Pendaftaran via WhatsApp
                             </button>
                         </div>
                     </form>
@@ -3099,11 +3820,8 @@
     <!-- Success Modal -->
     <div class="custom-modal-overlay" id="successModal" aria-hidden="true">
         <div class="custom-modal-box">
-            <div class="modal-icon-wrap">
-                <i class="fas fa-check-circle"></i>
-            </div>
-            <h4 class="fw-bold mb-2" style="color: var(--primary);">Pesan Terkirim!</h4>
-            <p class="text-muted mb-4" style="font-size: 14px; line-height: 1.6;">Terima kasih telah menghubungi Rumah Batik Bintan. Obrolan WhatsApp resmi telah dibuka untuk mengonfirmasi pemesanan Anda.</p>
+            <h4 class="fw-bold mb-2" style="color: var(--primary); font-family: var(--font-heading);">Pesan Terkirim</h4>
+            <p class="text-muted mb-4" style="font-size: 14px; line-height: 1.6;">Terima kasih telah menghubungi Rumah Batik Bintan. Obrolan WhatsApp resmi telah dibuka untuk mengonfirmasi pesan Anda.</p>
             <button class="btn rounded-pill px-4 text-white fw-bold" id="modalCloseBtn" style="background: var(--accent); border: none;">Tutup</button>
         </div>
     </div>

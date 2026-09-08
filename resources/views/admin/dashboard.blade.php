@@ -1086,7 +1086,7 @@
                         <div class="row g-4 align-items-center">
                             <div class="col-md-5">
                                 <label class="form-label-custom">Judul Seksi Produk</label>
-                                <input type="text" name="products_section_title" class="form-control fw-bold" value="{{ $content['products_section_title'] ?? 'PRODUK TERLARIS' }}">
+                                <input type="text" name="products_section_title" class="form-control fw-bold" value="{{ $content['products_section_title'] ?? 'OUR PRODUCTS' }}">
                             </div>
                             <div class="col-md-7">
                                 <label class="form-label-custom">Background Seksi Produk</label>
@@ -1099,6 +1099,22 @@
                                         <input type="hidden" name="media_products_bg" value="{{ $mediaAssets['products_bg'] }}">
                                     </div>
                                 </div>
+                            </div>
+                            <div class="col-12 mt-2 pt-3 border-top">
+                                <h6 class="fw-bold text-dark mb-1" style="font-size: 14px;">Layanan Pesanan Khusus Motif & Seragam Custom</h6>
+                                <p class="text-muted small mb-3">Kelola informasi layanan pesanan khusus kain batik, seragam instansi, busana, tas, topi, dan cinderamata custom.</p>
+                            </div>
+                            <div class="col-md-8">
+                                <label class="form-label-custom">Judul Pengumuman</label>
+                                <input type="text" name="custom_order_title" class="form-control" value="{{ $content['custom_order_title'] ?? 'Menerima Pesanan Khusus Motif Custom' }}">
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label-custom">Keterangan Harga</label>
+                                <input type="text" name="custom_order_price" class="form-control" value="{{ $content['custom_order_price'] ?? 'Disesuaikan / Fleksibel' }}">
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label-custom">Deskripsi Pesanan Custom</label>
+                                <textarea name="custom_order_desc" class="form-control" rows="2">{{ $content['custom_order_desc'] ?? 'Kami menerima pesanan kain batik, baju batik, tas, topi, dan aneka produk kreatif lainnya dengan motif custom dari Anda.' }}</textarea>
                             </div>
                         </div>
                     </div>
@@ -1434,10 +1450,10 @@
                         <div class="col-lg-3 col-md-4 col-sm-6">
                             <div class="card h-100 border rounded-2 overflow-hidden bg-white">
                                 <div style="position: relative; width: 100%; aspect-ratio: 4/3; background: #0f172a; overflow: hidden;">
-                                    <img src="{{ asset($gal->image_url) }}" alt="Foto Galeri" style="width: 100%; height: 100%; object-fit: cover;">
+                                    <img src="{{ asset(ltrim($gal->image_url ?? $gal->image, '/')) }}" alt="Foto Galeri" style="width: 100%; height: 100%; object-fit: cover;">
                                 </div>
                                 <div class="p-2 d-flex align-items-center justify-content-between border-top">
-                                    <button type="button" class="btn btn-sm btn-outline-secondary rounded-1 px-2 py-1" style="font-size: 11px;" onclick="openEditGalleryModal({{ $gal->id }}, '{{ addslashes($gal->image_url) }}')">
+                                    <button type="button" class="btn btn-sm btn-outline-secondary rounded-1 px-2 py-1" style="font-size: 11px;" onclick="openEditGalleryModal('{{ $gal->id }}', '{{ addslashes($gal->image_url ?? $gal->image) }}')">
                                         Ganti Foto
                                     </button>
                                     <form action="{{ route('admin.galleries.delete', $gal->id) }}" method="POST" class="d-inline" onsubmit="return confirm('Hapus foto ini?')">
@@ -1561,8 +1577,8 @@
                                 <div class="row g-3 mb-3">
                                     <div class="col-md-6">
                                         <label class="form-label-custom">Nomor WhatsApp Resmi</label>
-                                        <input type="text" name="whatsapp_number" class="form-control fw-bold" value="{{ $content['whatsapp_number'] ?? '+62 831-6535-9785' }}">
-                                        <span class="form-hint">Format: +62 831-6535-9785</span>
+                                        <input type="text" name="whatsapp_number" class="form-control fw-bold" value="{{ $content['whatsapp_number'] ?? '+62 851-7991-5856' }}">
+                                        <span class="form-hint">Format: +62 851-7991-5856</span>
                                     </div>
                                     <div class="col-md-6">
                                         <label class="form-label-custom">Email Resmi Sanggar</label>
@@ -1686,7 +1702,11 @@
                                 </td>
                                 <td class="text-end text-nowrap">
                                     <div class="d-inline-flex align-items-center gap-1">
-                                        <a href="https://wa.me/{{ preg_replace('/[^0-9]/', '', $r['phone']) }}?text=Halo%20{{ urlencode($r['name']) }},%20kami%20dari%20Rumah%20Batik%20Bintan%20mengonfirmasi%20reservasi%20workshop%20Anda." target="_blank" class="btn btn-sm btn-outline-success rounded-1 px-2 py-1" style="font-size: 11px; font-weight: 600;" title="Kirim Pesan WhatsApp">
+                                        @php
+                                            $rawCustPhone = preg_replace('/[^0-9]/', '', $r['phone']);
+                                            $cleanCustPhone = str_starts_with($rawCustPhone, '0') ? '62' . substr($rawCustPhone, 1) : $rawCustPhone;
+                                        @endphp
+                                        <a href="https://wa.me/{{ $cleanCustPhone }}?text=Halo%20{{ urlencode($r['name']) }},%20kami%20dari%20Rumah%20Batik%20Bintan%20mengonfirmasi%20reservasi%20workshop%20Anda." target="_blank" class="btn btn-sm btn-outline-success rounded-1 px-2 py-1" style="font-size: 11px; font-weight: 600;" title="Kirim Pesan WhatsApp">
                                             <i class="fab fa-whatsapp me-1"></i>WA
                                         </a>
                                         <form action="{{ route('admin.reservations.delete', $r['id']) }}" method="POST" class="d-inline" onsubmit="return confirm('Hapus data reservasi {{ $r['code'] ?? $r['id'] }} dari database?')">

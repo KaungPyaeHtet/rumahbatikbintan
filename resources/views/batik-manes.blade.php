@@ -1,8 +1,9 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" class="notranslate" translate="no">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="google" content="notranslate">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <title>Batik Manes Bintan — Mahakarya, Filosofi & Warisan Seni Budaya</title>
     <meta name="description" content="Eksplorasi 5 motif mahakarya Batik Manes khas Rumah Batik Bintan di Desa Wisata Ekang Anculai. Pelajari nilai filosofis, sejarah Melayu bahari, dan perlindungan Indikasi Geografis (IG).">
@@ -428,19 +429,133 @@
             color: #FFFFFF;
         }
 
+        /* =========================================
+           RESPONSIVE OVERRIDES (TABLET & MOBILE)
+           ========================================= */
+
         @media (max-width: 991.98px) {
+            html, body {
+                width: 100% !important;
+                max-width: 100% !important;
+                overflow-x: hidden !important;
+            }
+
             .hero-title-manes {
-                font-size: 32px;
+                font-size: 32px !important;
+            }
+            .hero-subtitle-manes {
+                font-size: 15.5px !important;
             }
             .motif-img-container {
-                min-height: 280px;
-                margin-bottom: 24px;
+                min-height: 280px !important;
+                margin-bottom: 24px !important;
             }
             .origin-card {
-                padding: 28px;
+                padding: 28px !important;
             }
             .cta-manes-wrap {
-                padding: 40px 24px;
+                padding: 40px 24px !important;
+            }
+        }
+
+        @media (max-width: 767.98px) {
+            html, body {
+                width: 100% !important;
+                max-width: 100% !important;
+                overflow-x: hidden !important;
+                position: relative !important;
+            }
+
+            * {
+                box-sizing: border-box !important;
+            }
+
+            .container, .container-fluid {
+                padding-left: 14px !important;
+                padding-right: 14px !important;
+                max-width: 100% !important;
+                overflow-x: hidden !important;
+            }
+
+            .row {
+                margin-left: -7px !important;
+                margin-right: -7px !important;
+            }
+
+            .row > * {
+                padding-left: 7px !important;
+                padding-right: 7px !important;
+            }
+
+            .navbar-brand img {
+                height: 38px !important;
+            }
+
+            .hero-manes-section {
+                padding: 50px 0 60px 0 !important;
+            }
+
+            .hero-title-manes {
+                font-size: 24px !important;
+                line-height: 1.25 !important;
+            }
+
+            .hero-subtitle-manes {
+                font-size: 14px !important;
+                line-height: 1.65 !important;
+            }
+
+            .badge-heritage {
+                font-size: 10px !important;
+                padding: 5px 12px !important;
+            }
+
+            .origin-card {
+                padding: 20px 16px !important;
+                border-radius: 16px !important;
+            }
+
+            .origin-card h3 {
+                font-size: 19px !important;
+            }
+
+            .quote-box {
+                font-size: 14.5px !important;
+                padding: 14px 16px !important;
+            }
+
+            .motif-card {
+                border-radius: 18px !important;
+                margin-bottom: 30px !important;
+            }
+
+            .motif-card .p-5 {
+                padding: 20px 16px !important;
+            }
+
+            .motif-img-container {
+                min-height: 220px !important;
+                border-radius: 14px !important;
+                margin-bottom: 18px !important;
+            }
+
+            .cta-manes-wrap {
+                padding: 30px 18px !important;
+                border-radius: 18px !important;
+            }
+
+            .cta-manes-wrap h2 {
+                font-size: 20px !important;
+            }
+
+            .btn-gold {
+                width: 100% !important;
+                justify-content: center !important;
+                text-align: center !important;
+            }
+
+            .footer-royal {
+                padding: 40px 0 25px 0 !important;
             }
         }
     </style>
@@ -455,7 +570,7 @@
                     <i class="fas fa-map-marker-alt text-gold me-2"></i> {{ $content['address'] ?? 'Desa Wisata Ekang Anculai, Bintan, Kepulauan Riau' }}
                 </div>
                 <div class="d-flex align-items-center gap-4">
-                    <span><i class="fab fa-whatsapp text-gold me-1.5"></i> {{ $content['whatsapp_number'] ?? '+62 831-6535-9785' }}</span>
+                    <span><i class="fab fa-whatsapp text-gold me-1.5"></i> {{ $content['whatsapp_number'] ?? '+62 851-7991-5856' }}</span>
                     <span><i class="fas fa-award text-gold me-1.5"></i> Advokasi Indikasi Geografis (IG) Resmi</span>
                 </div>
             </div>
@@ -481,7 +596,7 @@
                 </div>
 
                 <div class="d-flex align-items-center gap-2">
-                    <a href="https://wa.me/6281364532986?text={{ urlencode('Halo Rumah Batik Bintan, saya ingin bertanya tentang motif dan pemesanan Batik Manes.') }}" target="_blank" class="btn-gold">
+                    <a href="https://wa.me/6285179915856?text={{ urlencode('Halo Rumah Batik Bintan, saya ingin bertanya tentang motif dan pemesanan Batik Manes.') }}" target="_blank" class="btn-gold">
                         <i class="fab fa-whatsapp"></i> Konsultasi Motif
                     </a>
                 </div>
@@ -690,7 +805,7 @@
                         </div>
 
                         <div class="mt-4 pt-2 d-flex align-items-center gap-3">
-                            <a href="https://wa.me/6281364532986?text={{ urlencode('Halo Rumah Batik Bintan, saya tertarik untuk memesan kain / belajar canting untuk ' . $motif['name'] . '.') }}" target="_blank" class="btn btn-sm btn-outline-dark rounded-pill px-3 py-2 fw-semibold" style="font-size: 13px;">
+                            <a href="https://wa.me/6285179915856?text={{ urlencode('Halo Rumah Batik Bintan, saya tertarik untuk memesan kain / belajar canting untuk ' . $motif['name'] . '.') }}" target="_blank" class="btn btn-sm btn-outline-dark rounded-pill px-3 py-2 fw-semibold" style="font-size: 13px;">
                                 <i class="fab fa-whatsapp text-success me-1"></i> Pesan Motif Ini
                             </a>
                             <button type="button" class="btn btn-sm text-muted" onclick="openMotifModal({{ $motif['id'] }})" style="font-size: 13px;">
@@ -789,7 +904,7 @@
                             <a href="{{ url('/#experience') }}" class="btn-gold">
                                 <i class="fas fa-calendar-check"></i> Daftar Workshop (±2 Jam)
                             </a>
-                            <a href="https://wa.me/6281364532986?text={{ urlencode('Halo Rumah Batik Bintan, saya ingin memesan kain batik tulis motif Batik Manes custom.') }}" target="_blank" class="btn btn-outline-light rounded-pill px-4 py-2.5 fw-semibold" style="font-size: 13.5px;">
+                            <a href="https://wa.me/6285179915856?text={{ urlencode('Halo Rumah Batik Bintan, saya ingin memesan kain batik tulis motif Batik Manes custom.') }}" target="_blank" class="btn btn-outline-light rounded-pill px-4 py-2.5 fw-semibold" style="font-size: 13.5px;">
                                 <i class="fab fa-whatsapp me-1.5"></i> Pesan Kain Custom
                             </a>
                         </div>
@@ -838,8 +953,8 @@
                 <div class="col-lg-3">
                     <h5 class="text-white fw-bold mb-3" style="font-size: 15px;">Hubungi Sanggar</h5>
                     <p class="small mb-2"><i class="fas fa-map-marker-alt text-gold me-2"></i> {{ $content['address'] ?? 'Desa Wisata Ekang Anculai, Bintan, Kepri' }}</p>
-                    <p class="small mb-2"><i class="fab fa-whatsapp text-gold me-2"></i> {{ $content['whatsapp_number'] ?? '+62 831-6535-9785' }}</p>
-                    <p class="small mb-0"><i class="fas fa-envelope text-gold me-2"></i> {{ $content['contact_email'] ?? 'rumahbatikbintan.official@gmail.com' }}</p>
+                    <p class="small mb-2"><i class="fab fa-whatsapp text-gold me-2"></i> {{ $content['whatsapp_number'] ?? '+62 851-7991-5856' }}</p>
+                    <p class="small mb-0"><i class="fas fa-envelope text-gold me-2"></i> {{ $content['contact_email'] ?? 'officialrumahbatik@gmail.com' }}</p>
                 </div>
             </div>
 
@@ -898,7 +1013,7 @@
             document.getElementById('modalMotifPetuah').textContent = motif.petuah;
 
             const waText = encodeURIComponent(`Halo Rumah Batik Bintan, saya ingin memesan atau mengetahui lebih lanjut tentang "${motif.name}".`);
-            document.getElementById('modalMotifWaBtn').href = `https://wa.me/6281364532986?text=${waText}`;
+            document.getElementById('modalMotifWaBtn').href = `https://wa.me/6285179915856?text=${waText}`;
 
             const modalEl = document.getElementById('motifDetailModal');
             if (modalEl) {
