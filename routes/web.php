@@ -1,6 +1,11 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Database\QueryException;
+use Carbon\Carbon;
 use App\Http\Controllers\AdminController;
 use App\Models\Product;
 use App\Models\Event;
@@ -12,7 +17,7 @@ use App\Models\BatikExperience;
 use App\Models\Gallery;
 use Illuminate\Http\Request;
 
-Route::get('/', function () {
+Route::get('/', function (Request $request) {
     $products = Product::where('status', 'Tersedia')->orWhere('status', 'Pre-Order')->get();
     if ($products->isEmpty()) {
         $products = Product::all();
@@ -101,7 +106,7 @@ Route::get('/', function () {
         'faq_section_title' => 'Pertanyaan yang Sering Diajukan',
         'contact_section_title' => 'Kirim Pesan & Konsultasi',
         'whatsapp_number' => '+62 851-7991-5856',
-        'contact_email' => 'officialrumahbatik@gmail.com',
+        'contact_email' => 'rumahbatikbintan@gmail.com',
         'instagram_url' => 'https://www.instagram.com/rumahbatik_bintan?utm_source=ig_web_button_share_sheet&igsi=ZDNlZDc0MzIxNw==',
         'youtube_url' => 'https://youtube.com/@rumahbatikbintan?si=iLgcUodFtjie7UJV',
         'facebook_url' => 'https://facebook.com',
@@ -168,6 +173,12 @@ Route::get('/', function () {
     $dbContents = SiteContent::pluck('value', 'key')->toArray();
     $content = array_merge($defaultContent, $dbContents);
 
+    // Sinkronisasi satu kali jika database masih menyimpan alamat email lama
+    if (in_array(strtolower(trim((string) ($content['contact_email'] ?? ''))), ['officialrumahbatik@gmail.com', 'rumahbatikbintan.official@gmail.com'], true)) {
+        SiteContent::updateOrCreate(['key' => 'contact_email'], ['value' => 'rumahbatikbintan@gmail.com']);
+        $content['contact_email'] = 'rumahbatikbintan@gmail.com';
+    }
+
     $motifs = [];
     foreach ($defaultMotifs as $m) {
         $id = $m['id'];
@@ -183,7 +194,117 @@ Route::get('/', function () {
     $batikExperiences = BatikExperience::where('status', 'Aktif')->get();
     $galleries = Gallery::latest()->get();
 
-    return view('welcome', compact('products', 'events', 'faqs', 'content', 'batikExperiences', 'galleries', 'motifs'));
+    // --- TRACKING & KALKULASI STATISTIK KUNJUNGAN ---
+    $visitorStats = [
+        'today' => 0,
+        'yesterday' => 0,
+        'month' => 0,
+        'year' => 0,
+        'total' => 0,
+    ];
+
+    $now = Carbon::now('Asia/Jakarta');
+    $today = $now->toDateString();
+    $yesterday = $now->copy()->subDay()->toDateString();
+    $startOfMonth = $now->copy()->startOfMonth()->toDateString();
+    $startOfYear = $now->copy()->startOfYear()->toDateString();
+
+    $userAgent = (string) $request->userAgent();
+    $acceptHeader = strtolower((string) $request->header('Accept', ''));
+    $acceptsHtml = $acceptHeader === '' || str_contains($acceptHeader, 'text/html') || str_contains($acceptHeader, 'application/xhtml+xml');
+    $purposeHeader = strtolower((string) ($request->header('Sec-Purpose') ?? $request->header('Purpose') ?? $request->header('X-Purpose') ?? ''));
+    $isPrefetch = str_contains($purposeHeader, 'prefetch') || str_contains($purposeHeader, 'preview');
+    $isBot = $userAgent === '' || (bool) preg_match(
+        '/googlebot|bingbot|yandexbot|baiduspider|duckduckbot|slurp|facebookexternalhit|facebot|twitterbot|linkedinbot|telegrambot|discordbot|applebot|semrushbot|ahrefsbot|mj12bot|bytespider|petalbot|gptbot|claudebot|uptimerobot|pingdom|lighthouse|pagespeed|^WhatsApp\/|^curl\/|^wget\/|^python-|^Go-http-client/i',
+        $userAgent
+    );
+    $shouldCountVisit = $acceptsHtml && !$isBot && !$isPrefetch;
+
+    $recordAndFetchVisitorStats = static function () use (
+        $request,
+        $today,
+        $yesterday,
+        $startOfMonth,
+        $startOfYear,
+        $userAgent,
+        $shouldCountVisit
+    ): array {
+        if ($shouldCountVisit) {
+            // Identifikasi unik device melalui cookie persisten (1x per device per hari)
+            $cookieDeviceId = $request->cookie('rbb_visitor_device');
+            $hasValidCookie = is_string($cookieDeviceId) && preg_match('/^dev_[a-f0-9]{32}$/', $cookieDeviceId) === 1;
+            $deviceId = $hasValidCookie ? $cookieDeviceId : ('dev_' . bin2hex(random_bytes(16)));
+
+            if (!$hasValidCookie) {
+                cookie()->queue(cookie()->forever('rbb_visitor_device', $deviceId));
+            }
+
+            $timestamp = now();
+            DB::table('visitor_logs')->insertOrIgnore([
+                'device_id' => $deviceId,
+                'ip_address' => $request->ip(),
+                'visit_date' => $today,
+                'user_agent' => substr($userAgent, 0, 500),
+                'created_at' => $timestamp,
+                'updated_at' => $timestamp,
+            ]);
+        }
+
+        $statsRow = DB::table('visitor_logs')
+            ->selectRaw(
+                'SUM(CASE WHEN visit_date = ? THEN 1 ELSE 0 END) as today_count, ' .
+                'SUM(CASE WHEN visit_date = ? THEN 1 ELSE 0 END) as yesterday_count, ' .
+                'SUM(CASE WHEN visit_date >= ? AND visit_date <= ? THEN 1 ELSE 0 END) as month_count, ' .
+                'SUM(CASE WHEN visit_date >= ? AND visit_date <= ? THEN 1 ELSE 0 END) as year_count, ' .
+                'COUNT(*) as total_count',
+                [$today, $yesterday, $startOfMonth, $today, $startOfYear, $today]
+            )
+            ->first();
+
+        return [
+            'today' => (int) ($statsRow->today_count ?? 0),
+            'yesterday' => (int) ($statsRow->yesterday_count ?? 0),
+            'month' => (int) ($statsRow->month_count ?? 0),
+            'year' => (int) ($statsRow->year_count ?? 0),
+            'total' => (int) ($statsRow->total_count ?? 0),
+        ];
+    };
+
+    try {
+        try {
+            $visitorStats = $recordAndFetchVisitorStats();
+        } catch (QueryException $qe) {
+            $sqlState = (string) ($qe->errorInfo[0] ?? $qe->getCode());
+            $msg = strtolower($qe->getMessage());
+            $missingTable = in_array($sqlState, ['42P01', '42S02'], true)
+                || (str_contains($msg, 'visitor_logs') && (str_contains($msg, 'does not exist') || str_contains($msg, 'no such table') || str_contains($msg, "doesn't exist") || str_contains($msg, 'undefined table')));
+
+            if ($missingTable) {
+                if (!Schema::hasTable('visitor_logs')) {
+                    Schema::create('visitor_logs', function (Blueprint $table) {
+                        $table->id();
+                        $table->string('device_id', 64);
+                        $table->string('ip_address', 45)->nullable();
+                        $table->date('visit_date');
+                        $table->text('user_agent')->nullable();
+                        $table->timestamps();
+                        $table->unique(['device_id', 'visit_date']);
+                        $table->index('visit_date');
+                    });
+                }
+                $visitorStats = $recordAndFetchVisitorStats();
+            } else {
+                throw $qe;
+            }
+        }
+    } catch (\Throwable $e) {
+        \Illuminate\Support\Facades\Log::warning('Visitor stats calculation error: ' . $e->getMessage());
+    }
+
+    return response()
+        ->view('welcome', compact('products', 'events', 'faqs', 'content', 'batikExperiences', 'galleries', 'motifs', 'visitorStats'))
+        ->header('Cache-Control', 'no-cache, private, must-revalidate')
+        ->header('Vary', 'Cookie');
 });
 
 Route::get('/batik-manes', function () {
@@ -400,7 +521,7 @@ Route::get('/sync-content-umkm', function (Request $request) {
         'faq_section_title' => 'Pertanyaan yang Sering Diajukan',
         'contact_section_title' => 'Kirim Pesan & Konsultasi',
         'whatsapp_number' => '+62 851-7991-5856',
-        'contact_email' => 'officialrumahbatik@gmail.com',
+        'contact_email' => 'rumahbatikbintan@gmail.com',
         'instagram_url' => 'https://www.instagram.com/rumahbatik_bintan?utm_source=ig_web_button_share_sheet&igsi=ZDNlZDc0MzIxNw==',
         'youtube_url' => 'https://youtube.com/@rumahbatikbintan?si=iLgcUodFtjie7UJV',
         'facebook_url' => 'https://facebook.com',

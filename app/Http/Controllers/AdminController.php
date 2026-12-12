@@ -36,7 +36,7 @@ class AdminController extends Controller
 
         $inputEmail = strtolower(trim($request->email));
 
-        $validEmails = [$allowedEmail, 'officialrumahbatik@gmail.com', 'rumahbatikbintan.official@gmail.com', 'rumahbatikbintan8@gmail.com'];
+        $validEmails = [$allowedEmail, 'rumahbatikbintan@gmail.com', 'officialrumahbatik@gmail.com', 'rumahbatikbintan.official@gmail.com', 'rumahbatikbintan8@gmail.com'];
 
         if (in_array($inputEmail, $validEmails) && in_array($request->password, $validPasswords)) {
             session([
@@ -116,7 +116,7 @@ class AdminController extends Controller
 
         $allowedEmail = strtolower(trim(env('ADMIN_EMAIL', 'officialrumahbatik@gmail.com')));
         $inputEmail = strtolower(trim($request->email));
-        $validEmails = [$allowedEmail, 'officialrumahbatik@gmail.com', 'rumahbatikbintan.official@gmail.com', 'rumahbatikbintan8@gmail.com'];
+        $validEmails = [$allowedEmail, 'rumahbatikbintan@gmail.com', 'officialrumahbatik@gmail.com', 'rumahbatikbintan.official@gmail.com', 'rumahbatikbintan8@gmail.com'];
 
         if (!in_array($inputEmail, $validEmails)) {
             return back()->withInput()->with('error', 'Alamat email ini tidak terdaftar sebagai Admin Sanggar!');
@@ -213,7 +213,7 @@ class AdminController extends Controller
             'faq_section_title' => 'Pertanyaan yang Sering Diajukan',
             'contact_section_title' => 'Kirim Pesan & Konsultasi',
             'whatsapp_number' => '+62 851-7991-5856',
-            'contact_email' => 'officialrumahbatik@gmail.com',
+            'contact_email' => 'rumahbatikbintan@gmail.com',
             'instagram_url' => 'https://www.instagram.com/rumahbatik_bintan?utm_source=ig_web_button_share_sheet&igsi=ZDNlZDc0MzIxNw==',
             'youtube_url' => 'https://youtube.com/@rumahbatikbintan?si=iLgcUodFtjie7UJV',
             'facebook_url' => 'https://facebook.com',

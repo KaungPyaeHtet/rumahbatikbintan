@@ -954,7 +954,7 @@
                     <h5 class="text-white fw-bold mb-3" style="font-size: 15px;">Hubungi Sanggar</h5>
                     <p class="small mb-2"><i class="fas fa-map-marker-alt text-gold me-2"></i> {{ $content['address'] ?? 'Desa Wisata Ekang Anculai, Bintan, Kepri' }}</p>
                     <p class="small mb-2"><i class="fab fa-whatsapp text-gold me-2"></i> {{ $content['whatsapp_number'] ?? '+62 851-7991-5856' }}</p>
-                    <p class="small mb-0"><i class="fas fa-envelope text-gold me-2"></i> {{ $content['contact_email'] ?? 'officialrumahbatik@gmail.com' }}</p>
+                    <p class="small mb-0"><i class="fas fa-envelope text-gold me-2"></i> {{ $content['contact_email'] ?? 'rumahbatikbintan@gmail.com' }}</p>
                 </div>
             </div>
 

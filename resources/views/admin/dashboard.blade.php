@@ -1582,7 +1582,7 @@
                                     </div>
                                     <div class="col-md-6">
                                         <label class="form-label-custom">Email Resmi Sanggar</label>
-                                        <input type="email" name="contact_email" class="form-control" value="{{ $content['contact_email'] ?? 'officialrumahbatik@gmail.com' }}">
+                                        <input type="email" name="contact_email" class="form-control" value="{{ $content['contact_email'] ?? 'rumahbatikbintan@gmail.com' }}">
                                     </div>
                                 </div>
 

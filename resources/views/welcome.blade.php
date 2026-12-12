@@ -1916,8 +1916,8 @@
         .main-footer {
             background: #0b0f19;
             color: rgba(255, 255, 255, 0.8);
-            padding: 70px 0 40px;
-            text-align: center;
+            padding: 64px 0 34px;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
         }
 
         .footer-logo-img {
@@ -1928,58 +1928,160 @@
 
         .footer-logo-title {
             font-family: 'Plus Jakarta Sans', 'Montserrat', sans-serif !important;
-            font-size: 22px;
+            font-size: 20px;
             font-weight: 800;
-            color: #ffffff;
-            letter-spacing: 2px;
+            color: #ffffff !important;
+            letter-spacing: 1.8px;
             text-transform: uppercase;
-            margin-bottom: 24px;
+            margin-bottom: 10px;
         }
 
         .footer-social-icons {
             display: flex;
-            justify-content: center;
-            gap: 16px;
-            margin-bottom: 28px;
+            gap: 12px;
+            margin-bottom: 24px;
         }
 
         .footer-social-icons a {
-            width: 40px;
-            height: 40px;
+            width: 38px;
+            height: 38px;
             border-radius: 50%;
-            background: rgba(255, 255, 255, 0.1);
+            background: rgba(255, 255, 255, 0.07);
+            border: 1px solid rgba(255, 255, 255, 0.08);
             color: var(--white);
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 16px;
+            font-size: 15px;
             transition: var(--transition);
         }
 
         .footer-social-icons a:hover {
             background: var(--accent);
+            border-color: var(--accent);
             color: var(--white);
-            transform: translateY(-3px);
+            transform: translateY(-2px);
         }
 
         .footer-nav-links {
             display: flex;
-            justify-content: center;
-            gap: 28px;
-            margin-bottom: 30px;
+            gap: 14px 24px;
+            margin-bottom: 0;
             flex-wrap: wrap;
         }
 
         .footer-nav-links a {
-            color: rgba(255, 255, 255, 0.85);
-            font-size: 13px;
+            color: rgba(255, 255, 255, 0.78);
+            font-size: 12.5px;
             font-weight: 600;
-            letter-spacing: 1.5px;
+            letter-spacing: 1.3px;
             text-transform: uppercase;
         }
 
         .footer-nav-links a:hover {
-            color: var(--accent);
+            color: var(--accent-warm);
+        }
+
+        /* =========================================
+           WIDGET STATISTIK KUNJUNGAN (Obsidian & Gold)
+           ========================================= */
+        .visitor-stat-card {
+            width: 100%;
+            max-width: 350px;
+            background: linear-gradient(160deg, rgba(255, 255, 255, 0.04) 0%, rgba(255, 255, 255, 0.015) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            border-radius: 12px;
+            padding: 22px 24px;
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
+            text-align: left;
+        }
+
+        .visitor-stat-title {
+            font-family: 'Montserrat', 'Plus Jakarta Sans', sans-serif !important;
+            font-size: 14px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #ffffff !important;
+            margin-bottom: 10px;
+        }
+
+        .visitor-stat-accent-line {
+            width: 40px;
+            height: 2px;
+            background: linear-gradient(90deg, var(--accent), var(--accent-warm));
+            border-radius: 2px;
+            margin-bottom: 14px;
+        }
+
+        .visitor-stat-list {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .visitor-stat-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13.5px;
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .visitor-stat-label {
+            font-weight: 400;
+            color: rgba(255, 255, 255, 0.72);
+        }
+
+        .visitor-stat-value {
+            font-family: 'Plus Jakarta Sans', 'Montserrat', sans-serif;
+            font-weight: 700;
+            color: #f8fafc;
+            font-variant-numeric: tabular-nums;
+            text-align: right;
+            letter-spacing: 0.4px;
+        }
+
+        .visitor-stat-row-total {
+            margin-top: 4px;
+            padding: 12px 0 2px;
+            border-bottom: none;
+            border-top: 1px solid rgba(217, 119, 6, 0.35);
+        }
+
+        .visitor-stat-row-total .visitor-stat-label {
+            font-weight: 700;
+            color: #ffffff;
+            font-size: 14px;
+        }
+
+        .visitor-stat-row-total .visitor-stat-value {
+            font-weight: 800;
+            color: var(--accent-warm);
+            font-size: 16px;
+        }
+
+        @media (min-width: 992px) and (max-width: 1460px) {
+            .visitor-stat-wrap {
+                padding-right: 48px;
+            }
+        }
+
+        @media (max-width: 767.98px) {
+            .visitor-stat-card {
+                padding: 20px 20px;
+                max-width: 340px;
+            }
+            .visitor-stat-title {
+                font-size: 13.5px;
+                letter-spacing: 1.6px;
+            }
+            .visitor-stat-row {
+                font-size: 13.5px;
+            }
+            .visitor-stat-row-total .visitor-stat-value {
+                font-size: 15.5px;
+            }
         }
 
 
@@ -2285,7 +2387,7 @@
             .swiper-nav-btn { display: none !important; }
 
             /* Footer */
-            .main-footer { padding: 50px 0 30px !important; }
+            .main-footer { padding: 50px 0 84px !important; }
             .footer-nav-links { gap: 16px !important; }
         }
 
@@ -2576,8 +2678,8 @@
             }
 
             /* Footer */
-            .main-footer { padding: 40px 0 25px 0 !important; }
-            .footer-logo-title { font-size: 17px !important; margin-bottom: 16px !important; }
+            .main-footer { padding: 44px 0 88px 0 !important; }
+            .footer-logo-title { font-size: 17px !important; margin-bottom: 6px !important; }
             .footer-social-icons { gap: 10px !important; margin-bottom: 20px !important; }
             .footer-social-icons a { width: 36px !important; height: 36px !important; font-size: 14px !important; }
             .footer-nav-links { gap: 10px 16px !important; margin-bottom: 22px !important; }
@@ -2645,7 +2747,7 @@
             <div class="topbar-right-actions">
                 <a href="{{ $content['instagram_url'] ?? 'https://www.instagram.com/rumahbatik_bintan' }}" target="_blank" rel="noopener noreferrer" class="topbar-social-link" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
                 <a href="{{ $content['youtube_url'] ?? 'https://youtube.com/@rumahbatikbintan' }}" target="_blank" rel="noopener noreferrer" class="topbar-social-link" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
-                <a href="mailto:{{ $content['contact_email'] ?? 'officialrumahbatik@gmail.com' }}" class="topbar-social-link" aria-label="Email"><i class="far fa-envelope"></i></a>
+                <a href="mailto:{{ $content['contact_email'] ?? 'rumahbatikbintan@gmail.com' }}" class="topbar-social-link" aria-label="Email"><i class="far fa-envelope"></i></a>
             </div>
         </div>
     </div>
@@ -3290,7 +3392,7 @@
                     <div class="col-md-4">
                         <div class="text-start p-3 border rounded-3 bg-white h-100 shadow-none">
                             <small class="text-muted d-block fw-bold mb-1" style="font-size: 11px; letter-spacing: 1.5px;">EMAIL SANGGAR</small>
-                            <a href="mailto:{{ $content['contact_email'] ?? 'officialrumahbatik@gmail.com' }}" class="fw-bold text-dark text-decoration-none" style="font-size: 14px;">{{ $content['contact_email'] ?? 'officialrumahbatik@gmail.com' }}</a>
+                            <a href="mailto:{{ $content['contact_email'] ?? 'rumahbatikbintan@gmail.com' }}" class="fw-bold text-dark text-decoration-none" style="font-size: 14px;">{{ $content['contact_email'] ?? 'rumahbatikbintan@gmail.com' }}</a>
                         </div>
                     </div>
                     <div class="col-md-4">
@@ -3365,38 +3467,75 @@
     <!-- ============================================ -->
     <footer class="main-footer">
         <div class="container">
-            <div class="text-center mb-4">
-                <img src="/assets/logo_rbb_cropped.png" alt="Rumah Batik Bintan" class="footer-logo-img">
-                <h3 class="footer-logo-title mt-3">Rumah Batik Bintan</h3>
+            <div class="row g-4 g-lg-5 align-items-center justify-content-between">
+                <!-- Kolom Kiri: Identitas, Navigasi & Sosial Media -->
+                <div class="col-lg-7 text-center text-lg-start">
+                    <div class="d-flex flex-column flex-lg-row align-items-center align-items-lg-center gap-3 mb-3">
+                        <img src="/assets/logo_rbb_cropped.png" alt="Rumah Batik Bintan" class="footer-logo-img mb-0">
+                        <div>
+                            <h3 class="footer-logo-title mb-1">Rumah Batik Bintan</h3>
+                            <p class="text-white-50 mb-0" style="font-size: 13px; letter-spacing: 0.8px;">Batik &bull; Budaya &bull; Eduwisata &bull; Komunitas</p>
+                        </div>
+                    </div>
+
+                    <p class="text-white-50 small mb-4 mx-auto mx-lg-0" style="max-width: 480px; line-height: 1.7;">
+                        Pusat edukasi, pelestarian seni batik tulis kontemporer, dan pengembangan ekonomi kreatif masyarakat khas Kabupaten Bintan.
+                    </p>
+
+                    <div class="footer-social-icons justify-content-center justify-content-lg-start">
+                        <a href="{{ $content['instagram_url'] ?? 'https://www.instagram.com/rumahbatik_bintan?utm_source=ig_web_button_share_sheet&igsi=ZDNlZDc0MzIxNw==' }}" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="{{ $content['facebook_url'] ?? 'https://facebook.com' }}" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="{{ $content['tiktok_url'] ?? 'https://tiktok.com/@rumahbatikbintan' }}" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+                        <a href="{{ $content['youtube_url'] ?? 'https://youtube.com/@rumahbatikbintan?si=iLgcUodFtjie7UJV' }}" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                        <a href="https://wa.me/{{ $cleanWa }}" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                        <a href="mailto:{{ $content['contact_email'] ?? 'rumahbatikbintan@gmail.com' }}" aria-label="Email"><i class="far fa-envelope"></i></a>
+                    </div>
+
+                    <div class="footer-nav-links justify-content-center justify-content-lg-start">
+                        <a href="#home">Beranda</a>
+                        <a href="#profile">Tentang Kami</a>
+                        <a href="#batik-manes">Batik Manes</a>
+                        <a href="#shop">Produk</a>
+                        <a href="#workshop">Workshop</a>
+                        <a href="#events">Aktivitas</a>
+                        <a href="#gallery">Galeri</a>
+                        <a href="#faq">FAQ</a>
+                        <a href="#contact">Kontak</a>
+                    </div>
+                </div>
+
+                <!-- Kolom Kanan: Statistik Kunjungan -->
+                <div class="col-lg-5 d-flex justify-content-center justify-content-lg-end visitor-stat-wrap">
+                    <div class="visitor-stat-card">
+                        <h5 class="visitor-stat-title">STATISTIK KUNJUNGAN</h5>
+                        <div class="visitor-stat-accent-line"></div>
+                        <div class="visitor-stat-list">
+                            <div class="visitor-stat-row">
+                                <span class="visitor-stat-label">Hari ini</span>
+                                <span class="visitor-stat-value">{{ number_format($visitorStats['today'] ?? 0, 0, ',', '.') }}</span>
+                            </div>
+                            <div class="visitor-stat-row">
+                                <span class="visitor-stat-label">Kemarin</span>
+                                <span class="visitor-stat-value">{{ number_format($visitorStats['yesterday'] ?? 0, 0, ',', '.') }}</span>
+                            </div>
+                            <div class="visitor-stat-row">
+                                <span class="visitor-stat-label">Bulan ini</span>
+                                <span class="visitor-stat-value">{{ number_format($visitorStats['month'] ?? 0, 0, ',', '.') }}</span>
+                            </div>
+                            <div class="visitor-stat-row">
+                                <span class="visitor-stat-label">Tahun ini</span>
+                                <span class="visitor-stat-value">{{ number_format($visitorStats['year'] ?? 0, 0, ',', '.') }}</span>
+                            </div>
+                            <div class="visitor-stat-row visitor-stat-row-total">
+                                <span class="visitor-stat-label">Total pengunjung</span>
+                                <span class="visitor-stat-value">{{ number_format($visitorStats['total'] ?? 0, 0, ',', '.') }}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
 
-            <div class="footer-social-icons">
-                <a href="{{ $content['instagram_url'] ?? 'https://www.instagram.com/rumahbatik_bintan?utm_source=ig_web_button_share_sheet&igsi=ZDNlZDc0MzIxNw==' }}" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-                <a href="{{ $content['facebook_url'] ?? 'https://facebook.com' }}" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-                <a href="{{ $content['tiktok_url'] ?? 'https://tiktok.com/@rumahbatikbintan' }}" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
-                <a href="{{ $content['youtube_url'] ?? 'https://youtube.com/@rumahbatikbintan?si=iLgcUodFtjie7UJV' }}" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
-                <a href="https://wa.me/{{ $cleanWa }}" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
-                <a href="mailto:{{ $content['contact_email'] ?? 'officialrumahbatik@gmail.com' }}" aria-label="Email"><i class="far fa-envelope"></i></a>
-            </div>
-
-            <div class="footer-nav-links">
-                <a href="#home">Beranda</a>
-                <a href="#profile">Tentang Kami</a>
-                <a href="#batik-manes">Batik Manes</a>
-                <a href="#shop">Produk</a>
-                <a href="#workshop">Workshop</a>
-                <a href="#events">Aktivitas</a>
-                <a href="#gallery">Galeri</a>
-                <a href="#faq">FAQ</a>
-                <a href="#contact">Kontak</a>
-            </div>
-
-            <div class="text-center mb-4">
-                <p class="text-white-50 mb-1" style="font-size: 14px; letter-spacing: 1px;">Batik &bull; Budaya &bull; Eduwisata &bull; Komunitas</p>
-                <p class="text-white-50 small mb-0" style="font-style: italic;">Pusat edukasi dan pelestarian seni batik khas Kabupaten Bintan.</p>
-            </div>
-
-            <div class="pt-4 mt-4 border-top border-white border-opacity-10 text-center">
+            <div class="pt-4 mt-5 border-top border-white border-opacity-10 text-center">
                 <p class="mb-0 text-white-50 small">
                     &copy; {{ date('Y') }} Rumah Batik Bintan. Seluruh hak cipta dilindungi.
                 </p>
