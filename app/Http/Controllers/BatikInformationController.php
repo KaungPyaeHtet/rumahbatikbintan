@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\SiteContent;
 use App\Support\BatikGuide;
 use App\Support\WorkshopContent;
+use App\Support\SiteLanguage;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\Request;
 
@@ -12,7 +13,7 @@ class BatikInformationController extends Controller
 {
     public function __invoke(Request $request): View
     {
-        $content = array_merge(BatikGuide::defaults(), WorkshopContent::defaults(), SiteContent::pluck('value', 'key')->all());
+        $content = SiteLanguage::content(array_merge(SiteLanguage::defaults(), SiteContent::pluck('value', 'key')->all()));
         $dyePlants = WorkshopContent::plants($content);
         $workshopPackages = WorkshopContent::packages($content);
         $stampMotifs = BatikGuide::motifs($content);

@@ -41,41 +41,42 @@ return [
             'image_alt' => 'Gambar empat cangkang gonggong yang mengelilingi ornamen tengah dan sulur.',
         ],
     ],
+    // Shared Home/Learn Batik text, matching the published Batik Manes collection.
     'designs' => [
         [
             'id' => 1,
             'slug' => 'daun-sireh-tampuk-manggis',
-            'name' => 'Daun Sireh & Tampuk Manggis',
+            'name' => 'Batik Manes Lestari',
             'image' => '/assets/batik_manes_daun_sireh.jpg',
-            'philosophy' => 'Dalam adat Melayu Bintan, <strong>Daun Sirih</strong> melambangkan pemuliaan tertinggi saat bersilaturahmi serta kerendahan hati: semakin tinggi sulurnya memanjat pepohonan, semakin ia menunduk meneduhkan sekitarnya. Dipadukan dengan <strong>Tampuk Manggis</strong> yang jumlah kelopak luarnya selalu sama persis dengan jumlah ulas di dalamnya, motif ini menegaskan falsafah kejujuran nurani: keselarasan antara apa yang tersirat di luar dengan apa yang ada di dalam hati.'
+            'philosophy' => 'Motif daun Singkong melambangkan kesederhanaan, keteguhan, dan daya tahan hidup. Warna hitam mencerminkan kekuatan, putih melambangkan kesucian, dan coklat muda menggambarkan kedekatan dengan bumi serta kelestarian budaya.',
         ],
         [
             'id' => 2,
             'slug' => 'gelombang-bahari-lancang-kuning',
-            'name' => 'Gelombang Selat Bintan & Lancang Kuning',
+            'name' => 'Batik Manes Anculai',
             'image' => '/assets/batik_manes_gelombang_bahari.jpg',
-            'philosophy' => 'Terinspirasi dari letak geografis Bintan di jalur maritim perairan Nusantara. <strong>Gelombang laut</strong> yang beriak dinamis dipadukan dengan perahu <strong>Lancang Kuning</strong> melambangkan ketangguhan jiwa bahari, keteguhan hati dalam menghadapi dinamika kehidupan, serta komitmen menjaga marwah tanah kelahiran.'
+            'philosophy' => 'Motif daun Singkong melambangkan kesederhanaan dan keteguhan hidup. Warna hitam mencerminkan kekuatan, putih melambangkan ketulusan, dan latar coklat muda merepresentasikan kesahajaan serta kedekatan dengan alam. Daun yang berakar merepresentasikan bahwa tanaman singkong telah lama menjadi simbol jati diri masyarakat desa di Kabupaten Bintan',
         ],
         [
             'id' => 3,
             'slug' => 'bunga-gonggong-ekosistem-pesisir',
-            'name' => 'Bunga Gonggong & Ekosistem Pesisir',
+            'name' => 'Batik Manes Surya Kencana',
             'image' => '/assets/batik_manes_bunga_gonggong.jpg',
-            'philosophy' => '<strong>Siput Gonggong</strong> (<em>Strombus canarium</em>) adalah fauna laut endemik khas Kabupaten Bintan. Motif ini merefleksikan identitas geografis daerah dan kearifan menjaga kelestarian ekosistem laut pesisir sebagai sumber kehidupan yang harus dirawat secara berkelanjutan.'
+            'philosophy' => 'Motif daun singkong melambangkan kesederhanaan dan keteguhan, sementara sulur berputar menggambarkan semangat hidup yang terus tumbuh. Warna hitam menghadirkan kekuatan, putih melambangkan ketulusan, dan coklat muda mencerminkan kehangatan bumi serta kelestarian budaya.',
         ],
         [
             'id' => 4,
             'slug' => 'pucuk-rebung-berakar-emas',
-            'name' => 'Pucuk Rebung Berakar Emas',
+            'name' => 'Batik Manes Kembang Sari',
             'image' => '/assets/batik_manes_pucuk_rebung.jpg',
-            'philosophy' => '<strong>Pucuk Rebung</strong> merupakan ornamen klasik Melayu yang melambangkan proses bertumbuh dan harapan masa depan. Menggambarkan generasi penerus yang senantiasa bertumbuh inovatif menggapai cita-cita tinggi, namun tetap berakar kuat pada nilai-nilai adat dan moral leluhur.'
+            'philosophy' => 'Motif menyerupai kembang yang mekar dengan garis sulur melambangkan keindahan, semangat tumbuh, dan harapan baru. Warna hitam memberi makna kekuatan, putih melambangkan kesucian, dan coklat muda mencerminkan kesahajaan serta keterikatan pada bumi.',
         ],
         [
             'id' => 5,
             'slug' => 'bunga-cengkeh-jalur-rempah',
-            'name' => 'Bunga Cengkeh & Jalur Rempah Nusantara',
+            'name' => 'Batik Manes Sulur Kembar',
             'image' => '/assets/batik_manes_rempah_nusantara.jpg',
-            'philosophy' => 'Merekam jejak historis Kepulauan Riau dan Bintan sebagai bandar persinggahan perdagangan rempah dunia. <strong>Bunga Cengkeh</strong> melambangkan kehangatan silaturahmi, persaudaraan, dan keterbukaan dalam berniaga serta merajut kebudayaan.'
+            'philosophy' => 'Motif daun singkong dengan sulur melambangkan keteguhan, kesederhanaan, dan daya tahan hidup. Sulur yang menjalar memberi makna semangat untuk terus tumbuh, berkembang, dan menyebarkan kebaikan.',
         ],
     ],
     'editor' => [

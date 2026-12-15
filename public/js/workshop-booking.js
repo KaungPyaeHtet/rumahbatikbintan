@@ -1,5 +1,6 @@
 (() => {
     'use strict';
+    const t = (source, parameters = {}) => globalThis.siteTranslate ? globalThis.siteTranslate(source, parameters) : source.replace(/:([A-Za-z0-9_]+)/g, (match, key) => parameters[key] ?? match);
     const byId = (id) => document.getElementById(id);
     const form = byId('workshopFormSubmit');
     if (!form) return;
@@ -46,7 +47,7 @@
     const syncSelection = () => {
         const limit = selectedOption()?.dataset.maxParticipants;
         participants.max = limit || '1000';
-        byId('ws_participant_help').textContent = limit ? `Paket privat menerima maksimal ${limit} peserta.` : 'Jumlah peserta dan ketersediaan dikonfirmasi bersama tim.';
+        byId('ws_participant_help').textContent = limit ? t("Paket privat menerima maksimal :count peserta.", { count: limit }) : t('Jumlah peserta dan ketersediaan dikonfirmasi bersama tim.');
         const group = select.value === 'group';
         byId('ws_fabric_group').hidden = !group;
         fabric.disabled = !group;
@@ -56,7 +57,7 @@
     };
     const whatsappUrl = (values, code = '') => {
         const fabricLabel = values.fabric_option ? [...fabric.options].find((option) => option.value === values.fabric_option)?.textContent : '';
-        const text = `Halo Rumah Batik Bintan, saya ingin mengonfirmasi reservasi${code ? ` (${code})` : ''}.\n\nPaket: ${values.packageName}${fabricLabel ? `\nFormat kain: ${fabricLabel}` : ''}\nNama: ${values.name}\nWhatsApp: ${values.phone}\nTanggal: ${values.date}\nPeserta: ${values.participants} orang.\n\nMohon konfirmasi harga, jadwal, dan pengaturan workshop.`;
+        const text = t("Halo Rumah Batik Bintan, saya ingin mengonfirmasi reservasi:code.\n\nPaket: :package\nFormat kain: :fabric\nNama: :name\nWhatsApp: :phone\nTanggal: :date\nPeserta: :participants orang.\n\nMohon konfirmasi harga, jadwal, dan pengaturan workshop.", { code: code ? ` (${code})` : '', package: values.packageName, fabric: fabricLabel || '—', name: values.name, phone: values.phone, date: values.date, participants: values.participants });
         return `https://wa.me/${form.dataset.whatsapp}?text=${encodeURIComponent(text)}`;
     };
 
@@ -66,7 +67,7 @@
         clearFeedback(); syncSelection();
         const modal = byId('workshopBookingModal');
         if (window.bootstrap?.Modal && modal) window.bootstrap.Modal.getOrCreateInstance(modal).show();
-        else window.open(`https://wa.me/${form.dataset.whatsapp}?text=${encodeURIComponent(`Halo Rumah Batik Bintan, saya tertarik dengan ${option.textContent.trim()}. Mohon informasi harga dan jadwal.`)}`, '_blank', 'noopener,noreferrer');
+        else window.open(`https://wa.me/${form.dataset.whatsapp}?text=${encodeURIComponent(t("Halo Rumah Batik Bintan, saya tertarik dengan :package. Mohon informasi harga dan jadwal.", { package: option.textContent.trim() }))}`, '_blank', 'noopener,noreferrer');
     };
 
     document.querySelectorAll('[data-book-workshop]').forEach((button) => button.addEventListener('click', (event) => {
@@ -98,27 +99,27 @@
             packageName: selectedOption().textContent.trim(),
         };
         const { packageName, ...payload } = values;
-        pending = true; submit.disabled = true; submit.textContent = 'Menyimpan permintaan…'; clearFeedback();
+        pending = true; submit.disabled = true; submit.textContent = t('Menyimpan permintaan…'); clearFeedback();
         try {
             const response = await fetch(form.dataset.reservationUrl, {
                 method: 'POST',
-                headers: { 'Content-Type': 'application/json', Accept: 'application/json', 'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content },
+                headers: { 'Content-Type': 'application/json', Accept: 'application/json', 'X-Site-Locale': document.documentElement.lang || 'id', 'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content },
                 body: JSON.stringify(payload),
             });
             const result = await response.json();
             if (!response.ok || result.status !== 'success') {
-                error.textContent = result.message || 'Permintaan belum dapat diproses. Periksa data Anda dan coba lagi.';
+                error.textContent = result.message || t('Permintaan belum dapat diproses. Periksa data Anda dan coba lagi.');
                 error.hidden = false;
                 return;
             }
             whatsapp.href = whatsappUrl(values, result.reservation?.code);
             whatsapp.hidden = false;
-            status.textContent = 'Permintaan tersimpan. Lanjutkan ke WhatsApp untuk mengonfirmasi harga dan ketersediaan. Jika tab baru tidak terbuka, gunakan tombol di bawah.';
+            status.textContent = t('Permintaan tersimpan. Lanjutkan ke WhatsApp untuk mengonfirmasi harga dan ketersediaan. Jika tab baru tidak terbuka, gunakan tombol di bawah.');
             status.hidden = false;
             window.open(whatsapp.href, '_blank', 'noopener,noreferrer');
             form.reset(); syncSelection();
         } catch {
-            error.textContent = 'Penyimpanan permintaan belum dapat dikonfirmasi. Anda dapat menghubungi tim melalui WhatsApp dengan rincian yang sudah diisi.';
+            error.textContent = t('Penyimpanan permintaan belum dapat dikonfirmasi. Anda dapat menghubungi tim melalui WhatsApp dengan rincian yang sudah diisi.');
             error.hidden = false;
             whatsapp.href = whatsappUrl(values); whatsapp.hidden = false;
         } finally {

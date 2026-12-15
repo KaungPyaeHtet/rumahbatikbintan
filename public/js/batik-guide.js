@@ -1,5 +1,6 @@
 (() => {
     'use strict';
+    const t = (source, parameters = {}) => globalThis.siteTranslate ? globalThis.siteTranslate(source, parameters) : source.replace(/:([A-Za-z0-9_]+)/g, (match, key) => parameters[key] ?? match);
 
     const dialog = document.getElementById('batikImageDialog');
     if (!dialog || typeof dialog.showModal !== 'function') return;
@@ -31,6 +32,7 @@
 
 (() => {
     'use strict';
+    const t = (source, parameters = {}) => globalThis.siteTranslate ? globalThis.siteTranslate(source, parameters) : source.replace(/:([A-Za-z0-9_]+)/g, (match, key) => parameters[key] ?? match);
 
     const byId = (id) => document.getElementById(id);
     const steps = [...document.querySelectorAll('[data-process-step]')];
@@ -54,9 +56,9 @@
     function save() {
         try {
             localStorage.setItem(storageKey, JSON.stringify({ version: 1, current, completed: [...completed] }));
-            byId('guideStorageStatus').textContent = 'Kemajuan tersimpan di perangkat ini';
+            byId('guideStorageStatus').textContent = t('Kemajuan tersimpan di perangkat ini');
         } catch {
-            byId('guideStorageStatus').textContent = 'Kemajuan hanya tersedia selama halaman ini terbuka';
+            byId('guideStorageStatus').textContent = t('Kemajuan hanya tersedia selama halaman ini terbuka');
         }
     }
 
@@ -80,13 +82,13 @@
         if (byId('guideJump')) byId('guideJump').value = String(current);
 
         const index = ids.indexOf(current);
-        byId('guidePosition').textContent = `Tahap ${index + 1} dari ${ids.length}`;
+        byId('guidePosition').textContent = t("Tahap :current dari :total", { current: index + 1, total: ids.length });
         byId('guidePrevious').disabled = index === 0;
         byId('guideNext').disabled = index === ids.length - 1;
-        byId('guideNext').textContent = index === ids.length - 1 ? 'Tahap terakhir' : 'Berikutnya →';
+        byId('guideNext').textContent = index === ids.length - 1 ? t('Tahap terakhir') : t('Berikutnya →');
         byId('guideComplete').checked = completed.has(current);
         byId('guideProgress').value = completed.size;
-        byId('guideProgressLabel').textContent = `${completed.size} dari ${ids.length} tahap sudah dipelajari`;
+        byId('guideProgressLabel').textContent = t(":count dari :total tahap sudah dipelajari", { count: completed.size, total: ids.length });
         byId('guideFinish').hidden = completed.size !== ids.length;
         buttons.forEach((button) => {
             const id = Number(button.dataset.guideStep);

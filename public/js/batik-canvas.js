@@ -2,6 +2,8 @@ import { CLOTH_CM, STAMP_CM, WORK_SIZE, MAX_BRUSH_RUNS, CLOTH_BORDER, PALETTE, c
 import { connectMotifEntry } from './batik-canvas-entry.js';
 import { enhanceDesignerSelects } from './designer-selects.js';
 
+const t = (source, parameters = {}) => globalThis.siteTranslate ? globalThis.siteTranslate(source, parameters) : source.replace(/:([A-Za-z0-9_]+)/g, (match, key) => parameters[key] ?? match);
+
 const $ = (id) => document.getElementById(id);
 const designerSelects = enhanceDesignerSelects([...document.querySelectorAll('.designer-select')]);
 const motifs = JSON.parse($('designerMotifs').textContent);
@@ -40,7 +42,7 @@ try {
     };
 } catch { /* Older browsers use the same bounded algorithm on the main thread. */ }
 
-function notify(message) { $('canvasStatus').textContent = message; }
+function notify(message) { $('canvasStatus').textContent = t(message); }
 function selected() { return scene.stamps.find((stamp) => stamp.id === selectedId); }
 function createCanvas(width, height = width) {
     const result = document.createElement('canvas'); result.width = width; result.height = height; return result;
@@ -51,7 +53,7 @@ function loadImage(id) {
         const image = new Image();
         const ready = new Promise((resolve, reject) => {
             image.onload = () => resolve(image);
-            image.onerror = () => { imageCache.delete(id); reject(new Error('Foto motif belum dapat dimuat. Ketuk motif lagi untuk mencoba.')); };
+            image.onerror = () => { imageCache.delete(id); reject(new Error(t('Foto motif belum dapat dimuat. Ketuk motif lagi untuk mencoba.'))); };
         });
         image.src = motifs[id].image;
         imageCache.set(id, { image, ready });
@@ -217,22 +219,22 @@ function syncUI() {
     $('emptyCanvas').hidden = populated || gesture?.kind === 'brush';
     $('undo').disabled = !history.length || !!gesture; $('redo').disabled = !future.length || !!gesture;
     $('downloadDesign').disabled = !populated || busy || exporting || !!gesture;
-    $('downloadDesign').textContent = exporting ? 'Menyiapkan PNG…' : '↓ Unduh Desain PNG';
-    $('stampCount').textContent = `${scene.stamps.length} cap`;
-    const placeholder = document.createElement('option'); placeholder.value = ''; placeholder.textContent = 'Pilih cap';
+    $('downloadDesign').textContent = exporting ? t('Menyiapkan PNG…') : t('↓ Unduh Desain PNG');
+    $('stampCount').textContent = t(":count cap", { count: scene.stamps.length });
+    const placeholder = document.createElement('option'); placeholder.value = ''; placeholder.textContent = t('Pilih cap');
     const options = scene.stamps.map((item, index) => {
-        const option = document.createElement('option'); option.value = item.id; option.textContent = `${index + 1}. ${motifs[item.motif].title}`; return option;
+        const option = document.createElement('option'); option.value = item.id; option.translate = false; option.textContent = `${index + 1}. ${motifs[item.motif].title}`; return option;
     });
     $('stampSelect').replaceChildren(placeholder, ...options);
     $('stampSelect').value = stamp?.id || ''; $('stampSelect').disabled = !scene.stamps.length || !!gesture;
-    $('selectionName').textContent = stamp ? `${motifs[stamp.motif].title} · 20 × 20 cm` : 'Belum ada cap terpilih.';
-    $('positionLabel').textContent = stamp ? `Posisi: ${stamp.x.toFixed(1)} cm, ${stamp.y.toFixed(1)} cm` : 'Geser dengan jari atau tombol arah.';
+    $('selectionName').textContent = stamp ? `${motifs[stamp.motif].title} · 20 × 20 cm` : t('Belum ada cap terpilih.');
+    $('positionLabel').textContent = stamp ? t("Posisi: :x cm, :y cm", { x: stamp.x.toFixed(1), y: stamp.y.toFixed(1) }) : t('Geser dengan jari atau tombol arah.');
     for (const id of ['rotateStamp', 'frontStamp', 'deleteStamp']) $(id).disabled = !stamp || !!gesture;
     $('duplicateStamp').disabled = !stamp || scene.stamps.length >= 12 || !!gesture;
     document.querySelectorAll('[data-nudge]').forEach((button) => { button.disabled = !stamp || !!gesture; });
     document.querySelectorAll('[data-color]').forEach((button) => button.setAttribute('aria-pressed', String(Number(button.dataset.color) === color)));
     document.querySelectorAll('[data-tool]').forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.tool === tool)));
-    $('colorName').textContent = PALETTE[color].name;
+    $('colorName').textContent = t(PALETTE[color].name);
     $('toolSettings').hidden = tool !== 'brush' && tool !== 'draw';
     $('drawControls').hidden = tool !== 'draw';
     $('brushControls').hidden = tool !== 'brush';
@@ -244,18 +246,18 @@ function syncUI() {
     $('panView').disabled = zoom === 1; $('panView').setAttribute('aria-pressed', String(tool === 'pan'));
     canvas.dataset.tool = tool;
     $('designer').setAttribute('aria-busy', String(busy));
-    $('toolHint').textContent = tool === 'pan' ? 'Seret tampilan untuk melihat bagian kain yang diperbesar.'
-        : tool === 'paint' ? `${PALETTE[color].name}: ketuk bidang tertutup atau area terbuka. Semua kain yang terhubung akan terisi; garis pembatas tetap dilindungi.`
-        : tool === 'brush' ? `${PALETTE[color].name}: sapukan kuas pada area terbuka. Garis pembatas dan bidang tertutup tetap dilindungi.`
-        : tool === 'draw' ? 'Gunakan Wax line untuk menggambar dengan jari. Sambungkan kembali ujungnya untuk membentuk bidang.'
-            : 'Seret cap untuk mengatur posisi. Ukuran cap tetap 20 × 20 cm.';
+    $('toolHint').textContent = tool === 'pan' ? t('Seret tampilan untuk melihat bagian kain yang diperbesar.')
+        : tool === 'paint' ? t(":colour: ketuk bidang tertutup atau area terbuka. Semua kain yang terhubung akan terisi; garis pembatas tetap dilindungi.", { colour: t(PALETTE[color].name) })
+        : tool === 'brush' ? t(":colour: sapukan kuas pada area terbuka. Garis pembatas dan bidang tertutup tetap dilindungi.", { colour: t(PALETTE[color].name) })
+        : tool === 'draw' ? t('Gunakan Wax line untuk menggambar dengan jari. Sambungkan kembali ujungnya untuk membentuk bidang.')
+            : t('Seret cap untuk mengatur posisi. Ukuran cap tetap 20 × 20 cm.');
 }
 
 function save() {
     clearTimeout(saveTimer);
     saveTimer = setTimeout(() => {
-        try { localStorage.setItem(storageKey, JSON.stringify(scene)); $('draftStatus').textContent = 'Tersimpan di perangkat ini'; }
-        catch { $('draftStatus').textContent = 'Unduh untuk menyimpan desain'; }
+        try { localStorage.setItem(storageKey, JSON.stringify(scene)); $('draftStatus').textContent = t('Tersimpan di perangkat ini'); }
+        catch { $('draftStatus').textContent = t('Unduh untuk menyimpan desain'); }
     }, 350);
 }
 
@@ -268,7 +270,7 @@ function remember(before = scene) {
 async function rebuild() {
     const version = ++generation;
     const snapshot = clone(scene);
-    busy = true; syncUI(); requestRender(); notify('Mengenali bidang…');
+    busy = true; syncUI(); requestRender(); notify(t('Mengenali bidang…'));
     try {
         const result = await analyse(snapshot, WORK_SIZE);
         if (version !== generation) return;
@@ -278,7 +280,7 @@ async function rebuild() {
             stabiliseDraft = false;
         }
         refreshLayers(); refreshBrushLayer(); busy = false; syncUI(); requestRender();
-        notify(result.regions.length ? `${result.regions.length} bidang tertutup dan area terbuka siap diwarnai.` : 'Pilih warna, lalu ketuk kain untuk mengisi area terbuka.');
+        notify(result.regions.length ? t(":count bidang tertutup dan area terbuka siap diwarnai.", { count: result.regions.length }) : t('Pilih warna, lalu ketuk kain untuk mengisi area terbuka.'));
     } catch (error) {
         if (version !== generation) return;
         busy = false; analysis = null; layers = []; refreshBrushLayer(); syncUI(); requestRender(); notify(error.message);
@@ -301,14 +303,14 @@ function stampAt(point) {
 }
 
 function paintAt(point) {
-    if (busy || !analysis) { notify('Tunggu sebentar, bidang sedang disiapkan.'); return; }
+    if (busy || !analysis) { notify(t('Tunggu sebentar, bidang sedang disiapkan.')); return; }
     const region = labelAt(analysis, point);
     if (!region) {
         try {
             const brushes = fillOpenArea(analysis, scene.brushes, point, color);
-            if (!brushes) { notify('Ketuk kain, bukan garis pembatas.'); return; }
+            if (!brushes) { notify(t('Ketuk kain, bukan garis pembatas.')); return; }
             commit(() => { scene.brushes = brushes; selectedId = null; }, false);
-            notify(color === 0 ? 'Warna pada area terbuka dihapus.' : `Area terbuka yang terhubung diwarnai ${PALETTE[color].name.toLowerCase()}.`);
+            notify(color === 0 ? t('Warna pada area terbuka dihapus.') : t("Area terbuka yang terhubung diwarnai :colour.", { colour: t(PALETTE[color].name).toLowerCase() }));
         } catch (error) { notify(error.message); }
         return;
     }
@@ -323,7 +325,7 @@ function paintAt(point) {
         if (scene.paints.length > 3000) scene.paints.shift();
         selectedId = owner?.id || null;
     }, false);
-    notify(`Bidang diwarnai ${PALETTE[color].name.toLowerCase()}.`);
+    notify(t("Bidang diwarnai :colour.", { colour: t(PALETTE[color].name).toLowerCase() }));
 }
 
 function eventPoint(event) {
@@ -342,7 +344,7 @@ canvas.addEventListener('dragstart', (event) => event.preventDefault());
 
 canvas.addEventListener('pointerdown', (event) => {
     if (gesture || (event.pointerType === 'mouse' && event.button !== 0)) return;
-    if (tool === 'brush' && (busy || !analysis)) { notify('Tunggu sebentar, area terbuka sedang disiapkan.'); return; }
+    if (tool === 'brush' && (busy || !analysis)) { notify(t('Tunggu sebentar, area terbuka sedang disiapkan.')); return; }
     event.preventDefault();
     const point = eventPoint(event);
     canvas.setPointerCapture(event.pointerId);
@@ -353,13 +355,13 @@ canvas.addEventListener('pointerdown', (event) => {
         gesture = { kind: 'move', pointer: event.pointerId, point, before: clone(scene), stampId: selectedId, origin: stamp ? { x: stamp.x, y: stamp.y } : null };
     } else if (tool === 'brush') {
         if (scene.brushes.length >= 200 || scene.brushes.reduce((count, brush) => count + brush.runs.length, 0) >= MAX_BRUSH_RUNS) {
-            notify('Batas sapuan kuas tercapai. Urungkan atau mulai desain baru.'); canvas.releasePointerCapture(event.pointerId); return;
+            notify(t('Batas sapuan kuas tercapai. Urungkan atau mulai desain baru.')); canvas.releasePointerCapture(event.pointerId); return;
         }
         gesture = { kind: 'brush', pointer: event.pointerId, last: point, color, width: Number($('brushSize').value) || 0.6, coverage: new Uint8Array(WORK_SIZE * WORK_SIZE), changed: 0 };
         brushTo(point);
     } else if (tool === 'draw') {
         const used = scene.strokes.reduce((count, stroke) => count + stroke.points.length, 0);
-        if (scene.strokes.length >= 100 || used >= 19998) { notify('Batas garis tercapai. Urungkan atau mulai desain baru.'); canvas.releasePointerCapture(event.pointerId); return; }
+        if (scene.strokes.length >= 100 || used >= 19998) { notify(t('Batas garis tercapai. Urungkan atau mulai desain baru.')); canvas.releasePointerCapture(event.pointerId); return; }
         gesture = { kind: 'draw', pointer: event.pointerId, maxPoints: Math.min(1199, 19999 - used), stroke: { width: Number($('penWidth').value), points: [[point.x, point.y]] } };
     } else gesture = { kind: 'paint', pointer: event.pointerId, point, end: point };
     syncUI(); requestRender();
@@ -403,12 +405,12 @@ function endGesture(event, cancelled = false) {
             const brush = brushFromCoverage(action.coverage, WORK_SIZE, WORK_SIZE, action.color);
             const used = scene.brushes.reduce((count, item) => count + item.runs.length, 0);
             if (used + brush.runs.length > MAX_BRUSH_RUNS) {
-                refreshBrushLayer(); notify('Batas sapuan kuas tercapai. Urungkan atau mulai desain baru.');
+                refreshBrushLayer(); notify(t('Batas sapuan kuas tercapai. Urungkan atau mulai desain baru.'));
             } else {
                 commit(() => scene.brushes.push(brush), false);
-                notify(action.color === 0 ? 'Warna kuas pada area terbuka dihapus.' : `Area terbuka diwarnai ${PALETTE[action.color].name.toLowerCase()}.`);
+                notify(action.color === 0 ? t('Warna kuas pada area terbuka dihapus.') : t("Area terbuka diwarnai :colour.", { colour: t(PALETTE[action.color].name).toLowerCase() }));
             }
-        } else notify('Kuas hanya dapat mewarnai area terbuka, di luar garis pembatas dan bidang tertutup.');
+        } else notify(t('Kuas hanya dapat mewarnai area terbuka, di luar garis pembatas dan bidang tertutup.'));
     } else if (action.kind === 'draw' && action.stroke.points.length > 1) {
         const points = action.stroke.points, first = points[0], last = points[points.length - 1];
         if (!cancelled && points.length > 5 && Math.hypot(first[0] - last[0], first[1] - last[1]) < 0.6) points.push([...first]);
@@ -438,7 +440,7 @@ function nudge(dx, dy) {
 function addMotif(motif, scroll = false) {
     if (gesture) return false;
     if (!Object.hasOwn(motifs, motif)) return false;
-    if (scene.stamps.length >= 12) { notify('Maksimal 12 cap dalam satu desain.'); return false; }
+    if (scene.stamps.length >= 12) { notify(t('Maksimal 12 cap dalam satu desain.')); return false; }
     const offset = scene.stamps.length % 4 * 0.5;
     const stamp = { id: `cap-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`, motif, x: 5 + offset, y: 5 + offset, rotation: 0 };
     commit(() => { scene.stamps.push(stamp); selectedId = stamp.id; tool = 'move'; });
@@ -455,7 +457,7 @@ document.querySelectorAll('[data-nudge]').forEach((button) => button.addEventLis
 for (const target of [$('palette'), $('quickPalette')]) for (const [index, entry] of PALETTE.entries()) {
     const button = document.createElement('button');
     button.type = 'button'; button.dataset.color = index; button.style.background = entry.hex;
-    button.setAttribute('aria-label', entry.name); button.title = entry.name;
+    button.setAttribute('aria-label', t(entry.name)); button.title = t(entry.name);
     button.addEventListener('click', () => { if (gesture) return; color = index; chooseTool(tool === 'brush' ? 'brush' : 'paint'); });
     target.append(button);
 }
@@ -505,7 +507,7 @@ document.addEventListener('keydown', (event) => {
 
 $('downloadDesign').addEventListener('click', async () => {
     if (exporting || busy || gesture) return;
-    exporting = true; syncUI(); notify('Menyiapkan gambar hasil akhir…');
+    exporting = true; syncUI(); notify(t('Menyiapkan gambar hasil akhir…'));
     const snapshot = clone(scene);
     try {
         const result = await analyse(snapshot, 1800);
@@ -513,18 +515,18 @@ $('downloadDesign').addEventListener('click', async () => {
         const pixels = addClothBorder(composePixels(result, resolvePaints(result, snapshot.stamps, snapshot.paints), true, snapshot.brushes), result.width, result.height);
         output.getContext('2d').putImageData(new ImageData(pixels, result.width, result.height), 0, 0);
         const blob = await new Promise((resolve) => output.toBlob(resolve, 'image/png'));
-        if (!blob) throw new Error('Gambar belum dapat diunduh. Silakan coba lagi.');
+        if (!blob) throw new Error(t('Gambar belum dapat diunduh. Silakan coba lagi.'));
         const url = URL.createObjectURL(blob);
         const link = document.createElement('a'); link.href = url; link.download = 'desain-batik-bintan.png';
         document.body.append(link); link.click(); link.remove();
         setTimeout(() => URL.revokeObjectURL(url), 60000);
-        notify('PNG hasil akhir siap. Garis pembatas menjadi kain putih.');
+        notify(t('PNG hasil akhir siap. Garis pembatas menjadi kain putih.'));
     } catch (error) { notify(error.message); }
     finally { exporting = false; syncUI(); }
 });
 
 try { scene = normaliseScene(JSON.parse(localStorage.getItem(storageKey)), Object.keys(motifs)); }
-catch { $('draftStatus').textContent = 'Unduh untuk menyimpan desain'; }
+catch { $('draftStatus').textContent = t('Unduh untuk menyimpan desain'); }
 const seededFromLink = connectMotifEntry({ motifs, getScene: () => scene, addMotif });
 if (!seededFromLink) { syncUI(); rebuild(); }
 window.addEventListener('pagehide', () => {

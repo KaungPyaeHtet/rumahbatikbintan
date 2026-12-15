@@ -27,9 +27,9 @@ class WorkshopContent
         return self::items('plants', 'dye_plant', $content);
     }
 
-    public static function fabricOptions(): array
+    public static function fabricOptions(?string $locale = null): array
     {
-        return ['individual' => 'Kain individu 30 cm × 30 cm', 'shared' => 'Satu kain bersama'];
+        return ['individual' => __('Kain individu 30 cm × 30 cm', [], $locale), 'shared' => __('Satu kain bersama', [], $locale)];
     }
 
     private static function items(string $group, string $prefix, array $content): array
@@ -38,7 +38,7 @@ class WorkshopContent
         foreach (config("batik-workshops.$group") as $id => $fields) {
             $item = ['id' => $id, 'key' => "{$prefix}_{$id}"];
             foreach ($fields as $field => $value) {
-                $item[$field] = $field === 'max_participants' ? $value : ($content["{$prefix}_{$id}_{$field}"] ?? $value);
+                $item[$field] = $field === 'max_participants' ? $value : ($content["{$prefix}_{$id}_{$field}"] ?? (is_string($value) && !str_starts_with($field, 'image') ? SiteLanguage::text($value) : $value));
             }
             $items[$id] = $item;
         }

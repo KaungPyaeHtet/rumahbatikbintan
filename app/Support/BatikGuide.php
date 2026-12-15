@@ -40,7 +40,7 @@ class BatikGuide
             $id = $design['id'];
 
             foreach (['name', 'image', 'philosophy'] as $field) {
-                $design[$field] = $content["motif_{$id}_{$field}"] ?? $design[$field];
+                $design[$field] = $content["motif_{$id}_{$field}"] ?? ($field === 'image' ? $design[$field] : SiteLanguage::text($design[$field]));
             }
 
             $designs[] = $design;
@@ -60,7 +60,7 @@ class BatikGuide
             $item = ['id' => $id, 'key' => "{$prefix}_{$id}"];
 
             foreach ($fields as $field => $default) {
-                $item[$field] = $content["{$prefix}_{$id}_{$field}"] ?? $default;
+                $item[$field] = $content["{$prefix}_{$id}_{$field}"] ?? ($field === 'title' && $group === 'motifs' || str_starts_with($field, 'image') ? $default : SiteLanguage::text($default));
             }
 
             $items[] = $item;

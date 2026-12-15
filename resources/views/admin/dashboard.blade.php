@@ -541,6 +541,8 @@
         }
     </style>
     <link rel="stylesheet" href="{{ asset('css/admin-batik-information.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/site-language.css') }}">
+    <script src="{{ asset('js/admin-site-translations.js') }}" defer></script>
 </head>
 <body>
 
@@ -603,6 +605,7 @@
                 <span>Kontak & Lokasi</span>
             </a>
 
+            <a onclick="switchTab('sec-translations')" id="menu-sec-translations" class="sidebar-menu-item"><i class="fas fa-language"></i><span>Bahasa Website</span></a>
             <div class="sidebar-heading">INTERAKSI</div>
             <a onclick="switchTab('reservations-table')" id="menu-reservations-table" class="sidebar-menu-item">
                 <i class="fas fa-calendar-check"></i>
@@ -656,6 +659,8 @@
                 </form>
             </div>
         </header>
+
+        @include('admin.partials.site-translations-editor')
 
         <!-- FLASH NOTIFICATION -->
         @if(session('success'))
@@ -2062,6 +2067,7 @@
             'sec-gallery': { title: 'Galeri Foto', subtitle: 'Unggah dan kelola foto karya serta suasana sanggar' },
             'sec-faqs': { title: 'Tanya Jawab (FAQ)', subtitle: 'Kelola pertanyaan dan jawaban yang sering diajukan pengunjung' },
             'sec-contact': { title: 'Kontak & Lokasi', subtitle: 'Atur nomor WhatsApp, email, media sosial & Google Maps' },
+            'sec-translations': { title: 'Bahasa Website', subtitle: 'Terjemahan konten untuk pengunjung internasional' },
             'reservations-table': { title: 'Reservasi Workshop', subtitle: 'Daftar permintaan reservasi paket workshop dari website' },
             'messages-table': { title: 'Kotak Pesan Masuk', subtitle: 'Pesan dan pertanyaan yang dikirim pengunjung website' },
             'security-settings': { title: 'Keamanan Akun Admin', subtitle: 'Perbarui email resmi login dan kata sandi admin' }

@@ -18,16 +18,17 @@ use App\Models\Gallery;
 use App\Http\Controllers\BatikInformationController;
 use App\Support\BatikGuide;
 use App\Support\WorkshopContent;
+use App\Support\SiteLanguage;
 use Illuminate\Http\Request;
 
-Route::get('/learn-batik', BatikInformationController::class)->name('public.batik-information');
+$learnRoute = Route::get('/learn-batik', BatikInformationController::class)->name('public.batik-information');
 
-Route::get('/design-batik', function () {
+$designRoute = Route::get('/design-batik', function () {
     $motifs = [];
     foreach (config('batik-guide.motifs') as $id => $motif) {
         $motifs[$id] = ['title' => $motif['title'], 'image' => '/assets/batik-canvas/motif-'.$id.'.svg'];
     }
-    $content = SiteContent::pluck('value', 'key')->all();
+    $content = SiteLanguage::content(array_merge(SiteLanguage::defaults(), SiteContent::pluck('value', 'key')->all()));
     $workshopPackages = WorkshopContent::packages($content);
     $cleanWa = preg_replace('/[^0-9]/', '', $content['whatsapp_number'] ?? '6285179915856');
     if (str_starts_with($cleanWa, '0')) {
@@ -38,7 +39,7 @@ Route::get('/design-batik', function () {
     return view('batik-design', compact('motifs', 'content', 'cleanWa', 'workshopPackages'));
 })->name('public.batik-design');
 
-Route::get('/', function (Request $request) {
+$homeRoute = Route::get('/', function (Request $request) {
     $products = Product::where('status', 'Tersedia')->orWhere('status', 'Pre-Order')->get();
     if ($products->isEmpty()) {
         $products = Product::all();
@@ -46,115 +47,11 @@ Route::get('/', function (Request $request) {
     $events = Event::latest()->get();
     $faqs = Faq::all();
     if ($faqs->isEmpty()) {
-        $faqs = collect([
-            (object)[
-                'id' => 1,
-                'question' => 'Apa itu program Batik Experience di Rumah Batik Bintan?',
-                'answer' => 'Batik Experience adalah aktivitas edukasi budaya dan workshop praktik membatik secara langsung bersama perajin lokal Rumah Batik Bintan di Desa Ekang Anculai. Peserta diajak mengenal nilai budaya batik, belajar membuat pola, mencanting dengan lilin malam panas, proses pewarnaan, hingga menghasilkan karya batik buatan tangan sendiri.'
-            ],
-            (object)[
-                'id' => 2,
-                'question' => 'Berapa lama durasi kegiatan workshop membatik?',
-                'answer' => 'Durasi bergantung pada paket yang dipilih. Lihat durasi dan ukuran kain pada bagian Workshop, lalu konfirmasikan jadwal bersama tim saat reservasi.'
-            ],
-            (object)[
-                'id' => 3,
-                'question' => 'Apakah pemula atau anak-anak bisa mengikuti workshop?',
-                'answer' => 'Sangat bisa. Seluruh aktivitas dirancang ramah untuk segala usia dan pemula tanpa pengalaman membatik sebelumnya. Setiap peserta akan didampingi secara langsung dan sabar oleh perajin kami.'
-            ],
-            (object)[
-                'id' => 4,
-                'question' => 'Apakah kain batik hasil karya workshop bisa langsung dibawa pulang?',
-                'answer' => 'Ya. Setelah proses pewarnaan dan pengeringan selesai, kain batik hasil karya Anda dapat langsung dibawa pulang sebagai cinderamata personal dan autentik dari Bintan.'
-            ],
-            (object)[
-                'id' => 5,
-                'question' => 'Apakah menerima kunjungan rombongan dan wisatawan mancanegara?',
-                'answer' => 'Ya, kami menyambut hangat kunjungan rombongan sekolah, universitas, instansi pemerintah, perusahaan swasta, agen perjalanan wisata, maupun wisatawan mancanegara (international visitors).'
-            ],
-            (object)[
-                'id' => 6,
-                'question' => 'Apakah perlu melakukan reservasi terlebih dahulu sebelum berkunjung?',
-                'answer' => 'Untuk memastikan ketersediaan bahan, alat canting, dan pendampingan maksimal dari perajin kami, pengunjung disarankan untuk melakukan reservasi terlebih dahulu melalui WhatsApp resmi atau formulir kontak di website ini.'
-            ],
-            (object)[
-                'id' => 7,
-                'question' => 'Apakah Rumah Batik Bintan menerima pesanan khusus (custom) motif atau seragam?',
-                'answer' => 'Ya, kami melayani pemesanan kain batik, busana, seragam instansi, tas, topi, dan aneka cinderamata dengan motif custom sesuai kebutuhan Anda. Harga bersifat fleksibel dan dapat dinegosiasikan disesuaikan dengan bahan serta kuantitas.'
-            ],
-        ]);
+        $faqs = collect(config('site-faqs'))->map(fn (array $faq) => (object) $faq);
     }
 
-    $defaultContent = [
-        'hero_location_tag' => 'DESA EKANG ANCULAI • KABUPATEN BINTAN • KEPULAUAN RIAU',
-        'hero_title' => 'Jelajahi Bintan Melalui Seni Batik',
-        'hero_lead_text' => 'Rasakan keindahan seni, budaya, dan kreativitas khas Bintan melalui mahakarya batik.',
-        'hero_tagline' => 'Temukan batik khas Bintan, kenali cerita di balik setiap motif, dan ciptakan karya Anda sendiri bersama perajin lokal.',
-        'nav_cta_btn' => 'Reservasi Workshop',
-        'hero_cta_primary' => 'Reservasi Workshop Membatik',
-        'hero_cta_secondary' => 'Pelajari Batik Manes',
-        'profile_title' => 'LEBIH DARI SEKADAR BATIK: KISAH & BUDAYA BINTAN',
-        'profile_founder' => 'Bapak Trimajniko (Miko)',
-        'profile_desc' => '<strong>Rumah Batik Bintan</strong> adalah pusat kreativitas, pelestarian budaya, dan edukasi wisata yang mengembangkan batik khas Bintan melalui kearifan lokal dan pemberdayaan masyarakat.',
-        'profile_desc_2' => 'Berada di Desa Ekang Anculai, Rumah Batik Bintan menghadirkan pengalaman untuk mengenal, belajar, dan mencintai batik sebagai bagian dari identitas Bintan.<br><br><strong>Budaya &bull; Kreativitas &bull; Pemberdayaan Masyarakat</strong>',
-        'batik_manes_title' => 'BATIK MANES BINTAN',
-        'batik_manes_subtitle' => 'Batik Manes Bintan lahir dari inspirasi alam dan kehidupan masyarakat Bintan. Motif daun ubi menjadi salah satu identitas visual yang dikembangkan menjadi karya batik dengan karakter khas Bintan. Setiap motif membawa cerita tentang alam, budaya, dan kehidupan masyarakat lokal.',
-        'batik_manes_tagline' => 'Kisah Keindahan Bintan yang Terajut dalam Mahakarya Batik.',
-        'products_section_title' => 'PRODUK BATIK BINTAN',
-        'products_section_subtitle' => 'Temukan koleksi batik dan produk kreatif khas Bintan yang dibuat dengan tangan dan membawa cerita lokal.',
-        'custom_order_tag' => 'LAYANAN EKSKLUSIF • MOTIF & DESAIN KHUSUS',
-        'custom_order_title' => 'Menerima Pesanan Khusus Motif Custom',
-        'custom_order_desc' => 'Kami melayani perancangan dan pembuatan kain batik, busana, seragam instansi, tas, topi, dan aneka produk kreatif lainnya dengan motif serta filosofi desain khusus sesuai kebutuhan Anda.',
-        'custom_order_price' => 'Disesuaikan / Fleksibel',
-        'workshop_card_title' => 'PENGALAMAN MEMBATIK (BATIK WORKSHOP)',
-        'workshop_card_desc' => 'Rasakan pengalaman membatik secara langsung bersama perajin Rumah Batik Bintan. Belajar mengenal batik, membuat pola, menggunakan canting, mengenal proses pewarnaan, dan menghasilkan karya yang dapat Anda bawa pulang.',
-        'workshop_card_badge' => 'WORKSHOP EDUKASI BATIK KHAS BINTAN',
-        'partnership_card_title' => 'KOLABORASI & KEMITRAAN STRATEGIS',
-        'partnership_card_desc' => 'Kami terbuka untuk berkolaborasi dengan perhotelan & resor, agen perjalanan wisata, sekolah, perguruan tinggi, perusahaan, instansi pemerintah, dan komunitas. Mari bersama-sama mengembangkan wisata budaya, ekonomi kreatif, dan pemberdayaan masyarakat Bintan.',
-        'values_section_title' => 'NILAI & PRINSIP KAMI',
-        'visi_title' => 'MENGAPA MEMILIH RUMAH BATIK BINTAN?',
-        'visi_desc' => 'LOKAL — Diberdayakan bersama perajin dan komunitas lokal. AUTENTIK — Mengangkat inspirasi alam, tradisi, dan identitas budaya Bintan. KREATIF — Mengembangkan seni batik tradisional dengan sentuhan inovasi modern. BERKELANJUTAN — Mengedepankan bahan ramah lingkungan, pewarna alami, dan ekosistem ekonomi kreatif lestari.',
-        'misi_title' => 'BUDAYA, KOMUNITAS, & KEBERLANJUTAN',
-        'misi_desc' => 'Bagi kami, batik bukan sekadar selembar kain. Batik adalah ikhtiar merawat warisan leluhur, membuka ruang edukasi, memberdayakan masyarakat desa, dan menggerakkan perekonomian daerah melalui karya cipta yang bernilai tinggi.',
-        'haki_title' => 'BATIK DENGAN HAK KEKAYAAN INTELEKTUAL (HAKI)',
-        'haki_desc' => 'Batik Manes Bintan lahir dari inspirasi alam dan kehidupan masyarakat Bintan. Motif <strong>daun ubi</strong> menjadi salah satu identitas visual yang dikembangkan menjadi karya batik dengan karakter khas Bintan. Setiap motif membawa cerita tentang alam, budaya, dan kehidupan masyarakat lokal.',
-        'events_section_title' => 'AGENDA & KEGIATAN TERBARU',
-        'events_section_subtitle' => 'Ikuti berbagai agenda dan aktivitas edukasi budaya di Rumah Batik Bintan, mulai dari workshop membatik, kunjungan sekolah, kegiatan komunitas, hingga kolaborasi budaya bersama berbagai pihak.',
-        'batik_experience_title' => 'PENGALAMAN MEMBATIK',
-        'batik_experience_subtitle' => 'Ciptakan karya seni dan kenangan budaya batik Anda sendiri bersama perajin lokal di Bintan.',
-        'gallery_section_title' => 'GALERI DOKUMENTASI',
-        'gallery_section_subtitle' => 'Lihat bagaimana batik dibuat, bagaimana wisatawan berkarya, dan bagaimana masyarakat bersama-sama mengembangkan Rumah Batik Bintan.',
-        'faq_section_title' => 'Pertanyaan yang Sering Diajukan',
-        'contact_section_title' => 'Kirim Pesan & Konsultasi',
-        'whatsapp_number' => '+62 851-7991-5856',
-        'contact_email' => 'rumahbatikbintan@gmail.com',
-        'instagram_url' => 'https://www.instagram.com/rumahbatik_bintan?utm_source=ig_web_button_share_sheet&igsi=ZDNlZDc0MzIxNw==',
-        'youtube_url' => 'https://youtube.com/@rumahbatikbintan?si=iLgcUodFtjie7UJV',
-        'facebook_url' => 'https://facebook.com',
-        'tiktok_url' => 'https://tiktok.com/@rumahbatikbintan',
-        'address' => 'Desa Ekang Anculai, Kecamatan Teluk Sebong, Kabupaten Bintan, Kepulauan Riau, Indonesia',
-        'maps_embed_url' => 'https://maps.google.com/maps?q=Rumah+Batik+Bintan+Desa+Wisata+Ekang+Anculai+Bintan&t=&z=14&ie=UTF8&iwloc=&output=embed',
-        'media_about_img' => '/assets/about_rbb.png',
-        'about_slide_1' => '/assets/about_rbb.png',
-        'about_slide_2' => '/assets/activity_1.png',
-        'about_slide_3' => '/assets/activity_2.png',
-        'about_slide_4' => '/assets/activity_3.png',
-        'about_slide_5' => '/assets/workshop_event.png',
-        'media_about_bg' => '/assets/activity_1.png',
-        'media_workshop_bg' => '/assets/activity_3.png',
-        'media_workshop_bg_1' => '/assets/activity_3.png',
-        'media_workshop_bg_2' => '/assets/workshop_event.png',
-        'media_contact_bg' => '/assets/activity_1.png',
-        'media_hero_bg' => '/assets/hero_banner.png',
-        'hero_slide_1' => '/assets/hero_banner.png',
-        'hero_slide_2' => '/assets/activity_1.png',
-        'hero_slide_3' => '/assets/activity_2.png',
-        'hero_slide_4' => '/assets/activity_3.png',
-        'hero_slide_5' => '/assets/workshop_event.png',
-    ];
-
     $dbContents = SiteContent::pluck('value', 'key')->toArray();
-    $content = array_merge($defaultContent, WorkshopContent::defaults(), $dbContents);
+    $content = SiteLanguage::content(array_merge(SiteLanguage::defaults(), $dbContents));
     $workshopPackages = WorkshopContent::packages($content);
 
     // Sinkronisasi satu kali jika database masih menyimpan alamat email lama
@@ -165,8 +62,11 @@ Route::get('/', function (Request $request) {
 
     $motifs = BatikGuide::designs($content);
 
-    $batikExperiences = BatikExperience::where('status', 'Aktif')->get();
-    $galleries = Gallery::latest()->get();
+    $products = SiteLanguage::records($products, 'product', ['name', 'category'], $dbContents);
+    $events = SiteLanguage::records($events, 'event', ['title', 'desc', 'location'], $dbContents);
+    $faqs = SiteLanguage::records($faqs, 'faq', ['question', 'answer'], $dbContents);
+    $batikExperiences = SiteLanguage::records(BatikExperience::where('status', 'Aktif')->get(), 'experience', ['name', 'description'], $dbContents);
+    $galleries = SiteLanguage::records(Gallery::latest()->get(), 'gallery', ['title', 'description', 'category'], $dbContents);
 
     // --- TRACKING & KALKULASI STATISTIK KUNJUNGAN ---
     $visitorStats = [
@@ -279,7 +179,14 @@ Route::get('/', function (Request $request) {
         ->view('welcome', compact('products', 'events', 'faqs', 'content', 'batikExperiences', 'galleries', 'motifs', 'visitorStats', 'workshopPackages'))
         ->header('Cache-Control', 'no-cache, private, must-revalidate')
         ->header('Vary', 'Cookie');
-});
+})->name('public.home');
+
+// Reuse the same handlers and templates for every registered public language.
+foreach (['public.home' => ['', $homeRoute], 'public.batik-information' => ['/learn-batik', $learnRoute], 'public.batik-design' => ['/design-batik', $designRoute]] as $name => [$path, $pageRoute]) {
+    Route::get('/{locale}'.$path, $pageRoute->getAction('uses'))
+        ->whereIn('locale', array_values(array_diff(array_keys(config('site-languages.supported')), ['id'])))
+        ->name('localized.'.$name);
+}
 
 Route::get('/batik-manes', function () {
     return redirect('/#batik-manes');
@@ -294,13 +201,13 @@ Route::post('/api/message', function (Request $request) {
         'subject' => ['required', 'string', 'min:3', 'max:255'],
         'message' => ['required', 'string', 'min:5'],
     ], [
-        'name.required' => 'Nama lengkap wajib diisi.',
-        'name.min' => 'Nama lengkap minimal 3 karakter.',
-        'name.regex' => 'Nama hanya boleh berisi huruf, angka, dan tanda baca umum.',
-        'email.required' => 'Alamat email wajib diisi.',
-        'email.email' => 'Format alamat email tidak valid.',
-        'subject.required' => 'Subjek pesan wajib diisi.',
-        'message.required' => 'Isi pesan wajib diisi.',
+        'name.required' => __('Nama lengkap wajib diisi.'),
+        'name.min' => __('Nama lengkap minimal 3 karakter.'),
+        'name.regex' => __('Nama hanya boleh berisi huruf, angka, dan tanda baca umum.'),
+        'email.required' => __('Alamat email wajib diisi.'),
+        'email.email' => __('Format alamat email tidak valid.'),
+        'subject.required' => __('Subjek pesan wajib diisi.'),
+        'message.required' => __('Isi pesan wajib diisi.'),
     ]);
 
     if ($validator->fails()) {
@@ -320,7 +227,7 @@ Route::post('/api/message', function (Request $request) {
         'message' => trim($validated['message']),
     ]);
 
-    return response()->json(['status' => 'success', 'message' => 'Pesan Anda telah berhasil disimpan di sistem!']);
+    return response()->json(['status' => 'success', 'message' => __('Pesan Anda telah berhasil disimpan di sistem!')]);
 })->name('public.message.store');
 
 Route::post('/api/reservation', function (Request $request) {
@@ -336,24 +243,24 @@ Route::post('/api/reservation', function (Request $request) {
         'package' => ['required', 'string', \Illuminate\Validation\Rule::in(array_keys($definitions))],
         'fabric_option' => ['nullable', 'required_if:package,group', 'string', \Illuminate\Validation\Rule::in(array_keys(WorkshopContent::fabricOptions()))],
     ], [
-        'name.required' => 'Nama lengkap wajib diisi.',
-        'name.min' => 'Nama lengkap minimal 3 karakter.',
-        'name.regex' => 'Nama hanya boleh berisi huruf, angka, dan tanda baca umum.',
-        'phone.required' => 'Nomor kontak / WhatsApp wajib diisi.',
-        'phone.min' => 'Nomor telepon minimal 8 digit.',
-        'phone.regex' => 'Nomor kontak harus berupa nomor telepon yang valid (hanya angka, +, -, spasi, tanpa huruf).',
-        'email.email' => 'Format alamat email tidak valid.',
-        'date.required' => 'Tanggal kedatangan wajib dipilih.',
-        'date.date' => 'Format tanggal tidak valid.',
-        'date.after_or_equal' => 'Tanggal kedatangan tidak boleh di masa lampau.',
-        'participants.required' => 'Jumlah peserta wajib diisi.',
-        'participants.integer' => 'Jumlah peserta harus berupa angka bulat.',
-        'participants.min' => 'Jumlah peserta minimal 1 orang.',
-        'participants.max' => 'Paket yang dipilih menerima maksimal :max peserta.',
-        'package.required' => 'Paket workshop wajib dipilih.',
-        'package.in' => 'Silakan pilih salah satu paket workshop yang tersedia.',
-        'fabric_option.required_if' => 'Pilih format kain untuk workshop rombongan.',
-        'fabric_option.in' => 'Format kain tidak valid.',
+        'name.required' => __('Nama lengkap wajib diisi.'),
+        'name.min' => __('Nama lengkap minimal 3 karakter.'),
+        'name.regex' => __('Nama hanya boleh berisi huruf, angka, dan tanda baca umum.'),
+        'phone.required' => __('Nomor kontak / WhatsApp wajib diisi.'),
+        'phone.min' => __('Nomor telepon minimal 8 digit.'),
+        'phone.regex' => __('Nomor kontak harus berupa nomor telepon yang valid (hanya angka, +, -, spasi, tanpa huruf).'),
+        'email.email' => __('Format alamat email tidak valid.'),
+        'date.required' => __('Tanggal kedatangan wajib dipilih.'),
+        'date.date' => __('Format tanggal tidak valid.'),
+        'date.after_or_equal' => __('Tanggal kedatangan tidak boleh di masa lampau.'),
+        'participants.required' => __('Jumlah peserta wajib diisi.'),
+        'participants.integer' => __('Jumlah peserta harus berupa angka bulat.'),
+        'participants.min' => __('Jumlah peserta minimal 1 orang.'),
+        'participants.max' => __('Paket yang dipilih menerima maksimal :max peserta.'),
+        'package.required' => __('Paket workshop wajib dipilih.'),
+        'package.in' => __('Silakan pilih salah satu paket workshop yang tersedia.'),
+        'fabric_option.required_if' => __('Pilih format kain untuk workshop rombongan.'),
+        'fabric_option.in' => __('Format kain tidak valid.'),
     ]);
 
     if ($validator->fails()) {
@@ -365,9 +272,9 @@ Route::post('/api/reservation', function (Request $request) {
     }
 
     $validated = $validator->validated();
-    $packages = WorkshopContent::packages(SiteContent::pluck('value', 'key')->all());
-    $packageLabel = $packages[$validated['package']]['name'];
-    if ($validated['package'] === 'group') $packageLabel .= ' — '.WorkshopContent::fabricOptions()[$validated['fabric_option']];
+    $bookingContent = array_merge(WorkshopContent::defaults(), SiteContent::pluck('value', 'key')->all());
+    $packageLabel = $bookingContent['workshop_'.$validated['package'].'_name'];
+    if ($validated['package'] === 'group') $packageLabel .= ' — '.WorkshopContent::fabricOptions('id')[$validated['fabric_option']];
 
     $res = Reservation::create([
         'code' => 'RES-' . date('Ymd') . '-' . strtoupper(substr(uniqid(), -5)),
@@ -591,3 +498,5 @@ Route::get('/sync-content-umkm', function (Request $request) {
     }
 });
 
+
+Route::post('/admin/translations', [\App\Http\Controllers\ContentTranslationController::class, 'update'])->name('admin.translations.update');

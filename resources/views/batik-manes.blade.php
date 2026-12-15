@@ -1,9 +1,8 @@
 <!DOCTYPE html>
-<html lang="id" class="notranslate" translate="no">
+<html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="google" content="notranslate">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <title>Batik Manes Bintan — Mahakarya, Filosofi & Warisan Seni Budaya</title>
     <meta name="description" content="Eksplorasi 5 motif mahakarya Batik Manes khas Rumah Batik Bintan di Desa Wisata Ekang Anculai. Pelajari nilai filosofis, sejarah Melayu bahari, dan perlindungan Indikasi Geografis (IG).">
