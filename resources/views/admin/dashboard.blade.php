@@ -540,6 +540,7 @@
             }
         }
     </style>
+    <link rel="stylesheet" href="{{ asset('css/admin-batik-information.css') }}">
 </head>
 <body>
 
@@ -568,6 +569,10 @@
             <a onclick="switchTab('sec-about')" id="menu-sec-about" class="sidebar-menu-item">
                 <i class="fas fa-info-circle"></i>
                 <span>Tentang Kami (Profil)</span>
+            </a>
+            <a onclick="switchTab('sec-batik-information')" id="menu-sec-batik-information" class="sidebar-menu-item">
+                <i class="fas fa-book-open"></i>
+                <span>Halaman Tentang Batik</span>
             </a>
             <a onclick="switchTab('sec-batik-manes')" id="menu-sec-batik-manes" class="sidebar-menu-item">
                 <i class="fas fa-layer-group"></i>
@@ -1067,6 +1072,11 @@
         </div>
 
         <!-- ============================================ -->
+        <!-- HALAMAN TENTANG BATIK                       -->
+        <!-- ============================================ -->
+        @include('admin.partials.batik-information-editor')
+
+        <!-- ============================================ -->
         <!-- TAB 4: KATALOG PRODUK                        -->
         <!-- ============================================ -->
         <div id="tab-sec-products" class="dashboard-tab-content">
@@ -1176,83 +1186,7 @@
         <div id="tab-sec-workshop" class="dashboard-tab-content">
             <form action="{{ route('admin.content.update') }}" method="POST" enctype="multipart/form-data">
                 @csrf
-                <div class="card-custom mb-4">
-                    <div class="card-header-custom">
-                        <div>
-                            <h5>Workshop & Program Kemitraan</h5>
-                            <p>Pengaturan kelas membatik 2 jam dan kemitraan sanggar.</p>
-                        </div>
-                        <button type="submit" class="btn-primary-action">
-                            Simpan Perubahan
-                        </button>
-                    </div>
-                    <div class="card-body-custom">
-                        <div class="row g-4">
-                            <div class="col-md-6">
-                                <div class="visual-upload-box">
-                                    <label class="form-label-custom mb-2">Program Eduwisata (Batik Experience)</label>
-                                    <div class="mb-2">
-                                        <label class="form-label-custom" style="font-size: 11px;">Judul Program:</label>
-                                        <input type="text" name="workshop_card_title" class="form-control fw-bold" value="{{ $content['workshop_card_title'] ?? 'BATIK EXPERIENCE (DURASI ±2 JAM)' }}">
-                                    </div>
-                                    <div class="mb-3">
-                                        <label class="form-label-custom" style="font-size: 11px;">Deskripsi Program:</label>
-                                        <textarea name="workshop_card_desc" class="form-control" rows="3">{{ $content['workshop_card_desc'] ?? '' }}</textarea>
-                                    </div>
-                                    <div>
-                                        <label class="form-label-custom" style="font-size: 11px;">Foto Latar Kartu 1:</label>
-                                        <div class="d-flex align-items-center gap-3">
-                                            <div class="visual-preview-frame my-0" style="width: 80px; height: 48px; flex-shrink: 0;">
-                                                <img id="workshop_bg_1_preview" src="{{ asset($mediaAssets['workshop_bg_1'] ?? '/assets/activity_3.png') }}" alt="Kartu 1">
-                                            </div>
-                                            <div class="flex-grow-1">
-                                                <input type="file" name="media_workshop_bg_1_file" class="form-control form-control-sm mb-1" accept="image/*" onchange="previewImg(this, 'workshop_bg_1_preview')">
-                                                <input type="hidden" name="media_workshop_bg_1" value="{{ $mediaAssets['workshop_bg_1'] ?? '/assets/activity_3.png' }}">
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-md-6">
-                                <div class="visual-upload-box">
-                                    <label class="form-label-custom mb-2">Kerjasama & Kemitraan</label>
-                                    <div class="mb-2">
-                                        <label class="form-label-custom" style="font-size: 11px;">Judul Kemitraan:</label>
-                                        <input type="text" name="partnership_card_title" class="form-control fw-bold" value="{{ $content['partnership_card_title'] ?? 'KERJASAMA & KEMITRAAN' }}">
-                                    </div>
-                                    <div class="mb-3">
-                                        <label class="form-label-custom" style="font-size: 11px;">Deskripsi Kemitraan:</label>
-                                        <textarea name="partnership_card_desc" class="form-control" rows="3">{{ $content['partnership_card_desc'] ?? '' }}</textarea>
-                                    </div>
-                                    <div>
-                                        <label class="form-label-custom" style="font-size: 11px;">Foto Latar Kartu 2:</label>
-                                        <div class="d-flex align-items-center gap-3">
-                                            <div class="visual-preview-frame my-0" style="width: 80px; height: 48px; flex-shrink: 0;">
-                                                <img id="workshop_bg_2_preview" src="{{ asset($mediaAssets['workshop_bg_2'] ?? '/assets/workshop_event.png') }}" alt="Kartu 2">
-                                            </div>
-                                            <div class="flex-grow-1">
-                                                <input type="file" name="media_workshop_bg_2_file" class="form-control form-control-sm mb-1" accept="image/*" onchange="previewImg(this, 'workshop_bg_2_preview')">
-                                                <input type="hidden" name="media_workshop_bg_2" value="{{ $mediaAssets['workshop_bg_2'] ?? '/assets/workshop_event.png' }}">
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-12">
-                                <label class="form-label-custom">Foto Latar Belakang Seksi Workshop</label>
-                                <div class="d-flex align-items-center gap-3">
-                                    <div class="visual-preview-frame my-0" style="width: 90px; height: 50px; flex-shrink: 0;">
-                                        <img id="workshop_bg_preview" src="{{ asset($mediaAssets['workshop_main_bg']) }}" alt="Background">
-                                    </div>
-                                    <div class="flex-grow-1">
-                                        <input type="file" name="media_workshop_bg_file" class="form-control form-control-sm mb-1" accept="image/*" onchange="previewImg(this, 'workshop_bg_preview')">
-                                        <input type="hidden" name="media_workshop_bg" value="{{ $mediaAssets['workshop_main_bg'] }}">
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+                @include('admin.partials.workshop-packages-editor')
 
                 <!-- Visi, Misi & HAKI -->
                 <div class="card-custom">
@@ -2112,20 +2046,23 @@
     <!-- Bootstrap JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
+    <script src="{{ asset('js/admin-batik-information.js') }}" defer></script>
+
     <!-- JS TAB SWITCHER LOGIC -->
     <script>
         const titles = {
             'overview': { title: 'Ringkasan Overview', subtitle: 'Panel kontrol dan pengelolaan konten Rumah Batik Bintan' },
             'sec-hero': { title: 'Hero & Banner Utama', subtitle: 'Atur headline, slogan, tombol aksi & foto slideshow banner' },
             'sec-about': { title: 'Tentang Kami (Profil)', subtitle: 'Atur sejarah perintisan, pendiri sanggar & foto profil' },
+            'sec-batik-information': { title: 'Halaman Tentang Batik', subtitle: 'Atur cerita, foto motif cap & proses pembuatan batik' },
             'sec-batik-manes': { title: 'Motif Batik Manes', subtitle: 'Atur nama motif, foto kain batik & makna filosofi budaya' },
             'sec-products': { title: 'Katalog Produk Batik', subtitle: 'Kelola judul seksi, harga, rating & foto katalog produk' },
-            'sec-workshop': { title: 'Workshop & Nilai Sanggar', subtitle: 'Atur kelas membatik 2 jam, kemitraan, visi, misi & HAKI' },
+            'sec-workshop': { title: 'Workshop & Nilai Sanggar', subtitle: 'Atur tiga paket workshop, kemitraan, visi, misi & HAKI' },
             'sec-events': { title: 'Event & Kegiatan', subtitle: 'Kelola dokumentasi pameran dan agenda eduwisata' },
             'sec-gallery': { title: 'Galeri Foto', subtitle: 'Unggah dan kelola foto karya serta suasana sanggar' },
             'sec-faqs': { title: 'Tanya Jawab (FAQ)', subtitle: 'Kelola pertanyaan dan jawaban yang sering diajukan pengunjung' },
             'sec-contact': { title: 'Kontak & Lokasi', subtitle: 'Atur nomor WhatsApp, email, media sosial & Google Maps' },
-            'reservations-table': { title: 'Reservasi Workshop', subtitle: 'Daftar pendaftar kelas membatik 2 jam dari website' },
+            'reservations-table': { title: 'Reservasi Workshop', subtitle: 'Daftar permintaan reservasi paket workshop dari website' },
             'messages-table': { title: 'Kotak Pesan Masuk', subtitle: 'Pesan dan pertanyaan yang dikirim pengunjung website' },
             'security-settings': { title: 'Keamanan Akun Admin', subtitle: 'Perbarui email resmi login dan kata sandi admin' }
         };

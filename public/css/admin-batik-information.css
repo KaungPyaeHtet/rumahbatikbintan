@@ -1,0 +1,47 @@
+[data-batik-editor] [hidden] { display: none !important; }
+.batik-editor-tabs { display: flex; flex-wrap: wrap; gap: 4px; border-bottom: 1px solid #e2e8f0; margin-bottom: 20px; }
+.batik-editor-tabs button { border: 0; border-bottom: 3px solid transparent; background: transparent; color: #64748b; font: inherit; font-size: 13px; font-weight: 600; padding: 12px 16px; cursor: pointer; }
+.batik-editor-tabs button[aria-selected="true"] { color: #92400e; border-bottom-color: #d97706; }
+.batik-editor-tabs button:hover { background: #fffbeb; }
+.batik-editor-tabs button:focus-visible, .batik-editor-link:focus-visible, [data-batik-editor] summary:focus-visible { outline: 2px solid #d97706; outline-offset: 3px; }
+.batik-shared-designs { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 28px; padding: 0 0 18px; border-bottom: 1px solid #e2e8f0; font-size: 12px; }
+.batik-shared-designs p { margin: 4px 0 0; color: #64748b; }
+.batik-editor-link { border: 0; padding: 0; background: transparent; color: #92400e; font: inherit; font-weight: 600; text-align: left; cursor: pointer; }
+.batik-editor-heading { margin-bottom: 22px; }
+.batik-editor-heading h6, .batik-stage-editor > h6 { font-size: 15px; font-weight: 700; margin-bottom: 6px; }
+.batik-editor-heading p { font-size: 12px; color: #64748b; margin: 0; }
+.batik-editor-save { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; padding-top: 20px; margin-top: 24px; border-top: 1px solid #e2e8f0; }
+.batik-editor-save a { font-size: 12px; color: #92400e; }
+.batik-motif-row { border-bottom: 1px solid #e2e8f0; }
+.batik-motif-row > summary { display: flex; align-items: center; gap: 14px; padding: 14px 0; font-size: 13px; font-weight: 600; cursor: pointer; list-style: none; }
+.batik-motif-row > summary::-webkit-details-marker { display: none; }
+.batik-motif-row > summary::after { content: '+'; font-size: 22px; font-weight: 400; color: #64748b; }
+.batik-motif-row[open] > summary::after { content: '−'; }
+.batik-motif-row > summary img { width: 48px; height: 48px; flex-shrink: 0; object-fit: contain; background: #faf8f5; border-radius: 6px; }
+.batik-motif-edit { margin-left: auto; flex-shrink: 0; font-size: 11px; font-weight: 400; color: #64748b; }
+.batik-editor-overview { display: grid; grid-template-columns: minmax(0, 1fr) minmax(200px, 280px); align-items: start; gap: 28px; }
+.batik-editor-overview > *, .batik-editor-fields > * { min-width: 0; }
+.batik-motif-row > .batik-editor-overview { padding: 10px 0 22px; }
+.batik-editor-photo .visual-preview-frame { height: 160px; background: #f7f3ee; }
+.batik-editor-photo .visual-preview-frame img { object-fit: contain; }
+.batik-editor-photo summary { font-size: 12px; cursor: pointer; }
+.batik-editor-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.batik-workshop-intro { padding-bottom: 20px; margin-bottom: 24px; border-bottom: 1px solid #e2e8f0; }
+.batik-workshop-intro > summary, .batik-editor-support > summary { font-size: 13px; font-weight: 600; cursor: pointer; }
+.batik-stage-picker { max-width: 560px; margin-bottom: 28px; }
+.batik-stage-picker select { width: 100%; max-width: 100%; font-size: 13px; }
+.batik-stage-editor > h6 { margin-bottom: 24px; line-height: 1.6; }
+.batik-editor-group { min-width: 0; border: 0; padding: 0 0 24px; margin: 0 0 24px; border-bottom: 1px solid #e2e8f0; }
+.batik-editor-group legend { float: none; width: auto; font-size: 13px; font-weight: 700; margin-bottom: 16px; }
+@media (max-width: 1199.98px) {
+    .batik-editor-overview { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+    .batik-editor-photo { max-width: 380px; }
+}
+@media (max-width: 575.98px) {
+    .batik-editor-tabs button { flex: 1 1 auto; padding: 10px 8px; font-size: 12px; }
+    .batik-editor-fields { grid-template-columns: minmax(0, 1fr); }
+    .batik-motif-edit { display: none; }
+    .batik-motif-row > summary::after { margin-left: auto; }
+    .batik-editor-photo { max-width: 100%; }
+    .batik-editor-save .btn-primary-action { width: 100%; justify-content: center; }
+}

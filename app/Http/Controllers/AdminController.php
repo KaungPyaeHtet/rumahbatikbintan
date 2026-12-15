@@ -12,6 +12,8 @@ use App\Models\SiteContent;
 use App\Models\BatikExperience;
 
 use App\Models\Gallery;
+use App\Support\BatikGuide;
+use App\Support\WorkshopContent;
 
 class AdminController extends Controller
 {
@@ -239,58 +241,14 @@ class AdminController extends Controller
             'hero_slide_5' => '/assets/workshop_event.png',
         ];
 
-        $defaultMotifs = [
-            [
-                'id' => 1,
-                'slug' => 'daun-sireh-tampuk-manggis',
-                'name' => 'Daun Sireh & Tampuk Manggis',
-                'image' => '/assets/batik_manes_daun_sireh.jpg',
-                'philosophy' => 'Dalam adat Melayu Bintan, <strong>Daun Sirih</strong> melambangkan pemuliaan tertinggi saat bersilaturahmi serta kerendahan hati: semakin tinggi sulurnya memanjat pepohonan, semakin ia menunduk meneduhkan sekitarnya. Dipadukan dengan <strong>Tampuk Manggis</strong> yang jumlah kelopak luarnya selalu sama persis dengan jumlah ulas di dalamnya, motif ini menegaskan falsafah kejujuran nurani: keselarasan antara apa yang tersirat di luar dengan apa yang ada di dalam hati.'
-            ],
-            [
-                'id' => 2,
-                'slug' => 'gelombang-bahari-lancang-kuning',
-                'name' => 'Gelombang Selat Bintan & Lancang Kuning',
-                'image' => '/assets/batik_manes_gelombang_bahari.jpg',
-                'philosophy' => 'Terinspirasi dari letak geografis Bintan di jalur maritim perairan Nusantara. <strong>Gelombang laut</strong> yang beriak dinamis dipadukan dengan perahu <strong>Lancang Kuning</strong> melambangkan ketangguhan jiwa bahari, keteguhan hati dalam menghadapi dinamika kehidupan, serta komitmen menjaga marwah tanah kelahiran.'
-            ],
-            [
-                'id' => 3,
-                'slug' => 'bunga-gonggong-ekosistem-pesisir',
-                'name' => 'Bunga Gonggong & Ekosistem Pesisir',
-                'image' => '/assets/batik_manes_bunga_gonggong.jpg',
-                'philosophy' => '<strong>Siput Gonggong</strong> (<em>Strombus canarium</em>) adalah fauna laut endemik khas Kabupaten Bintan. Motif ini merefleksikan identitas geografis daerah dan kearifan menjaga kelestarian ekosistem laut pesisir sebagai sumber kehidupan yang harus dirawat secara berkelanjutan.'
-            ],
-            [
-                'id' => 4,
-                'slug' => 'pucuk-rebung-berakar-emas',
-                'name' => 'Pucuk Rebung Berakar Emas',
-                'image' => '/assets/batik_manes_pucuk_rebung.jpg',
-                'philosophy' => '<strong>Pucuk Rebung</strong> merupakan ornamen klasik Melayu yang melambangkan proses bertumbuh dan harapan masa depan. Menggambarkan generasi penerus yang senantiasa bertumbuh inovatif menggapai cita-cita tinggi, namun tetap berakar kuat pada nilai-nilai adat dan moral leluhur.'
-            ],
-            [
-                'id' => 5,
-                'slug' => 'bunga-cengkeh-jalur-rempah',
-                'name' => 'Bunga Cengkeh & Jalur Rempah Nusantara',
-                'image' => '/assets/batik_manes_rempah_nusantara.jpg',
-                'philosophy' => 'Merekam jejak historis Kepulauan Riau dan Bintan sebagai bandar persinggahan perdagangan rempah dunia. <strong>Bunga Cengkeh</strong> melambangkan kehangatan silaturahmi, persaudaraan, dan keterbukaan dalam berniaga serta merajut kebudayaan.'
-            ],
-        ];
-
         $dbContents = SiteContent::pluck('value', 'key')->toArray();
-        $content = array_merge($defaultContent, $dbContents);
+        $content = array_merge($defaultContent, BatikGuide::defaults(), WorkshopContent::defaults(), $dbContents);
+        $workshopPackages = WorkshopContent::packages($content);
+        $dyePlants = WorkshopContent::plants($content);
+        $guideMotifs = BatikGuide::motifs($content);
+        $guideSteps = BatikGuide::steps($content);
 
-        $motifs = [];
-        foreach ($defaultMotifs as $m) {
-            $id = $m['id'];
-            $motifs[] = [
-                'id' => $id,
-                'slug' => $m['slug'],
-                'name' => $content["motif_{$id}_name"] ?? $m['name'],
-                'image' => $content["motif_{$id}_image"] ?? $m['image'],
-                'philosophy' => $content["motif_{$id}_philosophy"] ?? $m['philosophy'],
-            ];
-        }
+        $motifs = BatikGuide::designs($content);
 
         $mediaAssets = [
             'site_logo' => $content['media_site_logo'] ?? '/assets/logo_rbb_cropped.png',
@@ -336,7 +294,7 @@ class AdminController extends Controller
             'db_status' => 'Terhubung Database (' . strtoupper($dbConnection) . ')',
         ];
 
-        return view('admin.dashboard', compact('content', 'motifs', 'mediaAssets', 'faqs', 'events', 'products', 'reservations', 'messages', 'batikExperiences', 'galleries', 'stats'));
+        return view('admin.dashboard', compact('content', 'motifs', 'mediaAssets', 'faqs', 'events', 'products', 'reservations', 'messages', 'batikExperiences', 'galleries', 'stats', 'guideMotifs', 'guideSteps', 'workshopPackages', 'dyePlants'));
     }
 
     public function updateContent(Request $request)
@@ -345,13 +303,22 @@ class AdminController extends Controller
             return redirect()->route('admin.login')->with('error', 'Akses ditolak! Silakan login terlebih dahulu.');
         }
 
+        $guideRules = array_merge(BatikGuide::validationRules(), WorkshopContent::validationRules());
+        $request->validate($guideRules);
+
+        $editorTab = $request->input('_batik_editor_tab');
+        $editorTab = in_array($editorTab, ['introduction', 'motifs', 'workshop', 'dyes'], true) ? $editorTab : null;
+        $editorStage = $request->input('_batik_editor_stage');
+        $editorStage = in_array($editorStage, array_map('strval', array_keys(config('batik-guide.steps'))), true) ? $editorStage : null;
+        $restoreWorkshop = $request->input('_workshop_editor') === '1';
+
         try {
             $uploadedKeys = [];
 
             // 1. Process all file uploads first
             foreach ($request->allFiles() as $key => $file) {
                 if ($file && $file->isValid()) {
-                    $ext = strtolower($file->getClientOriginalExtension());
+                    $ext = strtolower(isset($guideRules[$key]) ? $file->extension() : $file->getClientOriginalExtension());
                     if (empty($ext)) {
                         $ext = 'jpg';
                     }
@@ -385,7 +352,7 @@ class AdminController extends Controller
             }
 
             // 2. Process all non-file fields (ignoring _file and fields already updated by uploaded files)
-            $fields = $request->except(['_token']);
+            $fields = $request->except(['_token', '_batik_editor_tab', '_batik_editor_stage', '_workshop_editor']);
             foreach ($fields as $key => $value) {
                 if (str_ends_with($key, '_file')) {
                     continue;
@@ -409,10 +376,12 @@ class AdminController extends Controller
                 }
             }
 
-            return back()->with('success', 'Konten website & foto berhasil diperbarui dan langsung tampil di halaman utama!');
+            return back()->with('success', $editorTab ? 'Perubahan halaman Tentang Batik berhasil disimpan.' : 'Konten website & foto berhasil diperbarui dan langsung tampil di halaman utama!')
+                ->with('batik_editor_tab', $editorTab)->with('batik_editor_stage', $editorStage)->with('workshop_editor', $restoreWorkshop);
         } catch (\Exception $e) {
             \Illuminate\Support\Facades\Log::error('Error updateContent: ' . $e->getMessage());
-            return back()->with('error', 'Gagal memperbarui konten: ' . $e->getMessage());
+            return back()->with('error', 'Gagal memperbarui konten: ' . $e->getMessage())
+                ->with('batik_editor_tab', $editorTab)->with('batik_editor_stage', $editorStage)->with('workshop_editor', $restoreWorkshop);
         }
     }
 
