@@ -140,6 +140,7 @@ img { max-width: 100%; height: auto; }
    TOPBAR HEADER — CLEAN & PROFESSIONAL
    ========================================= */
 .topbar-header {
+    grid-row: 1;
     background: #111418;
     color: #94a3b8;
     font-size: 12px;
@@ -239,6 +240,8 @@ img { max-width: 100%; height: auto; }
    MAIN NAVBAR — CLEAN & PROFESSIONAL
    ========================================= */
 .main-navbar {
+    /* Stay in the reserved navbar row when the mobile topbar is hidden. */
+    grid-row: 2;
     height: var(--navbar-height);
     align-self: start;
     pointer-events: auto;
