@@ -1,0 +1,54 @@
+.workshop-section { background: #f7f3ee; }
+.workshop-section-heading { max-width: 760px; margin: 0 auto 32px; text-align: center; }
+.workshop-section-heading h2 { font-size: clamp(26px, 3vw, 36px); font-weight: 700; margin-bottom: 16px; }
+.workshop-section-heading .batik-guide-eyebrow { color: #805628; font-size: 11px; font-weight: 600; letter-spacing: 1.6px; text-transform: uppercase; }
+.workshop-section-heading > p:not(.batik-guide-eyebrow), .workshop-booking-note { font-size: 14px; line-height: 1.8; color: #68645c; }
+.workshop-natural-note { color: #326049 !important; font-size: 13px; font-weight: 600; margin: 16px 0 0; }
+.workshop-package-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.workshop-package { min-width: 0; display: flex; flex-direction: column; background: #fff; border: 1px solid #e6dfd5; border-radius: 12px; overflow: hidden; }
+.workshop-package-copy { padding: 24px; flex: 1; display: flex; flex-direction: column; }
+.workshop-package-audience { font-size: 11px; line-height: 1.7; color: #777065; margin-bottom: 8px; }
+.workshop-package h3 { font-size: 22px; line-height: 1.4; font-weight: 700; margin: 0 0 20px; }
+.workshop-facts { margin: 0 0 18px; padding: 14px 0; border-top: 1px solid #eee7dd; border-bottom: 1px solid #eee7dd; font-size: 12px; line-height: 1.7; }
+.workshop-facts > div { display: grid; grid-template-columns: 58px minmax(0, 1fr); gap: 12px; margin-bottom: 6px; }
+.workshop-facts > div:last-child { margin-bottom: 0; }
+.workshop-facts dt { color: #777065; font-weight: 500; }
+.workshop-facts dd { margin: 0; color: #302d27; overflow-wrap: anywhere; }
+.workshop-package-description { font-size: 13px; line-height: 1.9; color: #68645c; margin-bottom: 24px; }
+.workshop-reserve { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 11px 16px; border: 1px solid #76522a; border-radius: 6px; background: #76522a; color: #fff; font: inherit; font-size: 12px; font-weight: 600; line-height: 1.6; }
+.workshop-reserve { width: 100%; margin-top: auto; text-decoration: none; }
+.workshop-reserve, .workshop-submit { min-height: 44px; background: var(--accent, #d97706); border-color: var(--accent, #d97706); color: #fff; }
+.workshop-reserve:hover, .workshop-submit:hover, .workshop-submit:active, .workshop-submit:focus-visible { background: #b45309; border-color: #b45309; color: #fff; }
+.workshop-submit:disabled { background: var(--accent, #d97706); border-color: var(--accent, #d97706); }
+.workshop-details-link { color: #9a4f08; text-underline-offset: 3px; }
+.workshop-details-link:hover { color: #773c05; }
+.workshop-booking-note { margin: 20px 0 8px; }
+.workshop-text-link { color: #805628; text-decoration: underline; text-underline-offset: 4px; font-size: 13px; font-weight: 600; }
+.natural-dyes-section { background: #f5f7f1; }
+.dye-plants { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; list-style: none; padding: 0; margin: 0; }
+.dye-plant { min-width: 0; padding: 18px 0; border-top: 2px solid #c4cfb7; }
+.dye-plant h3 { font-size: 19px; font-weight: 600; line-height: 1.5; margin: 0 0 8px; }
+.dye-plant img { display: block; width: 100%; height: auto; border-radius: 8px; margin-bottom: 18px; }
+.dye-plant-part { font-size: 14px; line-height: 1.8; font-weight: 500; color: #39452f; margin: 0; }
+.dye-plant-description, .dye-learning-notes p { font-size: 13px; line-height: 1.9; color: #5c6356; margin: 10px 0 0; }
+.dye-learning-notes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; margin-top: 16px; padding-top: 24px; border-top: 1px solid #dce2d4; }
+.dye-learning-notes > div { min-width: 0; }
+.dye-learning-notes h3 { font-size: 15px; line-height: 1.6; font-weight: 600; margin: 0; }
+.dye-plant, .dye-learning-notes { overflow-wrap: anywhere; }
+.dye-next-links { display: flex; flex-wrap: wrap; gap: 18px 28px; margin-top: 20px; }
+.workshop-booking-feedback { font-size: 13px; line-height: 1.8; margin-top: 16px; }
+.workshop-booking-feedback[role="alert"] { color: #a13c2e; }
+html.workshop-booking-open { overflow: hidden !important; overscroll-behavior: none; }
+html.workshop-booking-open body { position: fixed !important; top: var(--workshop-scroll-y, 0px); left: 0; right: 0; overflow: hidden !important; }
+#workshopBookingModal, #workshopBookingModal .modal-body { overscroll-behavior-y: contain; }
+#workshopBookingModal [hidden] { display: none !important; }
+.guided-dye-note { margin-top: 24px; max-width: 72ch; font-size: 13px; line-height: 1.9; color: #5c6356; }
+.workshop-reserve:focus-visible, .workshop-submit:focus-visible { outline: 3px solid #b97723; outline-offset: 4px; }
+@media (max-width: 991.98px) {
+    .workshop-package-grid { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+    .dye-plants { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+    .dye-learning-notes { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+}
+@media (max-width: 575.98px) {
+    .workshop-package-copy { padding: 20px; }
+}

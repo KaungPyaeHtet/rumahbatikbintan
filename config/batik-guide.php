@@ -152,8 +152,8 @@ return [
             'title' => 'Pengeringan',
             'description' => 'Kain dibersihkan dan dikeringkan. Batik pun siap digunakan atau dipajang sebagai hasil karya.',
             'checkpoint' => 'Kain sudah dibersihkan dan dikeringkan sebelum digunakan atau dipajang.',
-            'image' => '',
-            'image_alt' => '',
+            'image' => '/assets/batik-guide/process-drying.jpeg',
+            'image_alt' => 'Tiga kain batik berwarna cerah digantung pada tali untuk dikeringkan di sanggar.',
         ],
     ],
 ];

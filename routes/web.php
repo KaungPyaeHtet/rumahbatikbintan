@@ -15,7 +15,28 @@ use App\Models\Reservation;
 use App\Models\SiteContent;
 use App\Models\BatikExperience;
 use App\Models\Gallery;
+use App\Http\Controllers\BatikInformationController;
+use App\Support\BatikGuide;
+use App\Support\WorkshopContent;
 use Illuminate\Http\Request;
+
+Route::get('/learn-batik', BatikInformationController::class)->name('public.batik-information');
+
+Route::get('/design-batik', function () {
+    $motifs = [];
+    foreach (config('batik-guide.motifs') as $id => $motif) {
+        $motifs[$id] = ['title' => $motif['title'], 'image' => '/assets/batik-canvas/motif-'.$id.'.svg'];
+    }
+    $content = SiteContent::pluck('value', 'key')->all();
+    $workshopPackages = WorkshopContent::packages($content);
+    $cleanWa = preg_replace('/[^0-9]/', '', $content['whatsapp_number'] ?? '6285179915856');
+    if (str_starts_with($cleanWa, '0')) {
+        $cleanWa = '62'.substr($cleanWa, 1);
+    }
+    $cleanWa = $cleanWa ?: '6285179915856';
+
+    return view('batik-design', compact('motifs', 'content', 'cleanWa', 'workshopPackages'));
+})->name('public.batik-design');
 
 Route::get('/', function (Request $request) {
     $products = Product::where('status', 'Tersedia')->orWhere('status', 'Pre-Order')->get();
@@ -34,7 +55,7 @@ Route::get('/', function (Request $request) {
             (object)[
                 'id' => 2,
                 'question' => 'Berapa lama durasi kegiatan workshop membatik?',
-                'answer' => 'Program workshop standar berlangsung sekitar 1,5 hingga 2 jam. Jadwal dirancang santai, nyaman, dan fleksibel baik untuk wisatawan perorangan, keluarga, maupun rombongan.'
+                'answer' => 'Durasi bergantung pada paket yang dipilih. Lihat durasi dan ukuran kain pada bagian Workshop, lalu konfirmasikan jadwal bersama tim saat reservasi.'
             ],
             (object)[
                 'id' => 3,
@@ -132,46 +153,9 @@ Route::get('/', function (Request $request) {
         'hero_slide_5' => '/assets/workshop_event.png',
     ];
 
-    $defaultMotifs = [
-        [
-            'id' => 1,
-            'slug' => 'daun-sireh-tampuk-manggis',
-            'name' => 'Daun Sireh & Tampuk Manggis',
-            'image' => '/assets/batik_manes_daun_sireh.jpg',
-            'philosophy' => 'Dalam adat Melayu Bintan, <strong>Daun Sirih</strong> melambangkan pemuliaan tertinggi saat bersilaturahmi serta kerendahan hati: semakin tinggi sulurnya memanjat pepohonan, semakin ia menunduk meneduhkan sekitarnya. Dipadukan dengan <strong>Tampuk Manggis</strong> yang jumlah kelopak luarnya selalu sama persis dengan jumlah ulas di dalamnya, motif ini menegaskan falsafah kejujuran nurani: keselarasan antara apa yang tersirat di luar dengan apa yang ada di dalam hati.'
-        ],
-        [
-            'id' => 2,
-            'slug' => 'gelombang-bahari-lancang-kuning',
-            'name' => 'Gelombang Selat Bintan & Lancang Kuning',
-            'image' => '/assets/batik_manes_gelombang_bahari.jpg',
-            'philosophy' => 'Terinspirasi dari letak geografis Bintan di jalur maritim perairan Nusantara. <strong>Gelombang laut</strong> yang beriak dinamis dipadukan dengan perahu <strong>Lancang Kuning</strong> melambangkan ketangguhan jiwa bahari, keteguhan hati dalam menghadapi dinamika kehidupan, serta komitmen menjaga marwah tanah kelahiran.'
-        ],
-        [
-            'id' => 3,
-            'slug' => 'bunga-gonggong-ekosistem-pesisir',
-            'name' => 'Bunga Gonggong & Ekosistem Pesisir',
-            'image' => '/assets/batik_manes_bunga_gonggong.jpg',
-            'philosophy' => '<strong>Siput Gonggong</strong> (<em>Strombus canarium</em>) adalah fauna laut endemik khas Kabupaten Bintan. Motif ini merefleksikan identitas geografis daerah dan kearifan menjaga kelestarian ekosistem laut pesisir sebagai sumber kehidupan yang harus dirawat secara berkelanjutan.'
-        ],
-        [
-            'id' => 4,
-            'slug' => 'pucuk-rebung-berakar-emas',
-            'name' => 'Pucuk Rebung Berakar Emas',
-            'image' => '/assets/batik_manes_pucuk_rebung.jpg',
-            'philosophy' => '<strong>Pucuk Rebung</strong> merupakan ornamen klasik Melayu yang melambangkan proses bertumbuh dan harapan masa depan. Menggambarkan generasi penerus yang senantiasa bertumbuh inovatif menggapai cita-cita tinggi, namun tetap berakar kuat pada nilai-nilai adat dan moral leluhur.'
-        ],
-        [
-            'id' => 5,
-            'slug' => 'bunga-cengkeh-jalur-rempah',
-            'name' => 'Bunga Cengkeh & Jalur Rempah Nusantara',
-            'image' => '/assets/batik_manes_rempah_nusantara.jpg',
-            'philosophy' => 'Merekam jejak historis Kepulauan Riau dan Bintan sebagai bandar persinggahan perdagangan rempah dunia. <strong>Bunga Cengkeh</strong> melambangkan kehangatan silaturahmi, persaudaraan, dan keterbukaan dalam berniaga serta merajut kebudayaan.'
-        ],
-    ];
-
     $dbContents = SiteContent::pluck('value', 'key')->toArray();
-    $content = array_merge($defaultContent, $dbContents);
+    $content = array_merge($defaultContent, WorkshopContent::defaults(), $dbContents);
+    $workshopPackages = WorkshopContent::packages($content);
 
     // Sinkronisasi satu kali jika database masih menyimpan alamat email lama
     if (in_array(strtolower(trim((string) ($content['contact_email'] ?? ''))), ['officialrumahbatik@gmail.com', 'rumahbatikbintan.official@gmail.com'], true)) {
@@ -179,17 +163,7 @@ Route::get('/', function (Request $request) {
         $content['contact_email'] = 'rumahbatikbintan@gmail.com';
     }
 
-    $motifs = [];
-    foreach ($defaultMotifs as $m) {
-        $id = $m['id'];
-        $motifs[] = [
-            'id' => $id,
-            'slug' => $m['slug'],
-            'name' => $content["motif_{$id}_name"] ?? $m['name'],
-            'image' => $content["motif_{$id}_image"] ?? $m['image'],
-            'philosophy' => $content["motif_{$id}_philosophy"] ?? $m['philosophy'],
-        ];
-    }
+    $motifs = BatikGuide::designs($content);
 
     $batikExperiences = BatikExperience::where('status', 'Aktif')->get();
     $galleries = Gallery::latest()->get();
@@ -302,7 +276,7 @@ Route::get('/', function (Request $request) {
     }
 
     return response()
-        ->view('welcome', compact('products', 'events', 'faqs', 'content', 'batikExperiences', 'galleries', 'motifs', 'visitorStats'))
+        ->view('welcome', compact('products', 'events', 'faqs', 'content', 'batikExperiences', 'galleries', 'motifs', 'visitorStats', 'workshopPackages'))
         ->header('Cache-Control', 'no-cache, private, must-revalidate')
         ->header('Vary', 'Cookie');
 });
@@ -350,13 +324,17 @@ Route::post('/api/message', function (Request $request) {
 })->name('public.message.store');
 
 Route::post('/api/reservation', function (Request $request) {
+    $packageId = $request->input('package');
+    $definitions = config('batik-workshops.packages');
+    $limit = is_string($packageId) && isset($definitions[$packageId]) ? ($definitions[$packageId]['max_participants'] ?? 1000) : 1000;
     $validator = \Illuminate\Support\Facades\Validator::make($request->all(), [
         'name' => ['required', 'string', 'min:3', 'max:100', 'regex:/^[\p{L}\p{N}\s\.\,\'\-\(\)\/]+$/u'],
         'phone' => ['required', 'string', 'min:8', 'max:20', 'regex:/^[0-9\+\-\s\(\)]+$/'],
         'email' => ['nullable', 'email:rfc', 'max:255'],
-        'date' => ['required', 'date', 'after_or_equal:today'],
-        'participants' => ['required', 'integer', 'min:1', 'max:1000'],
-        'package' => ['required', 'string', 'max:255'],
+        'date' => ['required', 'date', 'after_or_equal:'.now('Asia/Jakarta')->toDateString()],
+        'participants' => ['required', 'integer', 'min:1', 'max:'.$limit],
+        'package' => ['required', 'string', \Illuminate\Validation\Rule::in(array_keys($definitions))],
+        'fabric_option' => ['nullable', 'required_if:package,group', 'string', \Illuminate\Validation\Rule::in(array_keys(WorkshopContent::fabricOptions()))],
     ], [
         'name.required' => 'Nama lengkap wajib diisi.',
         'name.min' => 'Nama lengkap minimal 3 karakter.',
@@ -371,7 +349,11 @@ Route::post('/api/reservation', function (Request $request) {
         'participants.required' => 'Jumlah peserta wajib diisi.',
         'participants.integer' => 'Jumlah peserta harus berupa angka bulat.',
         'participants.min' => 'Jumlah peserta minimal 1 orang.',
+        'participants.max' => 'Paket yang dipilih menerima maksimal :max peserta.',
         'package.required' => 'Paket workshop wajib dipilih.',
+        'package.in' => 'Silakan pilih salah satu paket workshop yang tersedia.',
+        'fabric_option.required_if' => 'Pilih format kain untuk workshop rombongan.',
+        'fabric_option.in' => 'Format kain tidak valid.',
     ]);
 
     if ($validator->fails()) {
@@ -383,6 +365,9 @@ Route::post('/api/reservation', function (Request $request) {
     }
 
     $validated = $validator->validated();
+    $packages = WorkshopContent::packages(SiteContent::pluck('value', 'key')->all());
+    $packageLabel = $packages[$validated['package']]['name'];
+    if ($validated['package'] === 'group') $packageLabel .= ' — '.WorkshopContent::fabricOptions()[$validated['fabric_option']];
 
     $res = Reservation::create([
         'code' => 'RES-' . date('Ymd') . '-' . strtoupper(substr(uniqid(), -5)),
@@ -391,7 +376,7 @@ Route::post('/api/reservation', function (Request $request) {
         'email' => !empty($validated['email']) ? trim($validated['email']) : null,
         'date' => $validated['date'],
         'participants' => (string) $validated['participants'],
-        'package' => $validated['package'],
+        'package' => $packageLabel,
         'status' => 'Menunggu',
     ]);
 
@@ -554,7 +539,7 @@ Route::get('/sync-content-umkm', function (Request $request) {
             ],
             [
                 'question' => 'Berapa lama durasi kegiatan workshop membatik?',
-                'answer' => 'Program workshop standar berlangsung sekitar 1,5 hingga 2 jam. Jadwal dirancang santai, nyaman, dan fleksibel baik untuk wisatawan perorangan, keluarga, maupun rombongan.'
+                'answer' => 'Durasi bergantung pada paket yang dipilih. Lihat durasi dan ukuran kain pada bagian Workshop, lalu konfirmasikan jadwal bersama tim saat reservasi.'
             ],
             [
                 'question' => 'Apakah pemula atau anak-anak bisa mengikuti workshop?',
