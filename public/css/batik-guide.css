@@ -96,16 +96,6 @@
 .guided-step-name { min-width: 0; }
 .guided-done-label { display: block; margin-top: 3px; color: #526d47; font-size: 9px; font-weight: 500; }
 .guided-mobile-outline { display: none; }
-.guide-stage-trigger { text-align: left; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16' fill='none' stroke='%2366513a' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E"); background-position: right 12px center; background-repeat: no-repeat; background-size: 16px; }
-.guide-stage-trigger > span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.guide-stage-menu { position: fixed; z-index: 1060; box-sizing: border-box; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; padding: 5px; border: 1px solid #e2d6c5; border-radius: 7px; background: #fff; color: #66513a; box-shadow: 0 8px 24px #42312026; font: 12px/1.5 'Montserrat', sans-serif; }
-.guide-stage-menu[hidden] { display: none; }
-.guide-stage-menu:focus-visible { outline: 2px solid #b45309; outline-offset: 2px; }
-.batik-information-page .guide-stage-trigger.is-pointer-focus:focus, .guide-stage-menu.is-pointer-focus:focus { outline: none; }
-.guide-stage-option { display: flex; align-items: center; min-height: 44px; padding: 8px 10px; border-radius: 4px; overflow-wrap: anywhere; cursor: pointer; }
-.guide-stage-option[aria-selected="true"] { color: #85430f; font-weight: 700; }
-.guide-stage-option.is-active { background: #fff1e2; }
-@media (hover: hover) { .guide-stage-option:hover { background: #fff1e2; } }
 .guided-sidebar-footer { display: grid; gap: 14px; border-top: 1px solid #eae4da; margin: 18px 6px 0; padding-top: 16px; }
 #guideStorageStatus { color: #746a5c; font-size: 10px; line-height: 1.7; }
 .batik-process-list { display: grid; gap: 40px; list-style: none; padding: 0; margin: 0; }
@@ -201,7 +191,7 @@
     .guided-desktop-outline { display: none; }
     .guided-mobile-outline { display: grid; min-width: 0; gap: 7px; }
     .guided-mobile-outline label { font-size: 10px; font-weight: 600; color: #81705b; }
-    .guided-mobile-outline select, .guided-mobile-outline .guide-stage-trigger { width: 100%; min-width: 0; max-width: 100%; min-height: 46px; padding: 10px 34px 10px 12px; border: 1px solid #e2d6c5; border-radius: 7px; background-color: #fff; color: #66513a; font: inherit; font-size: 12px; text-overflow: ellipsis; cursor: pointer; }
+    .guided-mobile-outline select { -webkit-appearance: none; appearance: none; width: 100%; min-width: 0; max-width: 100%; min-height: 46px; padding: 10px 34px 10px 12px; border: 1px solid #e2d6c5; border-radius: 7px; background-color: #fff; color: #66513a; font: inherit; font-size: 13px; text-overflow: ellipsis; cursor: pointer; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16' fill='none' stroke='%2366513a' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E"); background-position: right 12px center; background-repeat: no-repeat; background-size: 16px; }
     .guided-sidebar-footer { gap: 12px; margin: 16px 0 0; padding-top: 12px; }
 
 }

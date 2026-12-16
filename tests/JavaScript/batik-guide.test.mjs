@@ -89,6 +89,25 @@ test('saved progress is validated, resumed, and overridden by a specific linked 
     assert.equal(invalid.steps[0].hidden, false);
 });
 
+test('the native stage selector navigates every stage and stays synchronized with previous and next', () => {
+    const { elements: el, steps, location, values } = setup({ search: '?guide=1' });
+    const select = el.get('guideJump');
+    for (let id = 1; id <= steps.length; id++) {
+        select.value = String(id);
+        select.fire('change');
+        assert.equal(select.hidden, false);
+        assert.equal(steps.filter((step) => !step.hidden).length, 1);
+        assert.equal(steps[id - 1].hidden, false);
+        assert.equal(new URL(location.href).hash, `#step-${id}`);
+        assert.equal(JSON.parse(values.get('rbb-batik-guide-v1')).current, id);
+    }
+    el.get('guidePrevious').fire('click');
+    assert.equal(select.value, '6');
+    el.get('guideNext').fire('click');
+    assert.equal(select.value, '7');
+    assert.equal(el.get('guideProgress').value, 0, 'changing stages does not mark them complete');
+});
+
 test('the top shortcut remains available in guided mode and returns to the current stage without resetting progress', () => {
     const saved = JSON.stringify({ version: 1, current: 4, completed: [1, 2] });
     const { elements: el, starts, steps, location } = setup({ saved, search: '?guide=1' });

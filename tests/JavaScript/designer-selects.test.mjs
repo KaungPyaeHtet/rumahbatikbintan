@@ -76,7 +76,7 @@ test('option menus align below their own field at mobile widths and remain insid
     assert.equal(ui.menu.hidden, true);
 });
 
-test('the guide picker uses its own styles and stays anchored while scrolling and synchronizing stages', () => {
+test('custom picker prefixes keep menus isolated while scrolling and synchronizing values', () => {
     const ui = setup({ idPrefix: 'guideStage', classPrefix: 'guide-stage' });
     assert.equal(ui.menu.id, 'guideStageOptions');
     assert.equal(ui.menu.className, 'guide-stage-menu');
@@ -95,7 +95,7 @@ test('the guide picker uses its own styles and stays anchored while scrolling an
     assert.equal(ui.brush.trigger.children[0].textContent, 'Besar');
     assert.equal(ui.menu.children[2].getAttribute('aria-selected'), 'true');
     ui.controller.close();
-    assert.equal(ui.menu.hidden, true, 'switching to the desktop stage list can close the mobile picker');
+    assert.equal(ui.menu.hidden, true, 'the caller can close an enhanced picker when its layout changes');
 });
 
 test('keyboard and pointer selection update native values and preserve the editor change event', () => {

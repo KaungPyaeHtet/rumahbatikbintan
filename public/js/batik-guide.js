@@ -42,14 +42,7 @@
     const buttons = [...document.querySelectorAll('[data-guide-step]')];
     const starts = [...document.querySelectorAll('[data-start-guide]')];
     const guideOnly = [...document.querySelectorAll('[data-guide-only]')];
-    let stagePicker;
-    const stageSelect = byId('guideJump');
-    if (stageSelect) {
-        import('./designer-selects.js').then(({ enhanceDesignerSelects }) => {
-            stagePicker = enhanceDesignerSelects([stageSelect], { idPrefix: 'guideStage', classPrefix: 'guide-stage' });
-            window.matchMedia('(min-width: 992px)').addEventListener('change', () => stagePicker.close());
-        }).catch(() => { /* Keep the native picker if the enhancement cannot load. */ });
-    }
+    // Keep the stage selector native so mobile browsers handle opening and focus.
     const storageKey = 'rbb-batik-guide-v1';
     let current = ids[0], completed = new Set(), guided = false;
 
@@ -90,7 +83,6 @@
         byId('batikProcessList').classList.toggle('is-guided', guided);
         byId('guideLayout')?.classList.toggle('is-guided-layout', guided);
         if (byId('guideJump')) byId('guideJump').value = String(current);
-        stagePicker?.sync();
 
         const index = ids.indexOf(current);
         byId('guidePosition').textContent = t("Tahap :current dari :total", { current: index + 1, total: ids.length });
