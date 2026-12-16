@@ -25,13 +25,27 @@ class ContentTranslationController extends Controller
             '_translation_group' => ['required', 'string', Rule::in(array_keys($groups))],
             'translations' => ['required', 'array'],
             'translations.*' => ['nullable', 'string', 'max:10000'],
+            'source_hashes' => ['required', 'array'],
+            'source_hashes.*' => ['required', 'string', 'size:64'],
+            'reviewed' => ['sometimes', 'array'],
+            'reviewed.*' => ['accepted'],
         ]);
         $sources = $groups[$data['_translation_group']];
         if (array_diff_key($data['translations'], $sources)) {
             throw ValidationException::withMessages(['translations' => 'Pilih hanya teks yang tersedia pada bagian ini.']);
         }
+        foreach ($data['translations'] as $key => $value) {
+            if (! hash_equals(hash('sha256', $sources[$key]), $data['source_hashes'][$key] ?? '')) {
+                throw ValidationException::withMessages([
+                    'translations.'.$key => 'Teks Indonesia berubah sejak formulir dibuka. Muat ulang halaman dan periksa kembali terjemahannya.',
+                ]);
+            }
+        }
 
-        DB::transaction(function () use ($data, $sources) {
+        $defaults = SiteLanguage::defaults();
+        $catalogue = app('translator')->getLoader()->load($data['_translation_locale'], '*', '*');
+        DB::transaction(function () use ($data, $sources, $defaults, $catalogue) {
+            $saved = SiteContent::pluck('value', 'key')->all();
             foreach ($data['translations'] as $key => $value) {
                 $storageKey = 'i18n:'.$data['_translation_locale'].':'.$key;
                 $hashKey = $storageKey.':source';
@@ -40,8 +54,15 @@ class ContentTranslationController extends Controller
 
                     continue;
                 }
-                // Preserve basic emphasis, never attributes, links, scripts or embedded content.
-                $value = preg_replace('~<(strong|em|br)\b[^>]*>~i', '<$1>', strip_tags($value, '<strong><em><br>'));
+                $value = $this->cleanTranslation($value);
+                $existing = $saved[$storageKey] ?? null;
+                $draft = SiteLanguage::translationDraft($key, $sources[$key], $data['_translation_locale'], $saved, $catalogue, $defaults);
+                $unchanged = $value === $this->cleanTranslation($draft['value'])
+                    || ($existing === null && $value === $this->cleanTranslation(SiteLanguage::text($sources[$key], $data['_translation_locale'])));
+                // Saving a whole section must not approve untouched outdated text or create fallback overrides.
+                if ($unchanged && ! ($data['reviewed'][$key] ?? false)) {
+                    continue;
+                }
                 SiteContent::updateOrCreate(['key' => $storageKey], ['value' => $value]);
                 SiteContent::updateOrCreate(['key' => $hashKey], ['value' => hash('sha256', $sources[$key])]);
             }
@@ -52,5 +73,11 @@ class ContentTranslationController extends Controller
             'translation_group' => $data['_translation_group'],
             'translations' => 1,
         ])->with('success', 'Terjemahan disimpan. Konten Bahasa Indonesia dan pengaturan bersama tetap terpisah.');
+    }
+
+    private function cleanTranslation(string $value): string
+    {
+        // Preserve basic emphasis, never attributes, links, scripts or embedded content.
+        return trim(preg_replace('~<(strong|em|br)\b[^>]*>~i', '<$1>', strip_tags($value, '<strong><em><br>')));
     }
 }

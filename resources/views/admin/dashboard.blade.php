@@ -660,6 +660,18 @@
             </div>
         </header>
 
+        @if($translationAlerts)
+        <div class="alert alert-warning rounded-2 mb-4" role="status" data-translation-alert>
+            <strong>Terjemahan perlu diperbarui</strong>
+            <p class="small mb-2">Ada teks yang belum diterjemahkan atau perlu diperiksa setelah perubahan Bahasa Indonesia. Konten Indonesia tetap dapat disimpan seperti biasa.</p>
+            <div class="d-flex flex-wrap gap-3">
+                @foreach($translationAlerts as $locale => $translationAlert)
+                <a class="alert-link small" href="{{ route('admin.dashboard', ['translations' => 1, 'translation_locale' => $locale, 'translation_group' => $translationAlert['group']]) }}">{{ $translationAlert['label'] }}: {{ $translationAlert['count'] }} teks — Periksa terjemahan</a>
+                @endforeach
+            </div>
+        </div>
+        @endif
+
         @include('admin.partials.site-translations-editor')
 
         <!-- FLASH NOTIFICATION -->
@@ -2074,6 +2086,14 @@
         };
 
         function switchTab(tabId) {
+            if (tabId !== 'sec-translations') {
+                const url = new URL(window.location.href);
+                ['translations', 'translation_locale', 'translation_group'].forEach(key => url.searchParams.delete(key));
+                if (url.href !== window.location.href) {
+                    window.history.replaceState(window.history.state, '', url.href);
+                }
+            }
+
             // Hide all tabs
             document.querySelectorAll('.dashboard-tab-content').forEach(tab => {
                 tab.classList.remove('active');

@@ -228,14 +228,16 @@ class AdminController extends Controller
         ];
 
         $translationSaved = SiteContent::pluck('value', 'key')->all();
+        $translationDefaults = \App\Support\SiteLanguage::defaults();
         $translationGroups = \App\Support\SiteLanguage::editorGroups(\App\Support\SiteLanguage::editorSources());
+        $translationAlerts = \App\Support\SiteLanguage::translationAlerts($translationGroups, $translationSaved);
         $translationLocale = request()->query('translation_locale', old('_translation_locale', 'en'));
         if (!is_string($translationLocale) || $translationLocale === 'id' || !array_key_exists($translationLocale, config('site-languages.supported'))) $translationLocale = 'en';
         $translationCatalogue = app('translator')->getLoader()->load($translationLocale, '*', '*');
         $translationGroup = request()->query('translation_group', old('_translation_group', array_key_first($translationGroups)));
         if (!is_string($translationGroup) || !isset($translationGroups[$translationGroup])) $translationGroup = array_key_first($translationGroups);
 
-        return view('admin.dashboard', compact('content', 'motifs', 'mediaAssets', 'faqs', 'events', 'products', 'reservations', 'messages', 'batikExperiences', 'galleries', 'stats', 'guideMotifs', 'guideSteps', 'workshopPackages', 'dyePlants', 'translationSaved', 'translationGroups', 'translationLocale', 'translationGroup', 'translationCatalogue'));
+        return view('admin.dashboard', compact('content', 'motifs', 'mediaAssets', 'faqs', 'events', 'products', 'reservations', 'messages', 'batikExperiences', 'galleries', 'stats', 'guideMotifs', 'guideSteps', 'workshopPackages', 'dyePlants', 'translationSaved', 'translationDefaults', 'translationGroups', 'translationLocale', 'translationGroup', 'translationCatalogue', 'translationAlerts'));
     }
 
     public function updateContent(Request $request)

@@ -86,6 +86,7 @@ class SiteLanguageTest extends TestCase
         $this->withSession(['is_admin_logged_in' => true])->post(route('admin.translations.update'), [
             '_translation_locale' => 'en', '_translation_group' => 'Beranda',
             'translations' => ['hero_title' => 'Create a Bintan Memory'],
+            'source_hashes' => $this->sourceHashes('hero_title'),
         ])->assertRedirect()->assertSessionHasNoErrors();
         $this->assertDatabaseHas('site_contents', ['key' => 'i18n:en:hero_title', 'value' => 'Create a Bintan Memory']);
         $this->assertDatabaseMissing('site_contents', ['key' => 'hero_title']);
@@ -142,12 +143,14 @@ class SiteLanguageTest extends TestCase
         $this->withSession(['is_admin_logged_in' => true])->post(route('admin.translations.update'), [
             '_translation_locale' => 'en', '_translation_group' => 'Beranda',
             'translations' => ['hero_title' => 'Old English title'],
+            'source_hashes' => $this->sourceHashes('hero_title'),
         ])->assertRedirect();
         SiteContent::updateOrCreate(['key' => 'hero_title'], ['value' => 'Judul Indonesia terbaru']);
         $this->get('/en')->assertOk()->assertSee('Judul Indonesia terbaru')->assertDontSee('Old English title');
-        $this->get('/admin?translations=1&translation_locale=en')->assertOk()->assertSee('Teks Indonesia telah berubah.');
+        $this->get('/admin?translations=1&translation_locale=en')->assertOk()->assertSee('Please review this translation and save before using it again.');
         $this->post(route('admin.translations.update'), [
             '_translation_locale' => 'en', '_translation_group' => 'Beranda', 'translations' => ['hero_title' => ''],
+            'source_hashes' => $this->sourceHashes('hero_title'),
         ])->assertRedirect();
         $this->assertDatabaseMissing('site_contents', ['key' => 'i18n:en:hero_title']);
     }
@@ -158,6 +161,7 @@ class SiteLanguageTest extends TestCase
         $this->withSession(['is_admin_logged_in' => true])->post(route('admin.translations.update'), [
             '_translation_locale' => 'en', '_translation_group' => 'Belajar Batik & motif',
             'translations' => ['motif_1_name' => 'An English design title', 'motif_1_philosophy' => 'A shared English design story.'],
+            'source_hashes' => $this->sourceHashes('motif_1_name', 'motif_1_philosophy'),
         ])->assertRedirect()->assertSessionHasNoErrors();
         foreach (['/en', '/en/learn-batik'] as $url) {
             $this->get($url)->assertOk()->assertSee('An English design title')->assertSee('A shared English design story.');
@@ -170,6 +174,7 @@ class SiteLanguageTest extends TestCase
         $this->post(route('admin.translations.update'), [
             '_translation_locale' => 'zh', '_translation_group' => 'Tanya jawab',
             'translations' => ['faq_'.$id.'_question' => '新的问题', 'faq_'.$id.'_answer' => '新的回答'],
+            'source_hashes' => $this->sourceHashes('faq_'.$id.'_question', 'faq_'.$id.'_answer'),
         ])->assertRedirect()->assertSessionHasNoErrors();
         $this->get('/zh')->assertOk()->assertSee('新的问题')->assertSee('新的回答');
         $this->get('/')->assertOk()->assertSee('Pertanyaan baru')->assertSee('Jawaban baru');
@@ -177,13 +182,20 @@ class SiteLanguageTest extends TestCase
 
     public function test_translation_updates_require_authentication_and_reject_unknown_languages_and_shared_fields(): void
     {
-        $data = ['_translation_locale' => 'en', '_translation_group' => 'Beranda', 'translations' => ['hero_title' => 'New title']];
+        $data = ['_translation_locale' => 'en', '_translation_group' => 'Beranda', 'translations' => ['hero_title' => 'New title'], 'source_hashes' => $this->sourceHashes('hero_title')];
         $this->post(route('admin.translations.update'), $data)->assertRedirect(route('admin.login'));
         $this->withSession(['is_admin_logged_in' => true])->from('/admin')->post(route('admin.translations.update'), array_replace($data, ['_translation_locale' => 'fr']))
             ->assertRedirect('/admin')->assertSessionHasErrors('_translation_locale');
         $this->from('/admin')->post(route('admin.translations.update'), array_replace($data, ['translations' => ['media_hero_bg' => '/assets/changed.jpg']]))
             ->assertRedirect('/admin')->assertSessionHasErrors('translations');
         $this->assertDatabaseCount('site_contents', 0);
+    }
+
+    private function sourceHashes(string ...$keys): array
+    {
+        $sources = SiteLanguage::editorSources();
+
+        return array_combine($keys, array_map(fn ($key) => hash('sha256', $sources[$key]), $keys));
     }
 
     public function test_package_validation_messages_use_the_visitors_language(): void

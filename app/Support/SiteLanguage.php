@@ -62,12 +62,59 @@ class SiteLanguage
         foreach ($result as $key => $value) {
             if (self::isText($key, $value)) {
                 $override = "i18n:$locale:$key";
-                $fresh = ! isset($source[$override.':source']) || hash_equals($source[$override.':source'], hash('sha256', $value));
+                $fresh = self::translationStatus($key, $value, $locale, $source) === 'current';
                 $result[$key] = $value === '' ? '' : ($fresh && isset($source[$override]) ? $source[$override] : self::text($value, $locale));
             }
         }
 
         return $result;
+    }
+
+    public static function translationStatus(string $key, string $source, string $locale, array $saved, array $catalogue = []): string
+    {
+        $savedKey = "i18n:$locale:$key";
+        if (isset($saved[$savedKey])) {
+            $sourceHash = $saved[$savedKey.':source'] ?? null;
+
+            return $sourceHash !== null && hash_equals($sourceHash, hash('sha256', $source)) ? 'current' : 'outdated';
+        }
+
+        return isset($catalogue[$source]) && trim($catalogue[$source]) !== '' ? 'current' : 'missing';
+    }
+
+    public static function translationAlerts(array $groups, array $saved): array
+    {
+        $alerts = [];
+        foreach (config('site-languages.supported') as $locale => $language) {
+            if ($locale === 'id') {
+                continue;
+            }
+            $catalogue = app('translator')->getLoader()->load($locale, '*', '*');
+            foreach ($groups as $group => $fields) {
+                foreach ($fields as $key => $source) {
+                    if (self::translationStatus($key, $source, $locale, $saved, $catalogue) !== 'current') {
+                        $alerts[$locale] ??= ['label' => $language['label'], 'count' => 0, 'group' => $group];
+                        $alerts[$locale]['count']++;
+                    }
+                }
+            }
+        }
+
+        return $alerts;
+    }
+
+    public static function translationDraft(string $key, string $source, string $locale, array $saved, array $catalogue, array $defaults): array
+    {
+        $status = self::translationStatus($key, $source, $locale, $saved, $catalogue);
+        $value = $saved["i18n:$locale:$key"] ?? ($catalogue[$source] ?? '');
+        $original = $defaults[$key] ?? null;
+        // Recover a known default for review only; public pages still require the current source.
+        if ($status === 'missing' && is_string($original) && isset($catalogue[$original]) && trim($catalogue[$original]) !== '') {
+            $status = 'outdated';
+            $value = $catalogue[$original];
+        }
+
+        return ['status' => $status, 'value' => $value];
     }
 
     public static function records(Collection $records, string $type, array $fields, array $saved): Collection

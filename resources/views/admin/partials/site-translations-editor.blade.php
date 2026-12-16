@@ -20,6 +20,7 @@
                 <div class="align-self-end"><button class="btn-accent" type="submit">Tampilkan</button></div>
             </form>
             <p class="form-hint">Pilihan bahasa dan bagian langsung memuat konten yang dipilih. Simpan perubahan sebelum berpindah. Terjemahan bawaan sudah disiapkan. Teks Indonesia yang baru perlu diterjemahkan di sini; jika belum tersedia, teks aslinya tetap tampil dan dapat diterjemahkan melalui peramban. Kosongkan kolom untuk kembali ke terjemahan bawaan.</p>
+            <p class="form-hint">Menyimpan bagian ini tidak menandai teks lama sebagai sudah diperiksa. Ubah terjemahan yang perlu diperbarui, atau centang konfirmasi jika teks lama masih sesuai.</p>
             @php
                 $restoreTranslationInput = old('_translation_locale') === $translationLocale && old('_translation_group') === $translationGroup;
             @endphp
@@ -29,19 +30,39 @@
                 <input type="hidden" name="_translation_group" value="{{ $translationGroup }}">
                 @foreach($translationGroups[$translationGroup] as $key => $source)
                 @php
-                    $savedKey = 'i18n:'.$translationLocale.':'.$key;
-                    $saved = $translationSaved[$savedKey] ?? null;
-                    $changed = $saved !== null && isset($translationSaved[$savedKey.':source']) && $translationSaved[$savedKey.':source'] !== hash('sha256', $source);
-                    $translationValue = $saved ?? \App\Support\SiteLanguage::text($source, $translationLocale);
+                    $translationDraft = \App\Support\SiteLanguage::translationDraft($key, $source, $translationLocale, $translationSaved, $translationCatalogue, $translationDefaults);
+                    $translationStatus = $translationDraft['status'];
+                    $translationValue = $translationDraft['value'];
                     if ($restoreTranslationInput) $translationValue = old('translations.'.$key, $translationValue);
+                    $sourceHash = $restoreTranslationInput ? old('source_hashes.'.$key, hash('sha256', $source)) : hash('sha256', $source);
                 @endphp
                 <div class="translation-field">
+                    <input type="hidden" name="source_hashes[{{ $key }}]" value="{{ $sourceHash }}">
                     <label for="translation-{{ $key }}" class="form-label-custom">{{ \Illuminate\Support\Str::limit(strip_tags($source), 75) }}</label>
                     <details class="translation-source"><summary>Teks Indonesia lengkap</summary>{{ strip_tags($source) }}</details>
-                    @if($saved === null && !array_key_exists($source, $translationCatalogue))<p class="text-danger small">Belum diterjemahkan. Teks Indonesia akan ditampilkan sampai terjemahan diisi.</p>@endif
-                    @if($changed)<p class="text-warning small">Teks Indonesia telah berubah. Periksa dan simpan ulang terjemahan ini.</p>@endif
-                    <textarea id="translation-{{ $key }}" name="translations[{{ $key }}]" class="form-control" lang="{{ config('site-languages.supported.'.$translationLocale.'.html') }}" rows="3" maxlength="10000">{{ $translationValue }}</textarea>
-                    @if($restoreTranslationInput)
+                    @if($translationStatus !== 'current')
+                    <div class="translation-notice" id="translation-status-{{ $key }}" role="note">
+                        <i class="fas fa-circle-exclamation" aria-hidden="true"></i>
+                        <div>
+                            @if($translationStatus === 'missing')
+                            <strong>Terjemahan diperlukan</strong>
+                            <p>Belum diterjemahkan. Teks Indonesia akan ditampilkan sampai terjemahan diisi.</p>
+                            @else
+                            <p>The previous translation is displayed for review. Please review this translation and save before using it again.</p>
+                            @endif
+                        </div>
+                    </div>
+                    @endif
+                    <textarea id="translation-{{ $key }}" name="translations[{{ $key }}]" class="form-control" lang="{{ config('site-languages.supported.'.$translationLocale.'.html') }}" rows="3" maxlength="10000" @if($translationStatus !== 'current') aria-describedby="translation-status-{{ $key }}" @endif>{{ $translationValue }}</textarea>
+                    @if($translationStatus === 'outdated')
+                    <label class="d-flex align-items-start gap-2 small mt-2" for="reviewed-{{ $key }}">
+                        <input class="form-check-input mt-1" type="checkbox" id="reviewed-{{ $key }}" name="reviewed[{{ $key }}]" value="1" @checked($restoreTranslationInput && old('reviewed.'.$key))>
+                        <span>Sudah saya periksa; terjemahan ini masih sesuai dengan teks Indonesia terbaru.</span>
+                    </label>
+                    @endif
+                    @if($sourceHash !== hash('sha256', $source))
+                    <p class="text-danger small">Teks Indonesia berubah sejak formulir dibuka. Muat ulang halaman dan periksa kembali terjemahannya.</p>
+                    @elseif($restoreTranslationInput)
                     @error('translations.'.$key)<p class="text-danger small">{{ $message }}</p>@enderror
                     @endif
                 </div>
