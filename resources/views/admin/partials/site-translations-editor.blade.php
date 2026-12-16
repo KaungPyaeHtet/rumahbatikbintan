@@ -14,7 +14,7 @@
                 </div>
                 <div><label for="translationGroup" class="form-label-custom">Bagian konten</label>
                     <select id="translationGroup" name="translation_group" class="form-select">
-                        @foreach(array_keys($translationGroups) as $group)<option @selected($translationGroup === $group)>{{ $group }}</option>@endforeach
+                        @foreach(array_keys($translationGroups) as $group)<option value="{{ $group }}" @selected($translationGroup === $group)>{{ $group }}</option>@endforeach
                     </select>
                 </div>
                 <div class="align-self-end"><button class="btn-accent" type="submit">Tampilkan</button></div>

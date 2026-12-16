@@ -19,6 +19,8 @@ use App\Http\Controllers\BatikInformationController;
 use App\Support\BatikGuide;
 use App\Support\WorkshopContent;
 use App\Support\SiteLanguage;
+use App\Support\VisitorFeedback;
+use App\Http\Controllers\VisitorFeedbackController;
 use Illuminate\Http\Request;
 
 $learnRoute = Route::get('/learn-batik', BatikInformationController::class)->name('public.batik-information');
@@ -52,6 +54,7 @@ $homeRoute = Route::get('/', function (Request $request) {
 
     $dbContents = SiteContent::pluck('value', 'key')->toArray();
     $content = SiteLanguage::content(array_merge(SiteLanguage::defaults(), $dbContents));
+    $visitorFeedback = VisitorFeedback::published($dbContents);
     $workshopPackages = WorkshopContent::packages($content);
 
     // Sinkronisasi satu kali jika database masih menyimpan alamat email lama
@@ -176,7 +179,7 @@ $homeRoute = Route::get('/', function (Request $request) {
     }
 
     return response()
-        ->view('welcome', compact('products', 'events', 'faqs', 'content', 'batikExperiences', 'galleries', 'motifs', 'visitorStats', 'workshopPackages'))
+        ->view('welcome', compact('products', 'events', 'faqs', 'content', 'batikExperiences', 'galleries', 'motifs', 'visitorStats', 'workshopPackages', 'visitorFeedback'))
         ->header('Cache-Control', 'no-cache, private, must-revalidate')
         ->header('Vary', 'Cookie');
 })->name('public.home');
@@ -314,6 +317,11 @@ Route::delete('/admin/events/{id}', [AdminController::class, 'deleteEvent'])->na
 Route::post('/admin/faqs', [AdminController::class, 'storeFaq'])->name('admin.faqs.store');
 Route::put('/admin/faqs/{id}', [AdminController::class, 'updateFaq'])->name('admin.faqs.update');
 Route::delete('/admin/faqs/{id}', [AdminController::class, 'deleteFaq'])->name('admin.faqs.delete');
+
+Route::post('/admin/visitor-feedback/settings', [VisitorFeedbackController::class, 'settings'])->name('admin.feedback.settings');
+Route::post('/admin/visitor-feedback', [VisitorFeedbackController::class, 'store'])->name('admin.feedback.store');
+Route::put('/admin/visitor-feedback/{id}', [VisitorFeedbackController::class, 'update'])->name('admin.feedback.update');
+Route::delete('/admin/visitor-feedback/{id}', [VisitorFeedbackController::class, 'destroy'])->name('admin.feedback.delete');
 
 Route::post('/admin/batik-experiences', [AdminController::class, 'storeBatikExperience'])->name('admin.batik-experiences.store');
 Route::put('/admin/batik-experiences/{id}', [AdminController::class, 'updateBatikExperience'])->name('admin.batik-experiences.update');

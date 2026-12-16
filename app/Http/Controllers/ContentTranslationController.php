@@ -42,7 +42,7 @@ class ContentTranslationController extends Controller
             }
         }
 
-        $defaults = SiteLanguage::defaults();
+        $defaults = SiteLanguage::defaults() + \App\Support\VisitorFeedback::sources(config('visitor-feedback.entries'));
         $catalogue = app('translator')->getLoader()->load($data['_translation_locale'], '*', '*');
         DB::transaction(function () use ($data, $sources, $defaults, $catalogue) {
             $saved = SiteContent::pluck('value', 'key')->all();

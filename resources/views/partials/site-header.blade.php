@@ -3,10 +3,12 @@
     $onDesignPage = $onDesignPage ?? false;
     $offHomePage = $onBatikPage || $onDesignPage;
     $homePrefix = $offHomePage ? \App\Support\SiteLanguage::route('public.home') : '';
+    $hasVisitorFeedback = (bool) array_filter(\App\Support\VisitorFeedback::entries($content), fn ($entry) => $entry['is_visible']);
     $aboutLinks = [
         'profile' => 'Profil Sanggar',
         'batik-manes' => 'Batik Manes',
         'workshop' => 'Informasi Workshop',
+        ...($hasVisitorFeedback ? ['visitor-feedback' => 'Ulasan Pengunjung'] : []),
         'events' => 'Aktivitas',
         'gallery' => 'Galeri',
     ];

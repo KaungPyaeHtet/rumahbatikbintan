@@ -47,7 +47,7 @@ class SiteLanguage
 
     public static function isText(string $key, mixed $value): bool
     {
-        return is_string($value) && ! str_starts_with($key, 'i18n:')
+        return is_string($value) && $key !== VisitorFeedback::STORAGE_KEY && ! str_starts_with($key, 'i18n:')
             && ! self::isProtectedTerm($value)
             && ! preg_match('/(?:^media_|_file$|_image$|_url$|_price$|_number$|_email$|^address$|^profile_founder$|^hero_location_tag$|_slide_\d+$)/', $key);
     }
@@ -164,6 +164,7 @@ class SiteLanguage
                 continue;
             }
             $group = match (true) {
+                str_starts_with($key, 'feedback_') => 'Ulasan pengunjung',
                 str_starts_with($key, 'process_') => 'Tahap workshop',
                 str_starts_with($key, 'workshop'), str_starts_with($key, 'natural_'), str_starts_with($key, 'dye_') => 'Workshop & pewarna',
                 str_starts_with($key, 'stamp_'), str_starts_with($key, 'manes_'), str_starts_with($key, 'motif_'), str_starts_with($key, 'batik_'), str_starts_with($key, 'bintan_') => 'Belajar Batik & motif',
@@ -180,6 +181,7 @@ class SiteLanguage
     public static function editorSources(): array
     {
         $sources = array_merge(self::defaults(), SiteContent::pluck('value', 'key')->all());
+        $sources = array_merge($sources, VisitorFeedback::sources(VisitorFeedback::entries($sources)));
         $models = [
             'product' => [Product::class, ['name', 'category']],
             'event' => [Event::class, ['title', 'desc', 'location']],

@@ -138,6 +138,28 @@ class SiteLanguageTest extends TestCase
             ->assertSee('Unsaved English draft');
     }
 
+    public function test_translated_section_labels_do_not_change_the_value_submitted_by_the_admin_selector(): void
+    {
+        $response = $this->withSession(['is_admin_logged_in' => true])
+            ->get('/admin?translations=1&translation_locale=zh&translation_group=Beranda')->assertOk();
+        $document = new \DOMDocument;
+        $document->loadHTML('<?xml encoding="utf-8" ?>'.$response->getContent(), LIBXML_NOERROR | LIBXML_NOWARNING | LIBXML_NONET);
+        $options = (new \DOMXPath($document))->query('//select[@id="translationGroup"]/option');
+        $groups = array_keys($response->viewData('translationGroups'));
+        $this->assertCount(count($groups), $options);
+
+        foreach ($options as $index => $option) {
+            $this->assertTrue($option->hasAttribute('value'), 'Section values must not depend on their translatable labels.');
+            $this->assertSame($groups[$index], $option->getAttribute('value'));
+            $option->nodeValue = 'Translated section '.$index;
+            $submittedValue = $option->getAttribute('value');
+            $this->get(route('admin.dashboard', [
+                'translations' => 1, 'translation_locale' => 'zh', 'translation_group' => $submittedValue,
+            ]))->assertOk()->assertViewHas('translationGroup', $groups[$index])
+                ->assertViewHas('translationLocale', 'zh')->assertSee('data-open="true"', false);
+        }
+    }
+
     public function test_missing_and_outdated_translations_fall_back_to_the_current_source(): void
     {
         $this->withSession(['is_admin_logged_in' => true])->post(route('admin.translations.update'), [

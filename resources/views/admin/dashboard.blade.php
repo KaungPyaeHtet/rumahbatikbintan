@@ -542,6 +542,7 @@
     </style>
     <link rel="stylesheet" href="{{ asset('css/admin-batik-information.css') }}">
     <link rel="stylesheet" href="{{ asset('css/site-language.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/visitor-feedback.css') }}">
     <script src="{{ asset('js/admin-site-translations.js') }}" defer></script>
 </head>
 <body>
@@ -591,6 +592,10 @@
             <a onclick="switchTab('sec-events')" id="menu-sec-events" class="sidebar-menu-item">
                 <i class="fas fa-calendar-alt"></i>
                 <span>Event & Kegiatan</span>
+            </a>
+            <a onclick="switchTab('sec-feedback')" id="menu-sec-feedback" class="sidebar-menu-item">
+                <i class="fas fa-comment-dots"></i>
+                <span>Ulasan Pengunjung</span>
             </a>
             <a onclick="switchTab('sec-gallery')" id="menu-sec-gallery" class="sidebar-menu-item">
                 <i class="fas fa-images"></i>
@@ -673,6 +678,7 @@
         @endif
 
         @include('admin.partials.site-translations-editor')
+        @include('admin.partials.visitor-feedback-editor')
 
         <!-- FLASH NOTIFICATION -->
         @if(session('success'))
@@ -2080,6 +2086,7 @@
             'sec-faqs': { title: 'Tanya Jawab (FAQ)', subtitle: 'Kelola pertanyaan dan jawaban yang sering diajukan pengunjung' },
             'sec-contact': { title: 'Kontak & Lokasi', subtitle: 'Atur nomor WhatsApp, email, media sosial & Google Maps' },
             'sec-translations': { title: 'Bahasa Website', subtitle: 'Terjemahan konten untuk pengunjung internasional' },
+            'sec-feedback': { title: 'Ulasan Pengunjung', subtitle: 'Kelola ringkasan ulasan, sumber, urutan, dan visibilitas' },
             'reservations-table': { title: 'Reservasi Workshop', subtitle: 'Daftar permintaan reservasi paket workshop dari website' },
             'messages-table': { title: 'Kotak Pesan Masuk', subtitle: 'Pesan dan pertanyaan yang dikirim pengunjung website' },
             'security-settings': { title: 'Keamanan Akun Admin', subtitle: 'Perbarui email resmi login dan kata sandi admin' }
@@ -2124,6 +2131,10 @@
             // Smooth Scroll to Top
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
+
+        @if(session('feedback_open') || old('_feedback_editor'))
+        switchTab('sec-feedback');
+        @endif
 
         function previewImg(input, targetId) {
             if (input.files && input.files[0]) {

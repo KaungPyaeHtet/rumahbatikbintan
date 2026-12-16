@@ -25,6 +25,7 @@
 
     <link rel="stylesheet" href="{{ asset('css/site.css') }}">
     <link rel="stylesheet" href="{{ asset('css/workshop-learning.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/visitor-feedback.css') }}">
     <script src="{{ asset('js/workshop-booking.js') }}" defer></script>
     <script src="{{ asset('js/site-navigation.js') }}" defer></script>
     <script>
@@ -337,6 +338,8 @@
             </div>
         </div>
     </section>
+
+    @include('partials.visitor-feedback')
 
     <!-- Visual Divider between Workshop & EVENT -->
     <div style="width: 100%; height: 1px; background: linear-gradient(to right, transparent, rgba(0,0,0,0.08), rgba(0,0,0,0.12), rgba(0,0,0,0.08), transparent);"></div>
