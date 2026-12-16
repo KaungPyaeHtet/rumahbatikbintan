@@ -18,11 +18,13 @@ function setup({ saved, search = '', hash = '', storageBlocked = false } = {}) {
         focus() { this.focused = true; }
         scrollIntoView() {}
     }
-    const ids = ['guideControls', 'guideFooter', 'batikProcessList', 'guideLayout', 'guideJump', 'guidePosition', 'guidePrevious', 'guideNext', 'guideComplete', 'guideProgress', 'guideProgressLabel', 'guideStorageStatus', 'guideFinish', 'guideOverview', 'batik-process-title'];
+    const ids = ['guideControls', 'guideFooter', 'batikProcessList', 'guideLayout', 'guideJump', 'guidePosition', 'guidePrevious', 'guideNext', 'guideComplete', 'guideProgress', 'guideProgressLabel', 'guideStorageStatus', 'guideFinish', 'guideOverview', 'guideShortcutLabel', 'batik-process-title'];
     const elements = new Map(ids.map((id) => [id, new Element()]));
+    elements.get('guideShortcutLabel').dataset = { overviewLabel: 'Start batik guide', guidedLabel: 'Skip to guide' };
     const steps = Array.from({ length: 7 }, (_, index) => Object.assign(new Element(), { dataset: { processStep: String(index + 1) } }));
     const buttons = Array.from({ length: 7 }, (_, index) => Object.assign(new Element(), { dataset: { guideStep: String(index + 1) } }));
     const starts = [new Element(), new Element()].map((link) => Object.assign(link, { dataset: { startGuide: '' } }));
+    starts[0].dataset.guideReturn = 'true';
     const stageStarts = steps.map((step) => Object.assign(new Element(), { dataset: { startGuide: step.dataset.processStep } }));
     const guideOnly = steps.map(() => new Element());
     const returnLink = Object.assign(new Element(), { dataset: { startGuide: '4', guideReturn: 'true' } });
@@ -85,6 +87,25 @@ test('saved progress is validated, resumed, and overridden by a specific linked 
     assert.equal(linked.elements.get('guideProgress').value, 2);
     const invalid = setup({ saved: '{bad JSON', search: '?guide=1', hash: '#step-900' });
     assert.equal(invalid.steps[0].hidden, false);
+});
+
+test('the top shortcut remains available in guided mode and returns to the current stage without resetting progress', () => {
+    const saved = JSON.stringify({ version: 1, current: 4, completed: [1, 2] });
+    const { elements: el, starts, steps, location } = setup({ saved, search: '?guide=1' });
+    assert.equal(starts[0].hidden, false);
+    assert.equal(starts[1].hidden, true);
+    assert.equal(el.get('guideShortcutLabel').textContent, 'Skip to guide');
+    starts[0].fire('click');
+    assert.equal(new URL(location.href).hash, '#step-4');
+    assert.equal(steps[3].querySelector('h3').focused, true);
+    assert.equal(el.get('guideProgress').value, 2);
+    el.get('guideOverview').fire('click');
+    assert.equal(starts[0].hidden, false);
+    assert.equal(el.get('guideShortcutLabel').textContent, 'Start batik guide');
+    starts[0].fire('click');
+    assert.equal(el.get('guideShortcutLabel').textContent, 'Skip to guide');
+    assert.equal(steps[3].hidden, false);
+    assert.equal(el.get('guideProgress').value, 2);
 });
 
 test('the guide works with blocked storage and reports the persistence limitation', () => {

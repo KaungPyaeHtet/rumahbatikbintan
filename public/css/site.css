@@ -91,7 +91,8 @@ body {
     font-family: 'Montserrat', 'Poppins', sans-serif !important;
     color: var(--dark);
     background: var(--bg-warm);
-    overflow-x: hidden;
+    /* Clip horizontal spill without creating an ancestor scroll container for the sticky header. */
+    overflow-x: clip;
     line-height: 1.7;
 }
 
@@ -2379,7 +2380,7 @@ section.about .container {
     html, body {
         width: 100vw !important;
         max-width: 100% !important;
-        overflow-x: hidden !important;
+        overflow-x: clip !important;
     }
 
     section {
@@ -2433,7 +2434,7 @@ section.about .container {
     html, body {
         width: 100% !important;
         max-width: 100% !important;
-        overflow-x: hidden !important;
+        overflow-x: clip !important;
         position: relative !important;
     }
 

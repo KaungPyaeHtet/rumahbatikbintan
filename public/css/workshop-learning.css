@@ -10,10 +10,11 @@
 .workshop-package-audience { font-size: 11px; line-height: 1.7; color: #777065; margin-bottom: 8px; }
 .workshop-package h3 { font-size: 22px; line-height: 1.4; font-weight: 700; margin: 0 0 20px; }
 .workshop-facts { margin: 0 0 18px; padding: 14px 0; border-top: 1px solid #eee7dd; border-bottom: 1px solid #eee7dd; font-size: 12px; line-height: 1.7; }
-.workshop-facts > div { display: grid; grid-template-columns: 58px minmax(0, 1fr); gap: 12px; margin-bottom: 6px; }
+.workshop-facts > div { display: grid; grid-template-columns: minmax(0, 7.5em) minmax(0, 1fr); gap: 12px; margin-bottom: 6px; }
 .workshop-facts > div:last-child { margin-bottom: 0; }
+.workshop-facts dt, .workshop-facts dd { min-width: 0; overflow-wrap: anywhere; }
 .workshop-facts dt { color: #777065; font-weight: 500; }
-.workshop-facts dd { margin: 0; color: #302d27; overflow-wrap: anywhere; }
+.workshop-facts dd { margin: 0; color: #302d27; }
 .workshop-package-description { font-size: 13px; line-height: 1.9; color: #68645c; margin-bottom: 24px; }
 .workshop-reserve { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 11px 16px; border: 1px solid #76522a; border-radius: 6px; background: #76522a; color: #fff; font: inherit; font-size: 12px; font-weight: 600; line-height: 1.6; }
 .workshop-reserve { width: 100%; margin-top: auto; text-decoration: none; }

@@ -1,9 +1,9 @@
-// Keep the native selects as the editor's source of values and no-JavaScript fallback.
-export function enhanceDesignerSelects(selects, { doc = document, win = window } = {}) {
-    if (!selects.length) return { sync() {} };
+// Keep native selects as the source of values and no-JavaScript fallback.
+export function enhanceDesignerSelects(selects, { doc = document, win = window, idPrefix = 'designerSelect', classPrefix = 'designer-select' } = {}) {
+    if (!selects.length) return { sync() {}, close() {} };
     const menu = doc.createElement('div');
-    menu.id = 'designerSelectOptions';
-    menu.className = 'designer-select-menu';
+    menu.id = `${idPrefix}Options`;
+    menu.className = `${classPrefix}-menu`;
     menu.hidden = true;
     menu.tabIndex = -1;
     menu.setAttribute('role', 'listbox');
@@ -67,8 +67,8 @@ export function enhanceDesignerSelects(selects, { doc = document, win = window }
         options = [...current.select.options];
         menu.replaceChildren(...options.map((option, index) => {
             const item = doc.createElement('div');
-            item.id = `designerSelectOption-${index}`;
-            item.className = 'designer-select-option';
+            item.id = `${idPrefix}Option-${index}`;
+            item.className = `${classPrefix}-option`;
             item.textContent = option.textContent;
             item.setAttribute('role', 'option');
             item.setAttribute('aria-selected', String(option.value === current.select.value));
@@ -123,7 +123,7 @@ export function enhanceDesignerSelects(selects, { doc = document, win = window }
         const value = doc.createElement('span');
         trigger.type = 'button';
         trigger.id = `${select.id}Trigger`;
-        trigger.className = 'designer-select designer-select-trigger';
+        trigger.className = `${classPrefix} ${classPrefix}-trigger`;
         trigger.setAttribute('aria-haspopup', 'listbox');
         trigger.setAttribute('aria-expanded', 'false');
         trigger.setAttribute('aria-controls', menu.id);
@@ -169,12 +169,19 @@ export function enhanceDesignerSelects(selects, { doc = document, win = window }
     const outside = (event) => {
         if (current && !menu.contains(event.target) && !current.trigger.contains(event.target)) close();
     };
-    doc.addEventListener('pointerdown', outside);
+    // Programmatic focus can inherit the menu's focus ring after a mouse/touch action.
+    // Reset on any key so tabbing back into a previously clicked field stays visible.
+    const pointerFocus = (pointer) => {
+        menu.classList.toggle('is-pointer-focus', pointer);
+        controls.forEach(({ trigger }) => trigger.classList.toggle('is-pointer-focus', pointer));
+    };
+    doc.addEventListener('pointerdown', (event) => { pointerFocus(true); outside(event); });
+    doc.addEventListener('keydown', () => pointerFocus(false));
     doc.addEventListener('focusin', outside);
     doc.addEventListener('scroll', (event) => { if (!menu.contains(event.target)) position(); }, { capture: true, passive: true });
     win.addEventListener('resize', position);
     win.visualViewport?.addEventListener('resize', position);
     win.visualViewport?.addEventListener('scroll', position);
     sync();
-    return { sync };
+    return { sync, close };
 }

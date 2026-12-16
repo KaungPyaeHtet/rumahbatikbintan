@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { enhanceDesignerSelects } from '../../public/js/designer-selects.js';
 
-function setup() {
+function setup(settings = {}) {
     const events = {}, viewportEvents = {};
     let doc;
     class Element {
@@ -53,7 +53,7 @@ function setup() {
     }
     const brush = field('brushSize', [['0.3', 'Kecil'], ['0.6', 'Sedang'], ['1.2', 'Besar']]);
     const stamp = field('stampSelect', [['', 'Pilih cap']]); stamp.select.disabled = true;
-    const controller = enhanceDesignerSelects([brush.select, stamp.select], { doc, win });
+    const controller = enhanceDesignerSelects([brush.select, stamp.select], { doc, win, ...settings });
     const menu = doc.body.children.at(-1);
     return { doc, win, brush, stamp, menu, controller, Element, documentEvent(type, target) { for (const listener of events[type] || []) listener({ target }); }, resize() { viewportEvents.resize(); } };
 }
@@ -74,6 +74,28 @@ test('option menus align below their own field at mobile widths and remain insid
     assert.equal(ui.menu.style.maxHeight, '84px');
     ui.documentEvent('pointerdown', ui.doc.body);
     assert.equal(ui.menu.hidden, true);
+});
+
+test('the guide picker uses its own styles and stays anchored while scrolling and synchronizing stages', () => {
+    const ui = setup({ idPrefix: 'guideStage', classPrefix: 'guide-stage' });
+    assert.equal(ui.menu.id, 'guideStageOptions');
+    assert.equal(ui.menu.className, 'guide-stage-menu');
+    assert.equal(ui.brush.trigger.className, 'guide-stage guide-stage-trigger');
+    assert.equal(ui.brush.trigger.getAttribute('aria-controls'), ui.menu.id);
+    ui.brush.trigger.fire('click');
+    assert.equal(ui.menu.children[0].id, 'guideStageOption-0');
+    assert.equal(ui.menu.children[0].className, 'guide-stage-option');
+    ui.brush.trigger.rect = { left: 24, top: 160, bottom: 206, width: 272 };
+    ui.documentEvent('scroll', ui.doc.body);
+    assert.equal(ui.menu.style.top, '210px');
+    assert.equal(ui.menu.style.left, '24px');
+    assert.equal(ui.menu.style.width, '272px');
+    ui.brush.select.value = '1.2';
+    ui.controller.sync();
+    assert.equal(ui.brush.trigger.children[0].textContent, 'Besar');
+    assert.equal(ui.menu.children[2].getAttribute('aria-selected'), 'true');
+    ui.controller.close();
+    assert.equal(ui.menu.hidden, true, 'switching to the desktop stage list can close the mobile picker');
 });
 
 test('keyboard and pointer selection update native values and preserve the editor change event', () => {
@@ -106,6 +128,32 @@ test('Escape, Tab and focus leaving close menus, and disabled controls cannot op
     ui.brush.trigger.fire('click');
     ui.documentEvent('focusin', ui.doc.body);
     assert.equal(ui.menu.hidden, true);
+});
+
+test('pointer dismissal suppresses lingering rings while keyboard use restores focus indicators', () => {
+    const ui = setup({ idPrefix: 'guideStage', classPrefix: 'guide-stage' });
+    ui.documentEvent('pointerdown', ui.brush.trigger);
+    ui.brush.trigger.fire('click');
+    assert.equal(ui.menu.classList.contains('is-pointer-focus'), true);
+    ui.menu.children[1].fire('click');
+    assert.equal(ui.menu.hidden, true);
+    assert.equal(ui.doc.activeElement, ui.brush.trigger);
+    assert.equal(ui.brush.trigger.classList.contains('is-pointer-focus'), true);
+
+    ui.documentEvent('keydown', ui.brush.trigger);
+    assert.equal(ui.brush.trigger.classList.contains('is-pointer-focus'), false);
+    ui.brush.trigger.fire('keydown', { key: 'ArrowDown' });
+    assert.equal(ui.menu.classList.contains('is-pointer-focus'), false);
+    ui.menu.fire('keydown', { key: 'Escape' });
+    assert.equal(ui.doc.activeElement, ui.brush.trigger);
+    assert.equal(ui.brush.trigger.classList.contains('is-pointer-focus'), false);
+
+    ui.brush.trigger.fire('click');
+    ui.documentEvent('pointerdown', ui.doc.body);
+    assert.equal(ui.menu.hidden, true);
+    assert.equal(ui.brush.trigger.classList.contains('is-pointer-focus'), true);
+    ui.documentEvent('keydown', ui.doc.body);
+    assert.equal(ui.brush.trigger.classList.contains('is-pointer-focus'), false, 'Tab can visibly focus the field again after an outside click');
 });
 
 test('stamp options and selected values stay synchronized after adding, selecting and deleting motifs', () => {

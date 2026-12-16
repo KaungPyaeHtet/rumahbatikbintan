@@ -13,8 +13,10 @@
 .batik-information-page button:focus-visible, .batik-information-page select:focus-visible, .batik-information-page summary:focus-visible, .guided-complete input:focus-visible { outline: 3px solid #b45309; outline-offset: 4px; }
 .batik-guide-start { margin-top: 26px; text-decoration: none; }
 .manes-origin-story .batik-guide-text-link { margin-top: 18px; }
-.batik-process-section .batik-guide-heading > .batik-guide-text-link { margin-top: 20px; }
+.batik-process-section .batik-guide-heading > .guide-mode-switch { margin-top: 24px; }
 .batik-process-step h3, #batik-process-title { scroll-margin-top: 110px; }
+/* These headings receive focus for navigation and screen readers, rather than input. */
+.batik-process-step h3:focus, #batik-process-title:focus { outline: none; }
 
 .batik-guide-section {
     --guide-border: #e9e1d7;
@@ -94,13 +96,23 @@
 .guided-step-name { min-width: 0; }
 .guided-done-label { display: block; margin-top: 3px; color: #526d47; font-size: 9px; font-weight: 500; }
 .guided-mobile-outline { display: none; }
+.guide-stage-trigger { text-align: left; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16' fill='none' stroke='%2366513a' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E"); background-position: right 12px center; background-repeat: no-repeat; background-size: 16px; }
+.guide-stage-trigger > span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.guide-stage-menu { position: fixed; z-index: 1060; box-sizing: border-box; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; padding: 5px; border: 1px solid #e2d6c5; border-radius: 7px; background: #fff; color: #66513a; box-shadow: 0 8px 24px #42312026; font: 12px/1.5 'Montserrat', sans-serif; }
+.guide-stage-menu[hidden] { display: none; }
+.guide-stage-menu:focus-visible { outline: 2px solid #b45309; outline-offset: 2px; }
+.batik-information-page .guide-stage-trigger.is-pointer-focus:focus, .guide-stage-menu.is-pointer-focus:focus { outline: none; }
+.guide-stage-option { display: flex; align-items: center; min-height: 44px; padding: 8px 10px; border-radius: 4px; overflow-wrap: anywhere; cursor: pointer; }
+.guide-stage-option[aria-selected="true"] { color: #85430f; font-weight: 700; }
+.guide-stage-option.is-active { background: #fff1e2; }
+@media (hover: hover) { .guide-stage-option:hover { background: #fff1e2; } }
 .guided-sidebar-footer { display: grid; gap: 14px; border-top: 1px solid #eae4da; margin: 18px 6px 0; padding-top: 16px; }
 #guideStorageStatus { color: #746a5c; font-size: 10px; line-height: 1.7; }
-.guided-overview-button { display: flex; align-items: center; justify-content: center; gap: 9px; width: 100%; min-height: 44px; padding: 11px 14px; background: #b45309; border: 1px solid #b45309; border-radius: 7px; color: #fff; font: inherit; font-size: 12px; font-weight: 700; text-align: center; }
-.guided-overview-button:hover { background: #92400e; border-color: #92400e; color: #fff; }
 .batik-process-list { display: grid; gap: 40px; list-style: none; padding: 0; margin: 0; }
+.batik-process-list:not(.is-guided) { gap: 24px; }
+.batik-process-list:not(.is-guided) .batik-process-step { padding-bottom: 16px; }
 .batik-process-step { --step-text-inset: 66px; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-areas: "heading" "copy"; align-items: start; column-gap: 28px; row-gap: 24px; padding: 4px 0 24px; }
-.batik-process-list:not(.is-guided) .batik-process-step + .batik-process-step { border-top: 1px solid #e9e1d7; padding-top: 40px; }
+.batik-process-list:not(.is-guided) .batik-process-step + .batik-process-step { border-top: 1px solid #e9e1d7; padding-top: 24px; }
 .batik-process-step-with-image { grid-template-columns: minmax(0, 1fr) minmax(180px, 30%); grid-template-areas: "heading image" "copy image"; }
 .batik-process-step-heading { grid-area: heading; display: flex; align-items: flex-start; gap: 20px; min-width: 0; }
 .batik-process-step-heading > div { flex: 1; min-width: 0; }
@@ -134,7 +146,7 @@
 .batik-technique-intro h3 { margin: 0 0 18px; font-size: 17px; line-height: 1.6; }
 .batik-wax-methods { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 24px; margin: 0; }
 .batik-wax-methods h4 { font-size: 14px; line-height: 1.7; margin: 0 0 6px; }
-.batik-wax-methods h4 span { display: block; color: #8f7c64; font-size: 11px; font-weight: 500; }
+.batik-wax-methods h4 > .batik-technique-label { display: block; color: #8f7c64; font-size: 11px; font-weight: 500; }
 .batik-wax-methods p { font-size: 14px; line-height: 1.9; margin: 0; }
 .guided-canvas-link { margin-top: 24px; }
 .guided-footer { margin-top: 8px; padding-top: 24px; border-top: 1px solid #e9e1d7; }
@@ -154,6 +166,11 @@
 .batik-process-cta > div > p:last-child { font-size: 12px; margin: 0; }
 .batik-guide-button { display: inline-flex; align-items: center; justify-content: center; gap: 16px; flex-shrink: 0; background: #1e2229; color: white; padding: 14px 22px; border-radius: 6px; font-size: 12px; font-weight: 600; }
 .batik-guide-button:hover { background: #363b44; color: white; }
+.guide-mode-switch { display: inline-flex; align-items: center; justify-content: center; gap: 10px; max-width: 100%; min-height: 48px; padding: 12px 18px; border: 2px solid #b45309; border-radius: 8px; font: inherit; font-size: 13px; font-weight: 700; line-height: 1.5; text-align: center; text-decoration: none; cursor: pointer; transition: background-color .15s, border-color .15s, color .15s, box-shadow .15s; }
+.guide-mode-switch-primary { background: #b45309; color: #fff; box-shadow: 0 3px 8px #92400e1f; }
+.guide-mode-switch-primary:hover { background: #92400e; border-color: #92400e; color: #fff; }
+.guided-overview-button { width: calc(100% - 12px); margin: 0 6px 20px; }
+.guide-mode-switch:focus-visible { outline: 3px solid #92400e; outline-offset: 4px; }
 .batik-guide-section a:focus-visible, .batik-image-dialog button:focus-visible { outline: 3px solid #b45309; outline-offset: 4px; }
 .batik-image-open { overflow: hidden; }
 .batik-image-dialog { padding: 0; border: 0; border-radius: 12px; width: min(960px, calc(100% - 32px)); max-width: 960px; max-height: calc(100dvh - 32px); margin: auto; background: #fcfbfa; box-shadow: 0 20px 80px #0005; }
@@ -178,12 +195,13 @@
     .guided-controls { position: static; max-height: none; overflow: visible; padding: 0 0 22px; border-right: 0; border-bottom: 1px solid #e9e1d7; }
     .guided-heading-row { padding: 0; }
     .guided-intro { margin: 10px 0 16px; max-width: 70ch; }
+    .guided-overview-button { width: 100%; margin-inline: 0; }
     .guided-progress-row { margin-inline: 0; }
     #guideProgress { width: 100%; margin: 0 0 18px; }
     .guided-desktop-outline { display: none; }
     .guided-mobile-outline { display: grid; min-width: 0; gap: 7px; }
     .guided-mobile-outline label { font-size: 10px; font-weight: 600; color: #81705b; }
-    .guided-mobile-outline select { width: 100%; min-width: 0; max-width: 100%; min-height: 46px; padding: 10px 34px 10px 12px; border: 1px solid #e2d6c5; border-radius: 7px; background: #fff; color: #66513a; font: inherit; font-size: 12px; text-overflow: ellipsis; }
+    .guided-mobile-outline select, .guided-mobile-outline .guide-stage-trigger { width: 100%; min-width: 0; max-width: 100%; min-height: 46px; padding: 10px 34px 10px 12px; border: 1px solid #e2d6c5; border-radius: 7px; background-color: #fff; color: #66513a; font: inherit; font-size: 12px; text-overflow: ellipsis; cursor: pointer; }
     .guided-sidebar-footer { gap: 12px; margin: 16px 0 0; padding-top: 12px; }
 
 }

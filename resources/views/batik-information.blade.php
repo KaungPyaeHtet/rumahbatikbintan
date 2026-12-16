@@ -28,7 +28,10 @@
                 <p class="batik-guide-eyebrow">{{ __('Cerita, Motif & Proses') }}</p>
                 <h1>{{ __($content['batik_information_title']) }}</h1>
                 <p>{{ __($content['batik_information_intro']) }}</p>
-                <a class="batik-guide-button batik-guide-start" href="{{ \App\Support\SiteLanguage::route('public.batik-information', ['guide' => 1]) }}#batik-process" data-start-guide @if($guidedMode) hidden @endif>{{ __('Mulai Panduan Membatik') }} <span aria-hidden="true">&rarr;</span></a>
+                <a class="batik-guide-button batik-guide-start guide-mode-switch guide-mode-switch-primary" href="{{ \App\Support\SiteLanguage::route('public.batik-information', ['guide' => 1]) }}#batik-process" data-start-guide data-guide-return="true">
+                    <span id="guideShortcutLabel" data-overview-label="{{ __('Mulai Panduan Membatik') }}" data-guided-label="{{ __('Langsung ke panduan') }}">{{ __($guidedMode ? 'Langsung ke panduan' : 'Mulai Panduan Membatik') }}</span>
+                    <span aria-hidden="true">&rarr;</span>
+                </a>
                 <nav class="batik-page-jump-links" aria-label="{{ __('Bagian halaman batik') }}">
                     <a href="#batik-manes">{{ __('Batik Manes') }}</a>
                     <a href="#bintan-motifs">{{ __('Motif Bintan Lainnya') }}</a>
@@ -118,24 +121,25 @@
                         <div class="batik-wax-methods">
                             @if(trim($content['batik_process_canting']) !== '')
                             <div>
-                                <h4>{{ __('Canting') }} <span>{{ __('• Batik Tulis') }}</span></h4>
+                                <h4>{{ __('Canting') }} <span class="batik-technique-label">{{ __('• Batik Tulis') }}</span></h4>
                                 <p>{{ __($content['batik_process_canting']) }}</p>
                             </div>
                             @endif
                             @if(trim($content['batik_process_stamping']) !== '')
                             <div>
-                                <h4>{{ __('Cap') }} <span>{{ __('• Batik Cap') }}</span></h4>
+                                <h4>{{ __('Cap') }} <span class="batik-technique-label">{{ __('• Batik Cap') }}</span></h4>
                                 <p>{{ __($content['batik_process_stamping']) }}</p>
                             </div>
                             @endif
                         </div>
                     </div>
                     @endif
-                    <a href="{{ \App\Support\SiteLanguage::route('public.batik-information', ['guide' => 1]) }}#batik-process" class="batik-guide-text-link" data-start-guide @if($guidedMode) hidden @endif>{{ __('Buka mode panduan →') }}</a>
+                    <a href="{{ \App\Support\SiteLanguage::route('public.batik-information', ['guide' => 1]) }}#batik-process" class="guide-mode-switch guide-mode-switch-primary" data-start-guide @if($guidedMode) hidden @endif>{{ __('Buka mode panduan →') }}</a>
                 </div>
 
                 <div class="guided-layout" id="guideLayout">
                 <aside class="guided-controls" id="guideControls" aria-label="{{ __('Alur panduan membatik') }}" hidden>
+                    <button type="button" id="guideOverview" class="guide-mode-switch guide-mode-switch-primary guided-overview-button"><span aria-hidden="true">&larr;</span> {{ __('Lihat semua tahap') }}</button>
                     <div class="guided-heading-row">
                         <div><p class="batik-guide-eyebrow">{{ __('Alur Workshop') }}</p><p id="guidePosition" aria-live="polite" aria-atomic="true"></p></div>
                         <span class="guided-workshop-mark" aria-hidden="true">✦</span>
@@ -158,7 +162,7 @@
                             @endforeach
                         </select>
                     </div>
-                    <div class="guided-sidebar-footer"><button type="button" id="guideOverview" class="guided-overview-button" aria-label="{{ __('Kembali ke Mode Biasa untuk melihat ringkasan semua tahap') }}"><span aria-hidden="true">&larr;</span> {{ __('Mode Biasa') }}</button><span id="guideStorageStatus" role="status"></span></div>
+                    <div class="guided-sidebar-footer"><span id="guideStorageStatus" role="status"></span></div>
                 </aside>
 
                 <div class="guided-stage-area">
