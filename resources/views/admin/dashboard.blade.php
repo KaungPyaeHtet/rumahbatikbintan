@@ -2152,7 +2152,9 @@
         (function restoreAdminTab() {
             let saved = null;
             try { saved = sessionStorage.getItem('rbbAdminTab'); } catch (e) {}
-            if (saved && saved !== 'overview' && document.getElementById('tab-' + saved)) {
+            // A link that opens the translation editor (?translations=1) takes priority.
+            const opensTranslations = new URLSearchParams(window.location.search).has('translations');
+            if (!opensTranslations && saved && saved !== 'overview' && document.getElementById('tab-' + saved)) {
                 switchTab(saved);
                 window.scrollTo(0, 0);
             }

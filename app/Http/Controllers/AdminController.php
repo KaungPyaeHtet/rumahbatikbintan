@@ -235,10 +235,20 @@ class AdminController extends Controller
         $translationLocale = request()->query('translation_locale', old('_translation_locale', 'en'));
         if (!is_string($translationLocale) || $translationLocale === 'id' || !array_key_exists($translationLocale, config('site-languages.supported'))) $translationLocale = 'en';
         $translationCatalogue = app('translator')->getLoader()->load($translationLocale, '*', '*');
-        $translationGroup = request()->query('translation_group', old('_translation_group', array_key_first($translationGroups)));
-        if (!is_string($translationGroup) || !isset($translationGroups[$translationGroup])) $translationGroup = array_key_first($translationGroups);
+        // Per section: how many texts still need work in the chosen language.
+        $translationCounts = [];
+        foreach ($translationGroups as $group => $fields) {
+            $translationCounts[$group] = 0;
+            foreach ($fields as $key => $source) {
+                if (\App\Support\SiteLanguage::translationStatus($key, $source, $translationLocale, $translationSaved, $translationCatalogue) !== 'current') $translationCounts[$group]++;
+            }
+        }
+        // Open the first section that has work, instead of always the first section.
+        $firstGroupWithWork = array_key_first(array_filter($translationCounts)) ?? array_key_first($translationGroups);
+        $translationGroup = request()->query('translation_group', old('_translation_group', $firstGroupWithWork));
+        if (!is_string($translationGroup) || !isset($translationGroups[$translationGroup])) $translationGroup = $firstGroupWithWork;
 
-        return view('admin.dashboard', compact('content', 'motifs', 'mediaAssets', 'faqs', 'events', 'products', 'reservations', 'messages', 'batikExperiences', 'galleries', 'stats', 'guideMotifs', 'guideSteps', 'workshopPackages', 'dyePlants', 'translationSaved', 'translationDefaults', 'translationGroups', 'translationLocale', 'translationGroup', 'translationCatalogue', 'translationAlerts', 'feedbackEntries'));
+        return view('admin.dashboard', compact('content', 'motifs', 'mediaAssets', 'faqs', 'events', 'products', 'reservations', 'messages', 'batikExperiences', 'galleries', 'stats', 'guideMotifs', 'guideSteps', 'workshopPackages', 'dyePlants', 'translationSaved', 'translationDefaults', 'translationGroups', 'translationLocale', 'translationGroup', 'translationCatalogue', 'translationAlerts', 'translationCounts', 'feedbackEntries'));
     }
 
     public function updateContent(Request $request)

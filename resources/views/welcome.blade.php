@@ -509,11 +509,15 @@
 
 
                         <div class="accordion accordion-custom" id="faqAccordion">
-                            @foreach($faqs as $index => $faqItem)
+                            @foreach($faqs as $faqItem)
                             @php
                                 $q = is_array($faqItem) ? $faqItem['question'] : $faqItem->question;
                                 $a = is_array($faqItem) ? $faqItem['answer'] : $faqItem->answer;
-                                $itemId = is_array($faqItem) ? $index : ($faqItem->id ?? $index);
+                                // Name panels by position, not database id: blank or repeated ids made
+                                // every question open the first panel. $loop->first also works when the
+                                // collection keys do not start at 0.
+                                $itemId = $loop->iteration;
+                                $index = $loop->index;
                             @endphp
                             <div class="accordion-item border rounded-3 mb-3 shadow-sm">
                                 <h2 class="accordion-header" id="faqHeading{{ $itemId }}">

@@ -14,17 +14,33 @@
                 </div>
                 <div><label for="translationGroup" class="form-label-custom">Bagian konten</label>
                     <select id="translationGroup" name="translation_group" class="form-select">
-                        @foreach(array_keys($translationGroups) as $group)<option value="{{ $group }}" @selected($translationGroup === $group)>{{ $group }}</option>@endforeach
+                        @foreach(array_keys($translationGroups) as $group)<option value="{{ $group }}" @selected($translationGroup === $group)>{{ $group }}{{ ($translationCounts[$group] ?? 0) ? ' ('.$translationCounts[$group].')' : ' (selesai)' }}</option>@endforeach
                     </select>
                 </div>
                 <div class="align-self-end"><button class="btn-accent" type="submit">Tampilkan</button></div>
             </form>
-            <p class="form-hint">Pilihan bahasa dan bagian langsung memuat konten yang dipilih. Simpan perubahan sebelum berpindah. Terjemahan bawaan sudah disiapkan. Teks Indonesia yang baru perlu diterjemahkan di sini; jika belum tersedia, teks aslinya tetap tampil dan dapat diterjemahkan melalui peramban. Kosongkan kolom untuk kembali ke terjemahan bawaan.</p>
-            <p class="form-hint">Menyimpan bagian ini tidak menandai teks lama sebagai sudah diperiksa. Ubah terjemahan yang perlu diperbarui, atau centang konfirmasi jika teks lama masih sesuai.</p>
+            <ol class="translation-steps form-hint">
+                <li>Pilih bahasa dan bagian. Angka dalam kurung menunjukkan jumlah teks yang masih perlu dikerjakan.</li>
+                <li>Isi terjemahan yang bertanda <span class="translation-badge is-missing">Belum diterjemahkan</span> atau <span class="translation-badge is-outdated">Perlu diperiksa</span>. Selama belum diisi, pengunjung melihat teks Indonesia.</li>
+                <li>Klik <strong>Simpan</strong>. Kosongkan kolom untuk kembali ke terjemahan bawaan.</li>
+            </ol>
+            @php $translationWork = $translationCounts[$translationGroup] ?? 0; @endphp
+            <div class="translation-summary {{ $translationWork ? 'has-work' : 'is-done' }}">
+                <span>
+                    @if($translationWork)
+                    <strong>{{ $translationWork }} dari {{ count($translationGroups[$translationGroup]) }} teks</strong> di bagian ini perlu dikerjakan.
+                    @else
+                    <strong>Semua {{ count($translationGroups[$translationGroup]) }} teks</strong> di bagian ini sudah diterjemahkan.
+                    @endif
+                </span>
+                @if($translationWork)
+                <label class="d-flex align-items-center gap-2 mb-0"><input type="checkbox" class="form-check-input mt-0" data-translation-filter checked> Hanya tampilkan yang perlu dikerjakan</label>
+                @endif
+            </div>
             @php
                 $restoreTranslationInput = old('_translation_locale') === $translationLocale && old('_translation_group') === $translationGroup;
             @endphp
-            <form action="{{ route('admin.translations.update') }}" method="POST">
+            <form action="{{ route('admin.translations.update') }}" method="POST" data-translation-form>
                 @csrf
                 <input type="hidden" name="_translation_locale" value="{{ $translationLocale }}">
                 <input type="hidden" name="_translation_group" value="{{ $translationGroup }}">
@@ -36,24 +52,25 @@
                     if ($restoreTranslationInput) $translationValue = old('translations.'.$key, $translationValue);
                     $sourceHash = $restoreTranslationInput ? old('source_hashes.'.$key, hash('sha256', $source)) : hash('sha256', $source);
                 @endphp
-                <div class="translation-field">
+                <div class="translation-field" data-status="{{ $translationStatus }}">
                     <input type="hidden" name="source_hashes[{{ $key }}]" value="{{ $sourceHash }}">
-                    <label for="translation-{{ $key }}" class="form-label-custom">{{ \Illuminate\Support\Str::limit(strip_tags($source), 75) }}</label>
-                    <details class="translation-source"><summary>Teks Indonesia lengkap</summary>{{ strip_tags($source) }}</details>
-                    @if($translationStatus !== 'current')
+                    <div class="d-flex align-items-start justify-content-between gap-3">
+                        <label for="translation-{{ $key }}" class="form-label-custom">{{ \Illuminate\Support\Str::limit(strip_tags($source), 75) }}</label>
+                        @if($translationStatus === 'missing')<span class="translation-badge is-missing">Belum diterjemahkan</span>
+                        @elseif($translationStatus === 'outdated')<span class="translation-badge is-outdated">Perlu diperiksa</span>
+                        @else<span class="translation-badge is-current">Sudah diterjemahkan</span>@endif
+                    </div>
+                    @if(mb_strlen(strip_tags($source)) > 75)<details class="translation-source" @if($translationStatus !== 'current') open @endif><summary>Teks Indonesia lengkap</summary>{{ strip_tags($source) }}</details>@endif
+                    @if($translationStatus === 'outdated')
                     <div class="translation-notice" id="translation-status-{{ $key }}" role="note">
                         <i class="fas fa-circle-exclamation" aria-hidden="true"></i>
                         <div>
-                            @if($translationStatus === 'missing')
-                            <strong>Terjemahan diperlukan</strong>
-                            <p>Belum diterjemahkan. Teks Indonesia akan ditampilkan sampai terjemahan diisi.</p>
-                            @else
-                            <p>The previous translation is displayed for review. Please review this translation and save before using it again.</p>
-                            @endif
+                            <strong>Teks Indonesia sudah berubah</strong>
+                            <p>Terjemahan lama ditampilkan di bawah untuk diperiksa. Sampai Anda memperbaruinya atau mencentang konfirmasi lalu menyimpan, pengunjung melihat teks Indonesia.</p>
                         </div>
                     </div>
                     @endif
-                    <textarea id="translation-{{ $key }}" name="translations[{{ $key }}]" class="form-control" lang="{{ config('site-languages.supported.'.$translationLocale.'.html') }}" rows="3" maxlength="10000" @if($translationStatus !== 'current') aria-describedby="translation-status-{{ $key }}" @endif>{{ $translationValue }}</textarea>
+                    <textarea id="translation-{{ $key }}" name="translations[{{ $key }}]" class="form-control" lang="{{ config('site-languages.supported.'.$translationLocale.'.html') }}" rows="3" maxlength="10000" @if($translationStatus === 'outdated') aria-describedby="translation-status-{{ $key }}" @endif @if($translationStatus === 'missing') placeholder="Belum diterjemahkan. Teks Indonesia akan ditampilkan sampai terjemahan diisi." @endif>{{ $translationValue }}</textarea>
                     @if($translationStatus === 'outdated')
                     <label class="d-flex align-items-start gap-2 small mt-2" for="reviewed-{{ $key }}">
                         <input class="form-check-input mt-1" type="checkbox" id="reviewed-{{ $key }}" name="reviewed[{{ $key }}]" value="1" @checked($restoreTranslationInput && old('reviewed.'.$key))>
@@ -67,7 +84,11 @@
                     @endif
                 </div>
                 @endforeach
-                <button class="btn-primary-action mt-4" type="submit">Simpan terjemahan {{ config('site-languages.supported.'.$translationLocale.'.label') }}</button>
+                <p class="form-hint mt-4 mb-0" data-translation-empty hidden>Tidak ada teks yang perlu dikerjakan di bagian ini. Hapus centang "Hanya tampilkan yang perlu dikerjakan" untuk melihat semua teks.</p>
+                <div class="translation-save-bar">
+                    <span class="small text-muted" data-translation-dirty hidden>Ada perubahan yang belum disimpan.</span>
+                    <button class="btn-primary-action" type="submit">Simpan terjemahan {{ config('site-languages.supported.'.$translationLocale.'.label') }}</button>
+                </div>
             </form>
         </div>
     </div>

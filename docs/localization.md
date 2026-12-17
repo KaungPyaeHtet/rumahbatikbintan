@@ -24,6 +24,15 @@ Saving an empty translation removes its override and restores the default.
 Existing Indonesian records and uploaded assets are preserved; no database
 migration is needed.
 
+### Working through translations in admin
+
+Each section in the **Bagian konten** list shows how many texts still need work
+in the chosen language. The editor opens on the first section with work and shows
+only those texts; untick "Hanya tampilkan yang perlu dikerjakan" to see all.
+Each text is labelled "Belum diterjemahkan" (missing), "Perlu diperiksa"
+(Indonesian changed since it was translated) or "Sudah diterjemahkan". The editor
+warns before switching language or section with unsaved changes.
+
 ## Code organisation
 
 - `config/site-languages.php`: supported languages, HTML language codes and

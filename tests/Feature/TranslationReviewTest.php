@@ -92,7 +92,7 @@ class TranslationReviewTest extends TestCase
         SiteContent::updateOrCreate(['key' => 'hero_title'], ['value' => 'Judul Indonesia baru untuk pengunjung']);
         foreach ($originals as $locale => $original) {
             $this->get('/admin?translations=1&translation_locale='.$locale.'&translation_group=Beranda')->assertOk()
-                ->assertSee($original)->assertSee('The previous translation is displayed for review. Please review this translation and save before using it again.')
+                ->assertSee($original)->assertSee('Teks Indonesia sudah berubah')
                 ->assertSee('name="reviewed[hero_title]"', false);
             $this->get('/'.$locale)->assertOk()->assertSee('Judul Indonesia baru untuk pengunjung')->assertDontSee($original);
         }

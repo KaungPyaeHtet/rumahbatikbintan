@@ -16,7 +16,7 @@ function setup({ open = true, editorPresent = true } = {}) {
         querySelectorAll: () => [locale, group],
         requestSubmit: () => selections.push({ locale: locale.value, group: group.value }),
     };
-    const editor = { dataset: { open: String(open) }, querySelector: () => selectors };
+    const editor = { dataset: { open: String(open) }, querySelector: (selector) => selector === '[data-translation-selectors]' ? selectors : null };
     vm.runInNewContext(source, {
         document: { querySelector: () => editorPresent ? editor : null },
         window: { switchTab: (tab) => navigation.push(tab) },

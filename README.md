@@ -54,8 +54,44 @@ server, the test suite):
 The models now use `app/Models/Concerns/AdaptsToTableSchema.php`. It looks at the
 real table and writes the mirror columns and text ids only when the table has
 them. The live database behaves exactly as before, and a fresh database now
-works too. All 58 PHP tests pass; 2 booking tests and the home page test failed
-before.
+works too. All PHP tests pass (60, including new tests for the FAQ and the translation
+editor); 2 booking tests and the home page test failed before.
+
+### Translation editor (Admin > Bahasa Website)
+
+The site is translated in the admin, so this is where most of the work went.
+
+- **You could not tell where the work was.** The banner said "English: 64
+  teks", but the editor always opened the first section ("Beranda"), which had
+  nothing to do. Every section in the dropdown now shows how many texts still
+  need work, for example "Produk, kegiatan & galeri (56)" or "Beranda (selesai)".
+  The editor opens on the first section that has work.
+- **Finished texts buried the unfinished ones.** A section could list 58 texts
+  with only a few needing attention. A summary line ("56 dari 58 teks di bagian
+  ini perlu dikerjakan") and a "Hanya tampilkan yang perlu dikerjakan" switch
+  (on by default) now show only those that need work.
+- **No status per text.** Each text now has a label: "Belum diterjemahkan",
+  "Perlu diperiksa" or "Sudah diterjemahkan". The full Indonesian source is
+  shown open for texts that need work, and hidden when it is short enough to
+  fit in the title.
+- **Typed translations were lost without warning.** Changing the language or
+  section reloads the page immediately. The editor now notes "Ada perubahan yang
+  belum disimpan", asks before switching, and the browser warns before you
+  leave the page. The Save button sticks to the bottom of the screen.
+- **An English message in the Indonesian admin.** The "outdated translation"
+  notice was in English. It is now in Indonesian ("Teks Indonesia sudah
+  berubah") and explains what visitors see until it is fixed.
+- **Shorter instructions.** Two dense paragraphs became three numbered steps.
+- **The "Periksa terjemahan" links in the yellow banner open the translation
+  editor again,** instead of the last section you had open.
+
+### FAQ on the home page
+
+- **Clicking a question opened the first one instead.** Each answer panel was
+  named after the FAQ's database id. When ids are blank or repeated, every
+  question points at the same panel, so the browser always opens the first one.
+  Panels are now numbered by position, so they can never clash. The first
+  question opens on page load again, in all three languages.
 
 ### Admin panel
 
