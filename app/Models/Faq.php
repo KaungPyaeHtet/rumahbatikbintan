@@ -3,12 +3,11 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Support\Str;
+use App\Models\Concerns\AdaptsToTableSchema;
 
 class Faq extends Model
 {
-    protected $keyType = 'string';
-    public $incrementing = false;
+    use AdaptsToTableSchema;
 
     protected $fillable = [
         'id',
@@ -21,36 +20,18 @@ class Faq extends Model
         'status',
     ];
 
+    private const LEGACY_COLUMNS = ['question' => 'pertanyaan', 'answer' => 'jawaban', 'category' => 'kategori'];
+
     protected static function booted()
     {
-        static::creating(function ($faq) {
-            if (empty($faq->id)) {
-                $faq->id = 'faq-' . time() . '-' . Str::random(6);
-            }
-            if (!empty($faq->question) && empty($faq->pertanyaan)) {
-                $faq->pertanyaan = $faq->question;
-            } elseif (!empty($faq->pertanyaan) && empty($faq->question)) {
-                $faq->question = $faq->pertanyaan;
-            }
-
-            if (!empty($faq->answer) && empty($faq->jawaban)) {
-                $faq->jawaban = $faq->answer;
-            } elseif (!empty($faq->jawaban) && empty($faq->answer)) {
-                $faq->answer = $faq->jawaban;
-            }
-
-            if (empty($faq->status)) {
-                $faq->status = 'published';
-            }
+        static::creating(function (self $m) {
+            $m->assignStringKey('faq', 6);
+            if (empty($m->status)) $m->status = 'published';
+            $m->syncLegacyColumns(self::LEGACY_COLUMNS, true);
         });
 
-        static::updating(function ($faq) {
-            if (!empty($faq->question)) {
-                $faq->pertanyaan = $faq->question;
-            }
-            if (!empty($faq->answer)) {
-                $faq->jawaban = $faq->answer;
-            }
+        static::updating(function (self $m) {
+            $m->syncLegacyColumns(self::LEGACY_COLUMNS, false);
         });
     }
 }

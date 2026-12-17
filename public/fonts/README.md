@@ -1,11 +1,13 @@
-# Folder Font Khusus (Custom Fonts)
+# Custom fonts
 
-Folder ini digunakan untuk menyimpan file font khusus lokal website Rumah Batik Bintan.
+The headings are designed for **Lutfino**, a licensed font that is not in this
+repository. Without it the site falls back to Cinzel Decorative and Cormorant
+Garamond from Google Fonts, which is what visitors see today.
 
-### Penggunaan Font Lutfino / Batik Serif:
-Jika Anda memiliki file font **Lutfino** (`.ttf`, `.otf`, `.woff`, atau `.woff2`):
-1. Masukkan file font ke dalam folder ini dengan nama salah satu dari:
-   - `lutfino.ttf` atau `lutfino.otf`
-   - `lutfino.woff2` atau `lutfino.woff`
-   - `lutfino-bold.ttf` atau `lutfino-bold.otf`
-2. Website secara otomatis memprioritaskan font `Lutfino` via `@font-face` di CSS dengan fallback elegan Google Fonts (`Cinzel Decorative`, `Cormorant Garamond`, `Playfair Display`).
+`public/css/site.css` only uses Lutfino through `local()`, so a missing file never
+causes failed downloads. To self-host it once you have the licence:
+
+1. Put `lutfino.woff2` and `lutfino-bold.woff2` in this folder.
+2. In `public/css/site.css`, add the file after the `local()` entries of each
+   `@font-face`, for example:
+   `src: local('Lutfino'), url('/fonts/lutfino.woff2') format('woff2');`

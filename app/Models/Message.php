@@ -3,12 +3,11 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Support\Str;
+use App\Models\Concerns\AdaptsToTableSchema;
 
 class Message extends Model
 {
-    protected $keyType = 'string';
-    public $incrementing = false;
+    use AdaptsToTableSchema;
 
     protected $fillable = [
         'id',
@@ -18,12 +17,17 @@ class Message extends Model
         'message',
     ];
 
+    private const LEGACY_COLUMNS = [];
+
     protected static function booted()
     {
-        static::creating(function ($msg) {
-            if (empty($msg->id)) {
-                $msg->id = 'msg-' . time() . '-' . Str::random(6);
-            }
+        static::creating(function (self $m) {
+            $m->assignStringKey('msg', 6);
+            $m->syncLegacyColumns(self::LEGACY_COLUMNS, true);
+        });
+
+        static::updating(function (self $m) {
+            $m->syncLegacyColumns(self::LEGACY_COLUMNS, false);
         });
     }
 }

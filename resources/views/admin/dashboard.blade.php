@@ -677,9 +677,6 @@
         </div>
         @endif
 
-        @include('admin.partials.site-translations-editor')
-        @include('admin.partials.visitor-feedback-editor')
-
         <!-- FLASH NOTIFICATION -->
         @if(session('success'))
         <div class="alert alert-success alert-dismissible fade show rounded-2 border-0 shadow-sm d-flex align-items-center mb-4" role="alert">
@@ -708,6 +705,9 @@
             <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
         </div>
         @endif
+
+        @include('admin.partials.site-translations-editor')
+        @include('admin.partials.visitor-feedback-editor')
 
         <!-- ============================================ -->
         <!-- TAB 0: RINGKASAN OVERVIEW                    -->
@@ -1188,7 +1188,7 @@
                                 <td><span class="small">{{ $p['rating'] ?? '5.0' }}</span></td>
                                 <td><span class="badge bg-light text-dark border">{{ $p['status'] ?? 'Tersedia' }}</span></td>
                                 <td class="text-end">
-                                    <button type="button" class="btn-action me-1" title="Edit" onclick="openEditProductModal({{ $p['id'] }}, '{{ addslashes($p['name']) }}', '{{ $p['price'] }}', '{{ $p['category'] }}', '{{ $p['image_url'] ?? $p['image'] }}', '{{ $p['status'] ?? 'Tersedia' }}')"><i class="fas fa-pen"></i></button>
+                                    <button type="button" class="btn-action me-1" title="Edit" onclick="openEditProductModal(@js($p['id']), @js($p['name']), @js($p['price']), @js($p['category']), @js($p['image_url'] ?? $p['image']), @js($p['status'] ?? 'Tersedia'))"><i class="fas fa-pen"></i></button>
                                     <form action="{{ route('admin.products.delete', $p['id']) }}" method="POST" class="d-inline" onsubmit="return confirm('Hapus produk ini?')">
                                         @csrf
                                         @method('DELETE')
@@ -1410,7 +1410,7 @@
                                     <img src="{{ asset(ltrim($gal->image_url ?? $gal->image, '/')) }}" alt="Foto Galeri" style="width: 100%; height: 100%; object-fit: cover;">
                                 </div>
                                 <div class="p-2 d-flex align-items-center justify-content-between border-top">
-                                    <button type="button" class="btn btn-sm btn-outline-secondary rounded-1 px-2 py-1" style="font-size: 11px;" onclick="openEditGalleryModal('{{ $gal->id }}', '{{ addslashes($gal->image_url ?? $gal->image) }}')">
+                                    <button type="button" class="btn btn-sm btn-outline-secondary rounded-1 px-2 py-1" style="font-size: 11px;" onclick="openEditGalleryModal(@js($gal->id), @js($gal->image_url ?? $gal->image))">
                                         Ganti Foto
                                     </button>
                                     <form action="{{ route('admin.galleries.delete', $gal->id) }}" method="POST" class="d-inline" onsubmit="return confirm('Hapus foto ini?')">
@@ -1492,7 +1492,7 @@
                                 <td><strong>{{ $f['question'] }}</strong></td>
                                 <td class="text-secondary">{{ $f['answer'] }}</td>
                                 <td class="text-end">
-                                    <button type="button" class="btn-action me-1" title="Edit" onclick="openEditFaqModal({{ $f['id'] }}, '{{ addslashes($f['question']) }}', '{{ addslashes($f['answer']) }}')"><i class="fas fa-pen"></i></button>
+                                    <button type="button" class="btn-action me-1" title="Edit" onclick="openEditFaqModal(@js($f['id']), @js($f['question']), @js($f['answer']))"><i class="fas fa-pen"></i></button>
                                     <form action="{{ route('admin.faqs.delete', $f['id']) }}" method="POST" class="d-inline" onsubmit="return confirm('Hapus FAQ ini?')">
                                         @csrf
                                         @method('DELETE')
@@ -1804,7 +1804,6 @@
                 <div class="modal-body p-4">
                     <form action="{{ route('admin.products.store') }}" method="POST" enctype="multipart/form-data">
                         @csrf
-                        <input type="hidden" name="status" value="Tersedia">
                         <div class="mb-3">
                             <label class="form-label-custom">Nama Produk Batik</label>
                             <input type="text" name="name" class="form-control" placeholder="Contoh: Kemeja Batik Manes Daun Sireh" required>
@@ -1817,6 +1816,14 @@
                                 <option value="Pakaian Kimono">Pakaian Kimono</option>
                                 <option value="Kain Batik Tulis">Kain Batik Tulis</option>
                                 <option value="Aksesoris">Aksesoris Batik</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label-custom" for="add_product_status">Status Produk</label>
+                            <select name="status" class="form-select" id="add_product_status">
+                                <option value="Tersedia">Tersedia (tampil di website)</option>
+                                <option value="Pre-Order">Pre-Order (tampil di website)</option>
+                                <option value="Habis">Habis (disembunyikan dari website)</option>
                             </select>
                         </div>
                         <div class="mb-3">
@@ -1854,7 +1861,6 @@
                     <form id="editProductForm" method="POST" action="" enctype="multipart/form-data">
                         @csrf
                         @method('PUT')
-                        <input type="hidden" name="status" value="Tersedia">
                         <div class="mb-3">
                             <label class="form-label-custom">Nama Produk Batik</label>
                             <input type="text" name="name" class="form-control" id="edit_product_name" required>
@@ -1866,6 +1872,14 @@
                                 <option value="Pakaian Kimono">Pakaian Kimono</option>
                                 <option value="Aksesoris">Aksesoris</option>
                                 <option value="Kain Batik Tulis">Kain Batik Tulis</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label-custom" for="edit_product_status">Status Produk</label>
+                            <select name="status" class="form-select" id="edit_product_status">
+                                <option value="Tersedia">Tersedia (tampil di website)</option>
+                                <option value="Pre-Order">Pre-Order (tampil di website)</option>
+                                <option value="Habis">Habis (disembunyikan dari website)</option>
                             </select>
                         </div>
                         <div class="mb-3">
@@ -2128,9 +2142,21 @@
                 document.getElementById('page-subtitle').innerText = titles[tabId].subtitle;
             }
 
+            // Remember the open section so saving a form (full page reload) returns here.
+            try { sessionStorage.setItem('rbbAdminTab', tabId); } catch (e) {}
+
             // Smooth Scroll to Top
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
+
+        (function restoreAdminTab() {
+            let saved = null;
+            try { saved = sessionStorage.getItem('rbbAdminTab'); } catch (e) {}
+            if (saved && saved !== 'overview' && document.getElementById('tab-' + saved)) {
+                switchTab(saved);
+                window.scrollTo(0, 0);
+            }
+        })();
 
         @if(session('feedback_open') || old('_feedback_editor'))
         switchTab('sec-feedback');
@@ -2239,7 +2265,16 @@
             document.getElementById('editProductForm').action = '/admin/products/' + id;
             document.getElementById('edit_product_name').value = name;
             document.getElementById('edit_product_price').value = price;
-            document.getElementById('edit_product_category').value = category;
+            const categorySelect = document.getElementById('edit_product_category');
+            if (category && ![...categorySelect.options].some(option => option.value === category)) {
+                categorySelect.add(new Option(category, category));
+            }
+            categorySelect.value = category;
+            const statusSelect = document.getElementById('edit_product_status');
+            if (status && ![...statusSelect.options].some(option => option.value === status)) {
+                statusSelect.add(new Option(status, status));
+            }
+            statusSelect.value = status || 'Tersedia';
             document.getElementById('edit_product_image').value = image;
             document.getElementById('edit_product_img_preview').src = image;
 

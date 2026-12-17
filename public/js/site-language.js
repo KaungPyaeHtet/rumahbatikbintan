@@ -33,7 +33,17 @@
                     position = match.index + match[0].length;
                 }
                 fragment.append(document.createTextNode(node.data.slice(position)));
-                node.replaceWith(fragment);
+                // In a flex or grid parent every child becomes its own item and the
+                // spaces next to the new span collapse ("PelajariBatik Manes").
+                // Keep the text together in one inline wrapper there.
+                const display = node.parentElement && typeof getComputedStyle === 'function' ? getComputedStyle(node.parentElement).display : '';
+                if (/flex|grid/.test(display)) {
+                    const wrapper = document.createElement('span');
+                    wrapper.append(fragment);
+                    node.replaceWith(wrapper);
+                } else {
+                    node.replaceWith(fragment);
+                }
             }
         };
         protect(document.body);

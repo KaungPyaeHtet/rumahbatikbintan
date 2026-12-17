@@ -1,15 +1,13 @@
 /* =========================================
    CUSTOM FONT: LUTFINO BATIK SERIF & DECORATIVE
    ========================================= */
+/* The Lutfino files are not in the repository (it is a licensed font), so the
+   old rules requested 16 missing URLs on every visit. local() costs no request:
+   Lutfino is used only where it is installed, otherwise the Google Fonts
+   fallbacks below load directly. To self-host it, see public/fonts/README.md. */
 @font-face {
     font-family: 'Lutfino';
-    src: url('/fonts/lutfino.woff2') format('woff2'),
-         url('/fonts/lutfino.woff') format('woff'),
-         url('/fonts/lutfino.otf') format('opentype'),
-         url('/fonts/lutfino.ttf') format('truetype'),
-         url('/fonts/Lutfino.otf') format('opentype'),
-         url('/fonts/Lutfino.ttf') format('truetype'),
-         url('/assets/fonts/lutfino.ttf') format('truetype');
+    src: local('Lutfino'), local('Lutfino Regular');
     font-weight: normal;
     font-style: normal;
     font-display: swap;
@@ -17,13 +15,7 @@
 
 @font-face {
     font-family: 'Lutfino';
-    src: url('/fonts/lutfino-bold.woff2') format('woff2'),
-         url('/fonts/lutfino-bold.woff') format('woff'),
-         url('/fonts/lutfino-bold.otf') format('opentype'),
-         url('/fonts/lutfino-bold.ttf') format('truetype'),
-         url('/fonts/Lutfino-Bold.otf') format('opentype'),
-         url('/fonts/Lutfino-Bold.ttf') format('truetype'),
-         url('/assets/fonts/lutfino-bold.ttf') format('truetype');
+    src: local('Lutfino Bold'), local('Lutfino-Bold');
     font-weight: bold;
     font-style: normal;
     font-display: swap;
@@ -639,7 +631,8 @@ img { max-width: 100%; height: auto; }
 }
 
 .hero-lead-text {
-    font-family: var(--font-batik-serif) !important;
+    /* Decorative capitals are for the title only; long sentences need a text face. */
+    font-family: var(--font-accent) !important;
     font-size: 19px;
     color: rgba(255, 255, 255, 0.95);
     font-weight: 500;
@@ -654,7 +647,7 @@ img { max-width: 100%; height: auto; }
 .hero-tagline-accent {
     display: block;
     margin-top: 8px;
-    font-family: var(--font-batik-serif), var(--font-accent), Georgia, serif !important;
+    font-family: var(--font-accent) !important;
     color: #fbbf24;
     font-style: italic;
     font-weight: 600;
@@ -2516,7 +2509,7 @@ section.about .container {
         word-break: break-word !important;
     }
     .hero-lead-text {
-        font-size: 14px !important;
+        font-size: 16px !important;
         line-height: 1.65 !important;
         margin-bottom: 22px !important;
     }
@@ -2740,7 +2733,7 @@ section.about .container {
 /* ---- SMALL MOBILE (≤380px) ---- */
 @media (max-width: 380px) {
     .hero-main-title { font-size: 21px !important; }
-    .hero-lead-text { font-size: 13px !important; }
+    .hero-lead-text { font-size: 15px !important; }
     .section-header-title, .about-main-title { font-size: 18px !important; }
     .gallery-clean-card { height: 120px !important; }
     .event-img-wrap { height: 150px !important; }

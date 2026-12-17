@@ -1,58 +1,102 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Rumah Batik Bintan
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Website and admin panel for Rumah Batik Bintan, a batik workshop and studio in
+Desa Ekang Anculai, Bintan. Built with Laravel 13 (PHP 8.3+), Blade templates and
+plain JavaScript/CSS in `public/`.
 
-## About Laravel
+- Public site: home page, "Learn batik" guide (`/learn-batik`), batik design canvas
+  (`/design-batik`), in Indonesian, English (`/en`) and Chinese (`/zh`).
+- Admin panel: `/admin` (content, products, events, gallery, FAQ, visitor reviews,
+  translations, reservations and messages).
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
-
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
-
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
-
-## Learning Laravel
-
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
-
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
-
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
-
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+## Running locally
 
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+composer install
+npm ci                      # only needed for the JavaScript tests
+cp .env.example .env
+php artisan key:generate
+touch database/database.sqlite
+php artisan migrate --seed  # creates a local SQLite database with sample data
+php artisan serve           # http://127.0.0.1:8000
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+Set `ADMIN_EMAIL` and `ADMIN_PASSWORD` in `.env` to log in to
+`http://127.0.0.1:8000/admin/login`.
 
-## Contributing
+Tests:
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+```bash
+php artisan test                    # PHP feature tests
+node --test tests/JavaScript/*.mjs  # JavaScript tests
+```
 
-## Code of Conduct
+More docs: `docs/localization.md` (translations) and `docs/visitor-feedback.md`
+(visitor review highlights).
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+## Changes in this round (December 2026)
 
-## Security Vulnerabilities
+None of these changes alter the live database: there are no new migrations and
+no data changes.
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+### Fresh installs could not save anything
 
-## License
+The models for FAQs, gallery photos, messages and reservations were written for
+the live database, which has text ids (`faq-1787…`) and Indonesian mirror
+columns (`pertanyaan`, `kode_reservasi`, `nama_pemesan`, …). The migrations in
+this repository create neither. On any fresh database (a new developer, a new
+server, the test suite):
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+- `php artisan migrate --seed` crashed.
+- The public **workshop booking form** and **contact form** returned a server error.
+- Adding a FAQ or gallery photo in the admin failed.
+
+The models now use `app/Models/Concerns/AdaptsToTableSchema.php`. It looks at the
+real table and writes the mirror columns and text ids only when the table has
+them. The live database behaves exactly as before, and a fresh database now
+works too. All 58 PHP tests pass; 2 booking tests and the home page test failed
+before.
+
+### Admin panel
+
+- **Editing a product reset its status to "Tersedia".** The edit form had a
+  hidden, hard-coded status, so a "Pre-Order" product silently became
+  "Tersedia". Both product forms now have a **Status** dropdown: Tersedia,
+  Pre-Order, or Habis. Habis hides the product from the website while at least
+  one other product is on sale.
+- **Editing a product could change its category.** The dropdown only listed four
+  categories, so any other category was replaced with "Kemeja Pria" on save. The
+  product's current category is now kept and added to the list.
+- **FAQ, product and gallery Edit buttons could do nothing.** Their data was
+  pasted into JavaScript by hand. An FAQ answer with a line break, or any text
+  id from the live database, broke the button. They now use Laravel's `@js()`
+  helper, which escapes values correctly.
+- **After saving, the panel jumped back to "Ringkasan Overview".** You had to find
+  the section again to check the result. The panel now reopens the section you
+  were editing (remembered for the browser tab).
+- **Save messages were hidden on two pages.** On "Bahasa Website" and "Ulasan
+  Pengunjung", the green/red banners were placed below the whole editor. They now
+  appear at the top like everywhere else.
+
+### Public site: fonts and text
+
+- **16 failed font downloads on every home page visit.** The CSS asked for the
+  Lutfino font at 14 different file paths, but the font files were never added
+  to the repo (Lutfino is a licensed font). Lutfino is now loaded only with
+  `local()`, so there are no failed requests. The site looks the same, using the
+  Google Fonts fallbacks. See `public/fonts/README.md` to self-host Lutfino later.
+- **Hero text was hard to read.** The two paragraphs under the main title used
+  Cinzel Decorative, an ornate all-capitals display font, in italic gold. They now
+  use Cormorant Garamond, which matches the style but reads as normal
+  sentences, and are slightly larger on phones. The title keeps the decorative font.
+- **Missing spaces in buttons: "PELAJARIBATIK MANES".** The language script wraps
+  protected names like "Batik Manes" in a separate element so Google Translate
+  skips them. Inside flex buttons the space next to that element disappeared. It
+  now keeps the text together, which fixes every button and row with a
+  protected name.
+
+### Known issues not changed in this round
+
+The admin login and password reset have security weaknesses: hard-coded
+fallback passwords, and a password reset that only asks for the admin email.
+These were out of scope for this round and should be reviewed separately.
