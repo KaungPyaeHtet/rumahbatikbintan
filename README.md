@@ -92,6 +92,9 @@ The site is translated in the admin, so this is where most of the work went.
   question points at the same panel, so the browser always opens the first one.
   Panels are now numbered by position, so they can never clash. The first
   question opens on page load again, in all three languages.
+  Confirmed on rumahbatikbintan.com (17 December 2026): three of the seven live
+  FAQs have id `0`, so the 1st, 6th and 7th questions all pointed at
+  `#faqCollapse0`.
 
 ### Admin panel
 
@@ -132,6 +135,16 @@ The site is translated in the admin, so this is where most of the work went.
   protected name.
 
 ### Known issues not changed in this round
+
+**Duplicate FAQ ids in the live database.** Three live FAQs share id `0`
+("Apa itu program Batik Experience…", "Apakah perlu melakukan reservasi…" and
+"Apakah Rumah Batik Bintan menerima pesanan khusus…"). The page now displays
+them correctly, but the data should be fixed by whoever manages the database:
+- In admin, Edit or Delete on any of them acts on whichever id-0 row the
+  database returns first, which may not be the one you clicked.
+- Their translations share one slot (`faq_0_question`, `faq_0_answer`). Today
+  they use the built-in translations and look right. Once someone saves a
+  translation for one of them in Bahasa Website, it will show on all three.
 
 The admin login and password reset have security weaknesses: hard-coded
 fallback passwords, and a password reset that only asks for the admin email.
