@@ -88,6 +88,8 @@ html {
 }
 
 body {
+    /* Contain the document-sized sidebar backdrop without a fixed tinted layer. */
+    position: relative;
     font-family: 'Montserrat', 'Poppins', sans-serif !important;
     color: var(--dark);
     background: var(--bg-warm);
@@ -504,18 +506,18 @@ img { max-width: 100%; height: auto; }
 }
 
 .sidebar-overlay {
-    position: fixed;
+    /* Safari can sample fixed backdrop colours even at opacity: 0. */
+    display: none;
+    /* Cover the whole page, including when the drawer opens after scrolling.
+       A fixed scrim can tint Safari's toolbar as a separate grey rectangle. */
+    position: absolute;
     inset: 0;
     background: rgba(0, 0, 0, 0.55);
     z-index: 1090;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.35s ease;
 }
 
 .sidebar-overlay.active {
-    opacity: 1;
-    pointer-events: all;
+    display: block;
 }
 
 .navbar-toggler-custom {
@@ -1885,22 +1887,19 @@ section.about .container {
 
 /* Custom Success Modal */
 .custom-modal-overlay {
+    /* Keep the closed backdrop out of Safari's toolbar colour sampling. */
+    display: none;
     position: fixed;
     inset: 0;
     background: rgba(0, 0, 0, 0.65);
-    backdrop-filter: blur(5px);
     z-index: 2000;
-    display: flex;
     align-items: center;
     justify-content: center;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.3s ease;
 }
 
 .custom-modal-overlay.show {
-    opacity: 1;
-    pointer-events: all;
+    display: flex;
+    backdrop-filter: blur(5px);
 }
 
 .custom-modal-box {
